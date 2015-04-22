@@ -1,9 +1,25 @@
 All description here relies on the Alf integration from Papyrus 1.1.0 M6+
-# Dependencies and initialization
+#High level overview and installation
+##Requirements
+
+* Install Eclipse Modeling Tools (Mars M6+) - http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/marsm6
+* Install Papyrus nightly build with Alf support (the Mars M6 version has some serious bugs wrt Alf support) - http://download.eclipse.org/modeling/mdt/papyrus/updates/nightly/mars/main/.
+* Checkout this repository
+
+##Executing the Alf parser tests
+Two set of tests are included:
+* [Generator Test](../../blob/master/com.incquerylabs.emdw.alf.tests/src/com/incquerylabs/emdw/alf/generator/tests/AlfGeneratorTest.xtend) parses Alf files and generates C++ snippets from Alf expressions.
+* [Scalability Test](../../blob/master/com.incquerylabs.emdw.alf.tests/src/com/incquerylabs/emdw/alf/generator/tests/AlfScalabilityTest.xtend) provides various sizes of test cases where the scalability of the parser can be evaluated.
+
+Furthermore, a [launch configuration](../../blob/master/com.incquerylabs.emdw.alf.tests/AlfGeneratorTest (plug-in).launch) is also provided that executes all test cases automatically. It can be executed as a JUnit Plug-in test.
+
+
+#Technical details
+## Dependencies and initialization
 
 In the background, OCL and QVT are used for validation and AlfMapper (basically resolution)
 
-##Dependencies
+###Dependencies
 * org.eclipse.papyrus.uml.alf;bundle-version="1.1.0",
 * com.google.inject, -- _for Xtext API_
 * org.eclipse.emf.ecore,
@@ -15,7 +31,7 @@ In the background, OCL and QVT are used for validation and AlfMapper (basically 
 * org.eclipse.ocl.pivot.uml;bundle-version="1.0.0", -- _required for AlfMapper__ (if missing runtime exceptions are thrown)
 * org.eclipse.papyrus.uml.alf.to.fuml;bundle-version="1.1.0" -- _required for AlfMapper_ (if missing runtime exceptions are thrown)
 
-##Initial registrations
+###Initial registrations
 In Eclipse environment, everything should be registered if org.eclipse.papyrus.uml.alf.ui project is loaded. Otherwise, the following registrations are required:
 
     //Once in the application
@@ -27,13 +43,13 @@ In Eclipse environment, everything should be registered if org.eclipse.papyrus.u
     OCLDelegateDomain.initialize(resourceSet)
 
 
-# Parsing standalone Alf files
+## Parsing standalone Alf files
 
     var Resource resource = this.resourceSet.createResource(URI.createURI("temp.alf"))
     resource.load(new StringInputStream(input), #{})
     //Running resolution
     val AlfMapper mapper = new AlfMapper()
     mapper.map(resource.contents)
-# Parsing in-UML Alf files
+## Parsing in-UML Alf files
 
 To be researched
