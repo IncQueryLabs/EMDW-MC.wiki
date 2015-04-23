@@ -8,7 +8,7 @@ All description here relies on the Alf integration from Papyrus 1.1.0 M6+
 
 ##Executing the Alf parser tests
 Two set of tests are included:
-* [Generator Test](../blob/master/com.incquerylabs.emdw.alf.tests/src/com/incquerylabs/emdw/alf/generator/tests/AlfGeneratorTest.xtend) parses Alf files and generates C++ snippets from Alf expressions.
+* [Generator Test](../blob/master/com.incquerylabs.emdw.alf.tests/src/com/incquerylabs/emdw/alf/generator/tests/AlfGeneratorTest.xtend) parses Alf files and generates C++ snippets from Alf expressions. Each test definition includes a name, an input and the expected output of the snippet generator.
 * [Scalability Test](../blob/master/com.incquerylabs.emdw.alf.tests/src/com/incquerylabs/emdw/alf/generator/tests/AlfScalabilityTest.xtend) provides various sizes of test cases where the scalability of the parser can be evaluated.
 
 Furthermore, a [launch configuration](../../blob/master/com.incquerylabs.emdw.alf.tests/AlfGeneratorTest (plug-in).launch) is also provided that executes all test cases automatically. It can be executed as a JUnit Plug-in test.
