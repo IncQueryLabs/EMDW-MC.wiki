@@ -9,3 +9,7 @@
   * Insert the content of the generated files between the `// GENERATED CODE START` and `// GENERATED CODE END` comments of `TEST.cc` and `TEST.hh` in `Test_FSM/Main_Package/Test_Component`
   * Note that you will have to edit `Test_FSM.cc` and `Test_Package_decl.hh` if your XTClass is not called `TEST`
 1. Compile and run the code to see trace information on the standard output
+
+## Example model
+
+You can find a simple example that contains a single TEST class [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/com.incquerylabs.emdw.umlintegration.transformation.test/model/worker).
