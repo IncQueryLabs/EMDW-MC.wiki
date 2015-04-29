@@ -1,5 +1,8 @@
+## Using Oomph
 
-#### Setup
+TODO create setup model
+
+## Regular Setup
 
 Install:
 
