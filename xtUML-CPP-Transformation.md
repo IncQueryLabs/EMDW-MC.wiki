@@ -1,5 +1,9 @@
 ## Assumptions
 
+### Components
+
+1. Components cannot have dynamic behavior (state machines).
+
 ### Initial transition
 
 1. There is a single transition from the InitialPoint to the initial state and it has no triggers or guard
@@ -8,8 +12,8 @@
 
 1. Transitions with the same source and target vertex have at least unique name
 1. Transitions without triggers are allowed
-1. Multiple transitions for the same source vertex with exactly the same triggering events are allowed
-
+1. Transitions have at most one trigger
+1. Multiple transitions for the same source vertex with exactly the same triggering event are allowed
 
 ## List of required mapping rules
 
