@@ -8,9 +8,14 @@ Install:
 
 * [Eclipse Luna](https://www.eclipse.org/downloads/)
 * [Papyrus 1.0](http://download.eclipse.org/modeling/mdt/papyrus/updates/releases/luna)
-* [IncQuery 1.0](http://download.eclipse.org/incquery/updates/integration)
-* [VIATRA 0.7](http://download.eclipse.org/viatra2/emf/updates/integration)
+  * Select `Papyrus UML SDK` (1.0.2 requires Luna SR2)
 * [Xtend 2.8](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
+  * Select `Xtend IDE`
+* [IncQuery 1.0](http://download.eclipse.org/incquery/updates/integration)
+  * Select `EMF-IncQuery SDK` (Incubation)
+* [VIATRA 0.7](http://download.eclipse.org/viatra2/emf/updates/integration)
+  * Select `VIATRA EMF Engine`
+
 
 ## Installation from update sites
 
