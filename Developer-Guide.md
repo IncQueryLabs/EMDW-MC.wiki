@@ -9,7 +9,7 @@ Install:
 * [Eclipse Luna](https://www.eclipse.org/downloads/)
 * [Papyrus 1.0](http://download.eclipse.org/modeling/mdt/papyrus/updates/releases/luna)
 * [IncQuery 1.0](https://hudson.eclipse.org/incquery/job/incquery-master/lastSuccessfulBuild/artifact/update-site/)
-* [Xtend 2.7](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
+* [Xtend 2.8](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
 
 Clone & import:
 
