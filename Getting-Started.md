@@ -12,7 +12,7 @@ Install:
 * [Xtend 2.8](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
   * Select `Xtend IDE`
 * [IncQuery 1.0](http://download.eclipse.org/incquery/updates/integration)
-  * Select `EMF-IncQuery SDK` (Incubation)
+  * Select `EMF-IncQuery SDK (Incubation)`
 * [VIATRA 0.7](http://download.eclipse.org/viatra2/emf/updates/integration)
   * Select `VIATRA EMF Engine`
 
