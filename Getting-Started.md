@@ -2,7 +2,7 @@
 
 TODO create setup model
 
-## Regular Setup
+## Dependencies
 
 Install:
 
@@ -10,6 +10,15 @@ Install:
 * [Papyrus 1.0](http://download.eclipse.org/modeling/mdt/papyrus/updates/releases/luna)
 * [IncQuery 1.0](https://hudson.eclipse.org/incquery/job/incquery-master/lastSuccessfulBuild/artifact/update-site/)
 * [Xtend 2.8](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
+
+## Installation from update sites
+
+Username/password: ericsson/ericsson2015 (certificate is known invalid for now)
+
+* [Metamodels CI update site](https://build.incquerylabs.com/projects/ericsson/emdw-metamodels-ci)
+* [EDMW-MC CI update site](https://build.incquerylabs.com/projects/ericsson/emdw-mc-ci) 
+
+## Source installation
 
 Clone & import:
 
