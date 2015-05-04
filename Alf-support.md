@@ -4,7 +4,7 @@ All description here relies on the Alf integration from Papyrus 1.1.0 M6+
 
 * Install Eclipse Modeling Tools (Mars M6+) - http://www.eclipse.org/downloads/packages/eclipse-modeling-tools/marsm6
 * Install Papyrus nightly build with Alf support (the Mars M6 version has some serious bugs wrt Alf support) - http://download.eclipse.org/modeling/mdt/papyrus/updates/nightly/mars/main/.
-* Checkout this repository
+* Either you can use the source version by checking out this repository or use the built version as described [here]
 
 ##Executing the Alf parser tests
 Two set of tests are included:
