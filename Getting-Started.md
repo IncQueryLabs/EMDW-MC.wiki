@@ -19,10 +19,10 @@ Install:
 
 ## Installation from update sites
 
-Username/password: ericsson/ericsson2015 (certificate is known invalid for now)
+Username/password: ericsson/ericsson2015
 
-* [Metamodels CI update site](https://build.incquerylabs.com/projects/ericsson/emdw-metamodels-ci)
-* [EDMW-MC CI update site](https://build.incquerylabs.com/projects/ericsson/emdw-mc-ci) 
+* [Metamodels CI update site](http://static.incquerylabs.com/projects/ericsson/emdw-metamodels-ci/)
+* [EDMW-MC CI update site](http://static.incquerylabs.com/projects/ericsson/emdw-mc-ci/) 
 
 ## Source installation
 
