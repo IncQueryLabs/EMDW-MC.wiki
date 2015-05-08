@@ -17,9 +17,9 @@ Similar to regular software testing, integration tests also play an important ro
 The main idea behind this page is that if the individual test case specifications follow a predefined formula, the test specification deliverable can be created from individual test case specifications. In this case, these test specifications are JavaDoc header comments that consist of the following sections.
 ### Short textual description of the test case
 In this section the following should be specified in a short, textual form.
-    * Type of the test (mapping/integration)
-    * Short description of the functionality to be tested
-    * How does the source model trigger this functionality
+* Type of the test (mapping/integration)
+* Short description of the functionality to be tested
+* How does the source model trigger this functionality
 
 ### Source instance model specification
 In this section the structure of the source instance model is specified. It can be done in either textual or a better structured form, for example a tree. In case of complex source models, (typical for integration tests) only the parts of the model which bare actual relevance of the test case should be specified.
