@@ -1,14 +1,3 @@
-## Using Oomph
-
-* Open `https://github.com/IncQueryLabs/EMDW-MC/raw/master/releng/com.incquerylabs.emdw.setup/EMDW-MC.setup` and once it loaded, copy your personal access link.
-* Use the Oomph Installer
-  1. Select **Eclipse Standard** on the Product page
-  1. Select **Github.com** in the Project Catalog
-  1. Click the **Add user projects** button (green :heavy_plus_sign:) and insert the link into the dialog.
-  1. Double click on the new `<User>/EMDW-MC` entry to add it to the list of selected projects.
-  1. On the **Variables** page, don't forget to select the Git URIs based on your access (Git read/write only if your SSH keys are correctly set up).
-* When the new Eclipse starts, click on the rotating arrows on the bottom right to see if the bootstrap tasks execute successfully.
-
 ## Dependencies
 
 Install:
@@ -33,7 +22,20 @@ Username/password: ericsson/ericsson2015
 
 ## Source installation
 
+### Self serve
+
 Clone & import:
 
 * [xtumlrt metamodel](https://github.com/IncQueryLabs/EMDW-Mirror-Metamodels)
 * this repo
+
+### Using Oomph
+
+* Open `https://github.com/IncQueryLabs/EMDW-MC/raw/master/releng/com.incquerylabs.emdw.setup/EMDW-MC.setup` and once it loaded, copy your personal access link.
+* Use the Oomph Installer
+  1. Select **Eclipse Standard** on the Product page
+  1. Select **Github.com** in the Project Catalog
+  1. Click the **Add user projects** button (green :heavy_plus_sign:) and insert the link into the dialog.
+  1. Double click on the new `<User>/EMDW-MC` entry to add it to the list of selected projects.
+  1. On the **Variables** page, don't forget to select the Git URIs based on your access (Git read/write only if your SSH keys are correctly set up).
+* When the new Eclipse starts, click on the rotating arrows on the bottom right to see if the bootstrap tasks execute successfully.
