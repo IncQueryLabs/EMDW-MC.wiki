@@ -1,6 +1,6 @@
 These images illustrate the modeltransformations between UML, xtUML and cppmodels.
 
-![xtUML to cppmodel mapping - attributes and operations](wiki/images/classdiagOperationAttribute.png)
+![xtUML to cppmodel mapping (attributes and operations)](wiki/images/classdiagOperationAttribute.png)
 
 ![xtUML to cppmodel mapping - state machines](wiki/images/classdiagStateMachine.png)
 
