@@ -16,6 +16,6 @@ These images illustrate the modeltransformations between UML, xtUML and cppmodel
 
 ###### _Figure 4. UML to xtUML mapping - attributes and operations_
 
-![UML - xtUML - cppmodel mapping - state machines](./images/UMLxtUMLStateMachine.png?raw=true)
+![UML - xtUML - cppmodel mapping - state machines](./images/tripleStateMachine.png?raw=true)
 
 ###### _Figure 5. UML - xtUML - cppmodel mapping - state machines_
