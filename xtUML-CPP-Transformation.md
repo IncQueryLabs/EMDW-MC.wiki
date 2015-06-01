@@ -15,6 +15,10 @@
 1. Transitions have at most one trigger
 1. Multiple transitions for the same source vertex with exactly the same triggering event are allowed
 
+### Associations ###
+1. An association can have maximum two AssociationEnds
+1. Both AssociationEnds are contained in the Association itself
+
 ## List of required mapping rules
 
 1. Only state machine, assume CPPClass for XtClass is available
