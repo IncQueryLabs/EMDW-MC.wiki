@@ -14,7 +14,7 @@
 ### Existing model with clean
 
 1. Delete .xtuml, .cppmodel and .trace files, and emdw-cpp-gen directory
-1. Perform [Existing model](Smoke_testing_EMDW-MC#existing-model) use case
+1. Perform [Existing model](Smoke-testing-EMDW-MC#existing-model) use case
 
 ### New empty Papyrus project
 
