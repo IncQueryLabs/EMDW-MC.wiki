@@ -5,10 +5,6 @@
 1. Open the UML diagram in papyrus
 1. Right click on the blank area in the editor and select **Generate CPP code for selected UML model**
 
-#### From the generated UML editor
-1. Open the .uml model in the generated tree editor
-1. Right click on the model and select **Generate CPP code for selected UML model**
-
 #### From xtuml editor
 1. Use the [[UML-Integration]] to generate xtUMLrt model from UML
 1. Open the xtUMLrt model (with Sample Reflective Ecore Editor)
