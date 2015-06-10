@@ -17,17 +17,13 @@ Install:
 
 Username/password: ericsson/ericsson2015
 
-* [Metamodels CI update site](http://static.incquerylabs.com/projects/ericsson/emdw-metamodels-ci/)
 * [EDMW-MC CI update site](http://static.incquerylabs.com/projects/ericsson/emdw-mc-ci/) 
 
 ## Source installation
 
 ### Self serve
 
-Clone & import:
-
-* [xtumlrt metamodel](https://github.com/IncQueryLabs/EMDW-Mirror-Metamodels)
-* this repo
+Clone & import this repo
 
 ### Using Oomph
 
