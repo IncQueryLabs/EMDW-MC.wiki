@@ -8,7 +8,6 @@
 
 * TODO perspective
 * TODO "model set" files with same name hidden in a tree
-* 
 
 # Invoking the code generation
 
