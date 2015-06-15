@@ -2,11 +2,13 @@
 
 * see [Getting started](Getting-Started)
 * TODO how to check for installation problems and ensure everything is set up correctly
+* TODO: Install guide here should be minimal (download eclipse, get one or maximu two update sites next, next and it should be ok)
 
 # Opening models with Papyrus
 
 * TODO perspective
 * TODO "model set" files with same name hidden in a tree
+* 
 
 # Invoking the code generation
 
