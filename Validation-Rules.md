@@ -7,6 +7,7 @@ Additional notes in `code style` provide technical details for the rules.
 
 ## UML
 
+1. An association can have maximum two AssociationEnds
 1. Both association ends are contained by the association (see [#56](../issues/56)).
   * `Association.ownedEnd(assoc, end)`
 1. <del>Non-default multiplicities are always stored as (1) integer for lower value and (2) unlimited natural for upper value (See [#96](../issues/96)).</del>
@@ -14,9 +15,20 @@ Additional notes in `code style` provide technical details for the rules.
   * `MultiplicityElement.upperValue instanceOf LiteralUnlimitedNatural`
   * **Reason for deletion**: use `MultiplicityElement.lower()` and `upper()` that handles incorrect ValueSpecifications and always returns values considered default in UML.
 
-## Common
+## XTUML-Common
 
-## XTUML
+### Component
+
+1. Components cannot have dynamic behavior (state machines).
+
+### Transition
+
+1. There is a single transition from the InitialPoint to the initial state and it has no triggers or guard
+1. Transitions with the same source and target vertex have at least unique name
+1. Transitions have at most one trigger
+1. Transition with event trigger must have signal.
+  * `XTEventTrigger.signal`
+1. Multiple transitions for the same source vertex with exactly the same triggering event are allowed
 
 ## OOPLModel
 
