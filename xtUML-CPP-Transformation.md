@@ -1,23 +1,6 @@
 ## Assumptions
 
-### Components
-
-1. Components cannot have dynamic behavior (state machines).
-
-### Initial transition
-
-1. There is a single transition from the InitialPoint to the initial state and it has no triggers or guard
-
-### Transitions
-
-1. Transitions with the same source and target vertex have at least unique name
-1. Transitions without triggers are allowed
-1. Transitions have at most one trigger
-1. Multiple transitions for the same source vertex with exactly the same triggering event are allowed
-
-### Associations ###
-1. An association can have maximum two AssociationEnds
-1. Both AssociationEnds are contained in the Association itself
+See [[Validation-Rules]]
 
 ## List of required mapping rules
 
