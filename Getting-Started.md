@@ -9,7 +9,7 @@ Username/password: ericsson/ericsson2015
 * [EDMW-MC CI update site](http://static.incquerylabs.com/projects/ericsson/emdw-mc-ci/)
   * Select and install the EMDW category
 * Categories:
-  * EMDW: Installs the Core EMDW features and all of their essential requirements.
+  * EMDW: Installs the core EMDW-MC features and all of their essential requirements.
   * EMDW Developer Features: Includes a full-featured version of the EMF-IncQuery SDK and the VIATRA Tranformation API.
 
 ## Source installation
