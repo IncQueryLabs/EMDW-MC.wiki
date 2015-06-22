@@ -1,8 +1,22 @@
-## Dependencies
 
-Install:
+## Required Eclipse:
+* [Eclipse Luna SR2 Modeling](https://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr2)
 
-* [Eclipse Luna](https://www.eclipse.org/downloads/)
+## Installation from update sites
+
+Username/password: ericsson/ericsson2015
+
+* [EDMW-MC CI update site](http://static.incquerylabs.com/projects/ericsson/emdw-mc-ci/)
+  * Select and install the EMDW category
+* Categories:
+  * EMDW: Installs the Core EMDW features and all of their essential requirements.
+  * EMDW Developer Features: Includes a full-featured version of the EMF-IncQuery SDK and the VIATRA Tranformation API.
+
+## Source installation
+
+### Self serve
+
+Install the following dependencies:
 * [Papyrus 1.0](http://download.eclipse.org/modeling/mdt/papyrus/updates/releases/luna)
   * Select `Papyrus UML SDK` (1.0.2 requires Luna SR2)
 * [Xtend 2.8](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
@@ -11,17 +25,6 @@ Install:
   * Select `EMF-IncQuery SDK (Incubation)`
 * [VIATRA 0.7](http://download.eclipse.org/viatra2/emf/updates/integration)
   * Select `VIATRA EMF Engine`
-
-
-## Installation from update sites
-
-Username/password: ericsson/ericsson2015
-
-* [EDMW-MC CI update site](http://static.incquerylabs.com/projects/ericsson/emdw-mc-ci/) 
-
-## Source installation
-
-### Self serve
 
 Clone & import this repo
 
