@@ -14,6 +14,7 @@ Additional notes in `code style` provide technical details for the rules.
   * `MultiplicityElement.lowerValue instanceOf LiteralInteger`
   * `MultiplicityElement.upperValue instanceOf LiteralUnlimitedNatural`
   * **Reason for deletion**: use `MultiplicityElement.lower()` and `upper()` that handles incorrect ValueSpecifications and always returns values considered default in UML.
+1. A transition triggering signal must have a Reception in the class that contains the state machine for the transition (see [#85](../issues/85)).
 
 ## XTUML-Common
 
