@@ -30,7 +30,7 @@ Finally, the expected target model should also be specified. Similar to the case
 # EMDW-MC transformation test projects
 The projects below should provide an example for the application of the aforementioned test case specification template
 
-[com.incquerylabs.emdw.cpp.transformation.test](https://github.com/IncQueryLabs/EMDW-MC/tree/master/com.incquerylabs.emdw.cpp.transformation.test)
+[com.incquerylabs.emdw.cpp.transformation.test](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.cpp.transformation.test)
 
-[com.incquerylabs.emdw.umlintegration.transformation.test](https://github.com/IncQueryLabs/EMDW-MC/tree/master/com.incquerylabs.emdw.umlintegration.transformation.test)
+[com.incquerylabs.emdw.umlintegration.transformation.test](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.umlintegration.transformation.test)
 
