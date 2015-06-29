@@ -12,6 +12,14 @@ Username/password: ericsson/ericsson2015
   * EMDW: Installs the core EMDW-MC features and all of their essential requirements.
   * EMDW Developer Features: Includes a full-featured version of the EMF-IncQuery SDK and the VIATRA Tranformation API.
 
+Or (If you want to install EMDW Runtime as well):
+
+* Use the [EMDW-MC and Runtime composite update site](http://static.incquerylabs.com/projects/ericsson/emdw-ci/)
+  * Select and install the EMDW category
+* Categories:
+  * EMDW: Installs the core EMDW-MC and EMDW Runtime features and all of their essential requirements.
+  * EMDW Developer Features: Includes a full-featured version of the EMF-IncQuery SDK, the VIATRA Tranformation API, CDT and the CUTE C++ testing framework. 
+
 ## Source installation
 
 ### Self serve
