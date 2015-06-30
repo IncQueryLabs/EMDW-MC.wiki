@@ -1,0 +1,36 @@
+# Includes
+
+* Class
+  * hh
+    * used collections (for associations and attributes)
+    * string (if used)
+    * parent component's decl
+    * direct include to super classes (be careful with cyclic linking)
+    * if the class has a state machine 
+      * StatefulClass
+      * Event
+  * cc
+    * class header
+    * other build-in headers used in the action code
+    * parent component's def
+* Package (inside component)
+  * hh
+    * parent component's decl
+  * cc
+    * package header
+    * other build-in classes used in the action code
+    * parent component's def 
+* Component
+  * main hh
+    * own decl
+    * if ports will be separate classes then the header of ports
+  * main cc
+    * main hh (not necessary, but advisable) 
+    * own def
+    * other build-in classes used in the action code    
+  * def 
+    * all owned classes header
+    * all owned packages header
+    * own main hh
+  * decl
+    * should not include anything 
