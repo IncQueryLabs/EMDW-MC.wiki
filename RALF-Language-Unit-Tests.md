@@ -1,4 +1,4 @@
-#rALF Language Unit Tests
+#RALF Language Unit Tests
 
 At this point the following two main test case categories are defined:
  * Validator test cases: These unit tests check if the validator component properly detects invalid code segments.
