@@ -18,7 +18,7 @@ Test case name                    | Input code      | Description               
 ----------------------------------|-----------------|--------------------------------------------------------------------------------| ---------------|
 naturalLiteralExpressionDecimal()|123;|Checks if a well-formed decimal integer literal can be defined|OK|
 naturalLiteralExpressionBinary()|0b010101010101;| Checks if a well-formed binary integer literal can be defined|OK|
-stringLiteralExpressionBreak()|"AB\\C";| Checks if a well-formed String literal with breaked / can be defined|OK| 
+stringLiteralExpressionBreak()|"AB\\\C";| Checks if a well-formed String literal with breaked \ can be defined|OK| 
 ...||||
 
 ### Parentheses, Numeric- and Boolean Unary Expression Validator Tests
