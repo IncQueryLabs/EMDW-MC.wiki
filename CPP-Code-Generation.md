@@ -12,6 +12,20 @@
 
 
 ### After the code generation
+
+#### PingPong example model
+If you have generated code from the PingPong example UML model you can follow these steps to build and run the generated cpp code:
+
+1. The code snippets for the XTClasses will be generated into an `emdw-cpp-gen` folder next to the model file
+1. The snippets can be copied to the prepared C++ project found in [`tests/Test_Ping_Pong`](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/Test_Ping_Pong)
+ * Insert the content of the generated files between the commented `GENERATED CODE` lines of [`Ping.cc`](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/Test_Ping_Pong/src/Comp/Ping.cc), [`Ping.hh`](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/Test_Ping_Pong/src/Comp/Ping.hh), [`Pong.cc`](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/Test_Ping_Pong/src/Comp/Pong.cc) and [`Pong.hh`](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/Test_Ping_Pong/src/Comp/Pong.hh) in [`/Test_Ping_Pong/src/Comp`](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/Test_Ping_Pong/src/Comp)
+1. Delete the contents of the [`/Test_Ping_Pong/model/emdw-cpp-gen`](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/Test_Ping_Pong/model/emdw-cpp-gen) directory if it exists.
+ * It contains the generated code which can cause compile errors
+1. Compile and run the code to see trace information on the standard output
+
+#### Test_FSM example model
+If you have generated code from a single class containing a statemachine you can follow these steps to build and run the generated cpp code:
+
 1. The code snippets for the XTClasses inside the XTComponent will be generated into an `emdw-cpp-gen` folder next to the model file
   * If the model is not in the workspace, a new project called `com.ericsson.emdw.cpp.generated.code` is created and the snippets are saved under a folder with the same name as the model file (e.g. `model.xtuml`)
 1. The snippets can be copied to the prepared C++ project found in [`tests/Dummy_StateMachine`](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/Dummy_StateMachine)
