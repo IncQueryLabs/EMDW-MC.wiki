@@ -11,7 +11,12 @@
 
 # Invoking the code generation
 
-* TODO right click action in editor
+The model compiler is invokable using the Papyrus editor's context menu's `Generate CPP code for selected UML model` entry.
+
+![Context menu](./images/codegenContextMenu.png)
+
+This transforms the xtUML model to the CPPModel and generates the C++ code.
+
 * TODO what files are created
 
 ## Troubleshooting
