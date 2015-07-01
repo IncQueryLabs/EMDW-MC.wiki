@@ -34,5 +34,5 @@ If you have generated code from a single class containing a statemachine you can
 1. Compile and run the code to see trace information on the standard output
 
 ### Example model
-You can find a simple example that contains a single TEST class [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/com.incquerylabs.emdw.umlintegration.transformation.test/model/worker).<br/>
-You can find more example models [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/com.incquerylabs.emdw.cpp.transformation.test/model)
+You can find a simple example that contains a single TEST class [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.umlintegration.transformation.test/model/worker).<br/>
+You can find more example models [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.cpp.transformation.test/model)
