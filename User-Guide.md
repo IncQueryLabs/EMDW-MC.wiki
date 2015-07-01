@@ -1,8 +1,19 @@
 # Installation
 
-* see [Getting started](Getting-Started)
-* TODO how to check for installation problems and ensure everything is set up correctly
-* TODO: Install guide here should be minimal (download eclipse, get one or maximu two update sites next, next and it should be ok)
+Download an [Eclipse Luna SR2 Modeling](https://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr2).
+
+Install features in EMDW category from the [EDMW-MC CI update site](http://static.incquerylabs.com/projects/ericsson/emdw-mc-ci/).
+
+Username/password: ericsson/ericsson2015
+
+![Update site selection](./images/installFromUpdateSite.png)
+
+When security warning appears click OK.
+
+After installation you can see the new features in the installation history
+
+![Installation History](./images/installationHistory.png)
+
 
 # Opening models with Papyrus
 
