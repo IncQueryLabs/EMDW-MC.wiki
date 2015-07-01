@@ -10,26 +10,23 @@ You can open any perspective with Open Perpective button or just switch already 
 
 When you use the Papyrus perspective the "model sets" (files with same name and different extension in a directory) are collapsed into a virtual element (the virtual element's name will be the same as contained elements'). You can open this virtual element like a directory and here will be the cppmodel and the xtuml model for the original uml model.
 
+
 # Invoking the code generation
 
 The model compiler is invokable using the Papyrus editor's context menu's `Generate CPP code for selected UML model` entry. This just appears in the main class diagram.
 
 ![Context menu](./images/codegenContextMenu.png)
 
-This transforms the xtUML model to the CPPModel and generates the C++ code. The following files/directories are generated:
+This transforms the xtUML model to the CPPModel and generates the C++ code.
+
+The following files/directories are generated:
  - .xtuml and .cppmodel with source model's name
  - directory for components
  - directory for packages in components
- - body (.cc) and header (.hh) files for classes into their owner component's/package's directory (please only use packages in components).
+ - body (.cc) and header (.hh) files for classes into their owner component's/package's directory (please only use packages in components)
 
-Example:
- - .\emdw-cpp-gen: main directory for the generated codes near the source model
- - .\emdw-cpp-gen\Comp: directory for uml component which name is "Comp"
- - .\emdw-cpp-gen\Comp\Class1.hh: header file for uml class called "Class1"
- - .\emdw-cpp-gen\Comp\Class1.cc: body file for uml class called "Class1"
- - .\emdw-cpp-gen\Comp\Pack: directory for uml package called "Pack"
- - .\emdw-cpp-gen\Comp\Pack\Class2.hh: header file for uml class called "Class2"
- - .\emdw-cpp-gen\Comp\Pack\Class2.cc: body file for uml class called "Class2"
+The followings are not generated yet:
+ - body and header files for components and packages
 
 
 ## Troubleshooting
@@ -45,4 +42,16 @@ Example:
 
 # Checking the generated code
 
-* TODO what files are generated and to where
+Sample model structure:
+
+![Sample model structure](./images/sampleModelStructure.png)
+
+
+Generated directories/files:
+ - .\emdw-cpp-gen: main directory for the generated codes near the source model
+ - .\emdw-cpp-gen\Comp: directory for uml component which name is "Comp"
+ - .\emdw-cpp-gen\Comp\Package1: directory for uml package called "Package1"
+ - .\emdw-cpp-gen\Comp\Package1\Ping.hh: header file for uml class called "Ping"
+ - .\emdw-cpp-gen\Comp\Package1\Ping.cc: body file for uml class called "Ping"
+ - .\emdw-cpp-gen\Comp\Package1\Pong.hh: header file for uml class called "Pong"
+ - .\emdw-cpp-gen\Comp\Package1\Pong.cc: body file for uml class called "Pong"
