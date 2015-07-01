@@ -2,15 +2,13 @@
 
 Download an [Eclipse Luna SR2 Modeling](https://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr2).
 
-Install features in EMDW category from the [EDMW-MC CI update site](http://static.incquerylabs.com/projects/ericsson/emdw-mc-ci/).
-
-Username/password: ericsson/ericsson2015
+Follow the instructions [here](https://github.com/IncQueryLabs/EMDW-MC/wiki/Getting-Started#installation-from-update-sites) and install features in EMDW category from Composite Update site.
 
 ![Update site selection](./images/installFromUpdateSite.png)
 
 When security warning appears click OK.
 
-After installation you can see the new features in the installation history
+After installation you have to see the new features in the installation history.
 
 ![Installation History](./images/installationHistory.png)
 
