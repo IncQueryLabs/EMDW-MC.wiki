@@ -15,6 +15,8 @@ Additional notes in `code style` provide technical details for the rules.
   * `MultiplicityElement.upperValue instanceOf LiteralUnlimitedNatural`
   * **Reason for deletion**: use `MultiplicityElement.lower()` and `upper()` that handles incorrect ValueSpecifications and always returns values considered default in UML.
 1. A transition triggering signal must have a Reception in the class that contains the state machine for the transition (see [#85](../issues/85)).
+1. Constructor operations have the same name as their containing Class and have `Create` stereotype applied (from the UML Standard profile).
+1. Constructor operations have the same name as their containing Class prefixed with `~` and have `Destroy` stereotype applied (from the UML Standard profile).
 
 ## XTUML-Common
 
