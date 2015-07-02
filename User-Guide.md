@@ -2,13 +2,6 @@
 
 Follow the instructions [here](https://github.com/IncQueryLabs/EMDW-MC/wiki/Getting-Started#installation-from-update-sites) and install the features in the EMDW category from the Composite Update site.
 
-![Update site selection](./images/installFromUpdateSite.png)
-
-Some security warnings may appear regarding unsigned content, this is normal for Eclipse plugins not provided by Eclipse.org, just click OK. In addition, accept all licenses as well.
-
-After the installation has completed and Eclipse has restarted, you should see the new features in the installation details window and in the `Installation history`.
-
-![Installation History](./images/installationHistory.png)
 
 
 # Opening models with Papyrus
