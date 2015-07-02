@@ -13,7 +13,14 @@ After the installation has completed and Eclipse has restarted, you should see t
 
 # Opening models with Papyrus
 
+## If you did not install CDT features
+
 Papyrus has its own perspective defined for working with UML models. In the `Project explorer` related files of a given "model set" (files with same name as a UML model but using different extensions) are collapsed into a virtual element (the virtual element's name will be the same as contained elements'). You can open this virtual element like a directory to access the individual files. Note that double-clicking on any of these files will open the Papyrus editor, instead use the `Open` action from the local menu. Since the Model Compiler generates additional files with the same name as the UML model, these will also be put under the model set (`.xtuml`, `.trace` and `.cppmodel`).
+
+## If you installed CDT features
+
+In Papyrus perspective in the Project Explorer you will not see the model by default. Open **Customize View...** and check out **Di view** then you will see the original files (not the virtual element mentioned before).
+
 
 # Invoking the code generation
 
