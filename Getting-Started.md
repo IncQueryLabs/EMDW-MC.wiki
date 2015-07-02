@@ -1,6 +1,6 @@
 
 ## Required Eclipse:
-* [Eclipse Luna SR2 Modeling](https://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr2)
+* [Eclipse Luna SR2](https://www.eclipse.org/downloads/packages/eclipse-ide-eclipse-committers-442/lunasr2)
 
 ## Installation from update sites
 Username/password: ericsson/ericsson2015
