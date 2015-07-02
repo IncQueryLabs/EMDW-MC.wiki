@@ -39,8 +39,24 @@ The followings are not generated yet:
 
 ## Known issues
 
-* TODO exceptions on save (not contained in resource)
-* TODO exception on CPP transformation (EIQ Rete add/remove during resource unload)
+* Exceptions on saving the UML model in Papyrus
+  * Symptom: 
+
+    ```
+org.eclipse.emf.ecore.resource.Resource$IOWrappedException: The object 'A' is not contained in a resource.
+Caused by: org.eclipse.emf.ecore.xmi.DanglingHREFException: The object 'A' is not contained in a resource.
+    ```
+  * Cause: Some UML elements that are not part of the model are transformed partially, see [#57](../../issues/57)
+  * Solution: Ignore the error, the result of the save is still correct.
+* Exception when running the C++ Code generation
+  * Symptom: 
+    
+    ```
+EMF-IncQuery encountered an error in processing the EMF model. This happened while trying to add the object: CPPFormalParameterImpl
+!STACK 0 java.lang.IllegalStateException at org.eclipse.incquery.runtime.rete.tuple.MaskedTupleMemory.add(MaskedTupleMemory.java:80)
+    ```
+  * Cause: For some reason the parameters of operations invoke duplicate notification on the Rete network, see [#86](../../issues/86)
+  * Solution: Ignore the error, the result of the code generation is still correct.
 
 # Checking the generated code
 
