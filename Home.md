@@ -1,6 +1,4 @@
-Welcome to the EMDW-MC wiki!
-
-Use the **Pages** panel to navigate to the available subpages.
+**Welcome to the EMDW-MC wiki!**
 
 If you are new here, start on [[this page|Getting-Started]] and read the [[user guide|User-Guide]].
 
