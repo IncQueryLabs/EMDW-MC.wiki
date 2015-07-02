@@ -2,7 +2,7 @@
 
 #### Quick links:
 * [[Getting Started|Getting-Started]]
-* [[User Quide|User-Guide]]
+* [[User Guide|User-Guide]]
 * Phases
   * [[UML Integration|UML-Integration]]
   * [[xtUML-CPP Transformation|xtUML-CPP-Transformation]]
