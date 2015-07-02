@@ -1,9 +1,9 @@
 ### Usage
-**Note:** If you are generating CPP code from the UML model, the model elements should be in a component, because the codegeneration runs only on components.
+**Note:** If you are generating CPP code from the UML model, the model elements should be in a component, because the code generation runs only on components.
 
 #### From Papyrus editor
-1. Open the UML diagram in papyrus
-1. Right click on the blank area in the editor and select **Generate CPP code for selected UML model**
+1. Open a Class Diagram created under the root of your UML model in Papyrus
+1. Right click on the blank area in the editor (this is equal to selecting the Model element) and select **Generate CPP code for selected UML model**
 
 #### From xtuml editor
 1. Use the [[UML-Integration]] to generate xtUMLrt model from UML
