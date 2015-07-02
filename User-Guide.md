@@ -33,9 +33,9 @@ The followings are not generated yet:
 
 ## Troubleshooting
 
-* TODO invalid UML model
-* TODO invalid XTUML model
-* TODO unsupported configurations causing the CPP code generation to fail
+* In some cases, you may find that the xtUML model is not created or does not contain every information that you wanted to model in your UML model. This may be caused by not satisfying some of the assumed validation rules, as described on [[this page|Validation-Rules#uml]].
+* The UML-to-xtUML transformation starts immediately after opening the Papyrus editor and modifications are mapped as they are made. However, you have to *save* your UML model in order to trigger the saving of the `.xtuml` file as well.
+* In some cases, the C++ code generation may fail without writing anything on the disk or showing any errors. This may be caused by not satisfying some of the assumed validation rules, as described on [[this page|Validation-Rules#xtuml-common]]
 
 ## Known issues
 
