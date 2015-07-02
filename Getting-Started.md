@@ -21,7 +21,7 @@ If you want to install [EMDW-Runtime](https://github.com/IncQueryLabs/EMDW-Runti
   * EMDW: Installs the core EMDW-MC and EMDW Runtime features and all of their essential requirements.
   * EMDW Developer Features: Includes a full-featured version of the EMF-IncQuery SDK, the VIATRA Tranformation API, CDT and the CUTE C++ testing framework. 
 
-* For more information about EMDW-Runtime features visit its [wiki page](https://github.com/IncQueryLabs/EMDW-Runtime/wiki) 
+* For more information about EMDW-Runtime features visit the [EMDW-Runtime wiki page](https://github.com/IncQueryLabs/EMDW-Runtime/wiki) 
 
 ## Source installation
 
