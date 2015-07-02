@@ -6,9 +6,11 @@
 
 #### Composite Update site
 
-* Use the [EMDW-MC and Runtime composite update site](http://static.incquerylabs.com/projects/ericsson/emdw-ci/)
+* EMDW-MC and Runtime composite update site
+  * Update site: ```https://static.incquerylabs.com/projects/ericsson/milestones/latest/```
   * Username/password: **ericsson/ericsson2015**
   * Select and install the EMDW category
+  * CI update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-ci/```
 * Categories:
   * EMDW: Installs the core EMDW-MC and EMDW Runtime features and all of their essential requirements.
   * EMDW Developer Features: Includes a full-featured version of the EMF-IncQuery SDK, the VIATRA Tranformation API, CDT and the CUTE C++ testing framework. 
