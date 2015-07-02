@@ -12,3 +12,4 @@
   * [[rAlf|RALF-Language-Unit-Tests]]
   * [[Smoke|Smoke-testing-EMDW-MC]]
 * [[Validation Rules|Validation-Rules]]
+* [[Contributor's guide|Contributor's-guide]]
