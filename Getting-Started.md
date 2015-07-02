@@ -1,14 +1,13 @@
 
-## Required Eclipse:
+## Required Eclipse
 * [Eclipse Luna SR2](https://www.eclipse.org/downloads/packages/eclipse-ide-eclipse-committers-442/lunasr2)
 
-## Installation from update sites
-
-Username/password: ericsson/ericsson2015
+## Installation from update site
 
 #### Composite Update site
 
 * Use the [EMDW-MC and Runtime composite update site](http://static.incquerylabs.com/projects/ericsson/emdw-ci/)
+  * Username/password: **ericsson/ericsson2015**
   * Select and install the EMDW category
 * Categories:
   * EMDW: Installs the core EMDW-MC and EMDW Runtime features and all of their essential requirements.
@@ -22,7 +21,7 @@ After the installation has completed and Eclipse has restarted, you should see t
 
 ![Installation History](./images/installationHistory.png)
 
-#### Following steps
+## Following steps
  
 * For more information about the **EMDW-MC features** visit the [EMDW-MC user guide wiki](https://github.com/IncQueryLabs/EMDW-MC/wiki/User-Guide)
 * For more information about **EMDW-Runtime features** visit the [EMDW-Runtime wiki page](https://github.com/IncQueryLabs/EMDW-Runtime/wiki) 
