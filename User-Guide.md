@@ -60,10 +60,11 @@ EMF-IncQuery encountered an error in processing the EMF model. This happened whi
 
 # Checking the generated code
 
+The [[following|CPP-Code-Generation#after-the-code-generation]] page describes how you can use the generated code through several examples.
+
 Sample model structure:
 
 ![Sample model structure](./images/sampleModelStructure.png)
-
 
 Generated directories/files:
  - .\emdw-cpp-gen: main directory for the generated codes near the source model
