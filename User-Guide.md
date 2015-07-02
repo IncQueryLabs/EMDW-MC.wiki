@@ -1,8 +1,6 @@
-# Installation
+### Installation
 
-Follow the instructions [here](https://github.com/IncQueryLabs/EMDW-MC/wiki/Getting-Started#installation-from-update-sites) and install the features in the EMDW category from the Composite Update site.
-
-
+If you haven't installed EMDW-MC into your Eclipse please follow the instructions from [here](https://github.com/IncQueryLabs/EMDW-MC/wiki/Getting-Started#installation-from-update-sites) 
 
 # Opening models with Papyrus
 
