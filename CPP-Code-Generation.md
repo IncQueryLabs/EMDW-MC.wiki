@@ -35,5 +35,5 @@ If you have generated code from a [single class containing a statemachine](https
 
 ### Example models
 You can find a simple example that contains a single TEST class [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.cpp.transformation.test/model/SimpleModelWithStateMachine).<br/>
-You can find the PingPong example model [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/Test_Ping_Pong/model)
-You can find more example models [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.cpp.transformation.test/model)
+You can find the PingPong example model [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/Test_Ping_Pong/model).<br/>
+You can find more example models [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.cpp.transformation.test/model).
