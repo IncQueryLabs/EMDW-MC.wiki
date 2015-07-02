@@ -2,27 +2,24 @@
 
 Download an [Eclipse Luna SR2 Modeling](https://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr2).
 
-Follow the instructions [here](https://github.com/IncQueryLabs/EMDW-MC/wiki/Getting-Started#installation-from-update-sites) and install features in EMDW category from Composite Update site.
+Follow the instructions [here](https://github.com/IncQueryLabs/EMDW-MC/wiki/Getting-Started#installation-from-update-sites) and install the features in the EMDW category from the Composite Update site.
 
 ![Update site selection](./images/installFromUpdateSite.png)
 
-When security warning appears click OK.
+Some security warnings may appear regarding unsigned content, this is normal for Eclipse plugins not provided by Eclipse.org, just click OK. In addition, accept all licenses as well.
 
-After installation you have to see the new features in the installation history.
+After the installation has completed and Eclipse has restarted, you should see the new features in the installation details window and in the `Installation history`.
 
 ![Installation History](./images/installationHistory.png)
 
 
 # Opening models with Papyrus
 
-You can open any perspective with Open Perpective button or just switch already used ones with buttons on perpective toolbar.
-
-When you use the Papyrus perspective the "model sets" (files with same name and different extension in a directory) are collapsed into a virtual element (the virtual element's name will be the same as contained elements'). You can open this virtual element like a directory and here will be the cppmodel and the xtuml model for the original uml model.
-
+Papyrus has its own perspective defined for working with UML models. In the `Project explorer` related files of a given "model set" (files with same name as a UML model but using different extensions) are collapsed into a virtual element (the virtual element's name will be the same as contained elements'). You can open this virtual element like a directory to access the individual files. Note that double-clicking on any of these files will open the Papyrus editor, instead use the `Open` action from the local menu. Since the Model Compiler generates additional files with the same name as the UML model, these will also be put under the model set (`.xtuml`, `.trace` and `.cppmodel`).
 
 # Invoking the code generation
 
-The model compiler is invokable using the Papyrus editor's context menu's `Generate CPP code for selected UML model` entry. This just appears in the main class diagram.
+The model compiler can be executed using the local menu of the Papyrus editor when the selection is a Model object. `Generate CPP code for selected UML model` entry. This just appears in the main class diagram.
 
 ![Context menu](./images/codegenContextMenu.png)
 
