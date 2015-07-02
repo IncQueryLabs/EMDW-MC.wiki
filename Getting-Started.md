@@ -6,7 +6,6 @@
 Username/password: ericsson/ericsson2015
 
 #### Composite Update site
-If you want to install [EMDW-Runtime](https://github.com/IncQueryLabs/EMDW-Runtime) as well:
 
 * Use the [EMDW-MC and Runtime composite update site](http://static.incquerylabs.com/projects/ericsson/emdw-ci/)
   * Select and install the EMDW category
