@@ -1,4 +1,4 @@
-### Installation
+### Prerequisites
 
 If you haven't installed EMDW-MC into your Eclipse please follow the instructions from [here](https://github.com/IncQueryLabs/EMDW-MC/wiki/Getting-Started#installation-from-update-sites) 
 
