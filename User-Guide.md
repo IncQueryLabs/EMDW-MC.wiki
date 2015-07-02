@@ -1,7 +1,5 @@
 # Installation
 
-Download an [Eclipse Luna SR2 Modeling](https://www.eclipse.org/downloads/packages/eclipse-modeling-tools/lunasr2).
-
 Follow the instructions [here](https://github.com/IncQueryLabs/EMDW-MC/wiki/Getting-Started#installation-from-update-sites) and install the features in the EMDW category from the Composite Update site.
 
 ![Update site selection](./images/installFromUpdateSite.png)
