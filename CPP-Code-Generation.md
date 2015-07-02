@@ -33,6 +33,7 @@ If you have generated code from a [single class containing a statemachine](https
   * Note that you will have to edit [`Test_FSM.cc`](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/Dummy_StateMachine/Test_FSM/Test_FSM.cc) and [`Test_Package_decl.hh`](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/Dummy_StateMachine/Test_FSM/Main_Package/Test_Component/Test_Package_decl.hh) if your XTClass is not called `TEST`. Additionally you have to edit the namespaces and the fully qualified names if the class is not in the `::Test_FSM::Test_Component::Test_Package` namespace.
 1. Compile and run the code to see trace information on the standard output
 
-### Example model
-You can find a simple example that contains a single TEST class [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.umlintegration.transformation.test/model/worker).<br/>
+### Example models
+You can find a simple example that contains a single TEST class [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.cpp.transformation.test/model/SimpleModelWithStateMachine).<br/>
+You can find the PingPong example model [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/Test_Ping_Pong/model)
 You can find more example models [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.cpp.transformation.test/model)
