@@ -7,7 +7,7 @@
 #### Composite Update site
 
 * EMDW-MC and Runtime composite update site
-  * Update site: ```https://static.incquerylabs.com/projects/ericsson/milestones/latest/```
+  * Update site: ```http://static.incquerylabs.com/projects/ericsson/milestones/latest/```
   * Username/password: **ericsson/ericsson2015**
   * Select and install the EMDW category
   * CI update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-ci/```
