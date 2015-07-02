@@ -23,6 +23,6 @@ After the installation has completed and Eclipse has restarted, you should see t
 
 ## Following steps
  
-* For more information about the **EMDW-MC features** visit the [EMDW-MC user guide wiki](https://github.com/IncQueryLabs/EMDW-MC/wiki/User-Guide)
-* For more information about **EMDW-Runtime features** visit the [EMDW-Runtime wiki page](https://github.com/IncQueryLabs/EMDW-Runtime/wiki) 
+* For more information about **EMDW-MC features** visit the [EMDW-MC user guide](https://github.com/IncQueryLabs/EMDW-MC/wiki/User-Guide)
+* For more information about **EMDW-Runtime features** visit the [EMDW-Runtime wiki](https://github.com/IncQueryLabs/EMDW-Runtime/wiki) 
 
