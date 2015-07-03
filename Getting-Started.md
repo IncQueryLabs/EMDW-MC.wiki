@@ -15,7 +15,7 @@
 * Categories:
   * **EMDW**: Installs the core EMDW-MC and EMDW Runtime features and all of their essential requirements.
     * Note that compiling and running the generated code is not considered a *feature* and therefore the Eclipse CDT is not installed if you select all features of this category.
-  * **EMDW Developer** Features: Includes a full-featured version of the tools needed for developing the EMDW framework
+  * **EMDW Developer Features**: Includes a full-featured version of the tools needed for developing the EMDW framework
     * EMF-IncQuery SDK
     * VIATRA Tranformation API
     * Eclipse C/C++ Development Tools (CDT)
