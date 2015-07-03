@@ -15,7 +15,7 @@ In Papyrus perspective in the Project Explorer you will not see the model by def
 
 # Invoking the code generation
 
-The model compiler can be executed using the local menu of the Papyrus editor when the selection is a Model object. `Generate CPP code for selected UML model` entry. This just appears in the main class diagram.
+The model compiler can be executed using the local menu of the Papyrus editor when the selection is a Model object. `Generate CPP code for selected UML model` entry. This just appears when right clicking in any diagram placed under the Model directly.
 
 ![Context menu](./images/codegenContextMenu.png)
 
