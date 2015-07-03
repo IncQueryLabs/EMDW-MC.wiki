@@ -14,7 +14,12 @@
     * ***Warning:*** while we work hard to keep the CI build usable at all times, you may run into installation and usability issues!
 * Categories:
   * EMDW: Installs the core EMDW-MC and EMDW Runtime features and all of their essential requirements.
-  * EMDW Developer Features: Includes a full-featured version of the EMF-IncQuery SDK, the VIATRA Tranformation API, CDT and the CUTE C++ testing framework. 
+    * Note that compiling and running the generated code is not considered a *feature* and therefore the Eclipse CDT is not installed if you select all features of this category.
+  * EMDW Developer Features: Includes a full-featured version of the tools needed for developing the EMDW framework
+    * EMF-IncQuery SDK
+    * VIATRA Tranformation API
+    * Eclipse C/C++ Development Tools (CDT)
+    * CUTE C++ testing framework
 
 ![Update site selection](./images/installFromUpdateSite.png)
 
