@@ -2,7 +2,9 @@
 
 ## Installation
 
-Download rALF
+* Open the EMDW update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-ci/```
+* Download the 
+![Installation](./images/rALF-installation.png)
 ## Using rALF
 
 rALF can be used three different ways:
