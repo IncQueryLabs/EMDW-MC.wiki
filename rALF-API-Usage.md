@@ -7,7 +7,12 @@ The EMDW-MC project uses a simplified version of the ALF language to define the 
 The usage of these API classes relies on the [Google Guice](https://github.com/google/guice/wiki/GettingStarted) dependency injection framework.
 ## rALF API classes
 
+Tha rALF API at this early stage, consists of two main main interfaces. Each one of these interfaces has one reference implementation. Naturally, custom implementations can be defined by the user.
+
 ### IReducedAlfParser
+
+The IReducedAlfParser interface enables the user to create an ALF AST (Abstract Syntax Tree) based on a given ALF code segment, or behavioral unit containing the aforementioned code segment.
+The reference implementation (ReducedAlfParser.class) creates a synthetic resource for the rALF AST. If the resource is loaded, it is filled with the rALF AST. This approach is similar to the way Xtext based editors parse domain specific languages. 
 
 ```java
 public interface IReducedAlfParser {
@@ -28,6 +33,8 @@ public interface IReducedAlfParser {
 }
 ```
 ### IReducedAlfGenerator
+
+The IReducedAlfGenerator interface provides support for the creation of C++ code snippets based on rALF ASTs or AST fragments. It also has methods for generating C++ snippets from rALF snippets in one step, using a specified IReducedALFParser instance.
 
 ```java
 public interface IReducedAlfGenerator {
@@ -65,8 +72,22 @@ public interface IReducedAlfGenerator {
 
 ## Examples
 
+The usage of this programming interface, is demonstrated via the following example JUnit test: [Example test location](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.uml.ralf.tests/src/com/incquerylabs/uml/ralf/tests/example/ExampleTest.xtend).
+
+During the usage of this API the following main steps need to be undertaken:
+ * Define injector provider.
+  * This injector provider should create an injector consisting of the following modules:
+    * ReducedAlfLanguageRuntimeModule: This module is responsible for the initialization of the rALF parser among other language framework elements.
+    * A new module that defines the binding rules of the API classes (Note that the introduction of a module class that does this is planned, this way less boilerplate code is needed).
+ * Create an injector using the injector provider.
+ * Create API class instances using the injector.
+ * Use the API classes.
+ 
 ### Example Injector Provider
 
+Google Guice injectors can be defined using modules, sets of binding rules. If the injector receives a request to instantiate a certain class or interface, it consults its binding definitions, and based on them, instantiates the correct instance.
+In the following section, the injector provider required to use the API is shown.
+  
 ```java
 public class ReducedAlfLanguageJUnitInjectorProvider extends ReducedAlfLanguageInjectorProvider {
 
@@ -108,6 +129,8 @@ public class ReducedAlfLanguageJUnitInjectorProvider extends ReducedAlfLanguageI
 }
 ```
 ### Example Test Case
+
+Once the injector provider is created, it is time to use the API classes. As shown in the example test case below, create an injector using the created injector provider. Use this injector to instantiate the parser and generator classes. Finally, use the API to parse a rALF code fragment, and the generator to generate the C++ code snippets. 
 
 ```java
 class ExampleTest {
@@ -156,3 +179,7 @@ class ExampleTest {
 }
 ```
 
+## Project Locations
+
+ * [API package](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf/src/com/incquerylabs/uml/ralf/api)
+ * [Example test case](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.uml.ralf.tests/src/com/incquerylabs/uml/ralf/tests/example/ExampleTest.xtend)
