@@ -4,10 +4,10 @@
 
 The EMDW-MC project uses a simplified version of the ALF language to define the dynamic behavior of xtUML models. The rALF parser and generator API can be used to parse these action code segments, and generate C++ code fragments based off of them.
 
-The usage of these API classes relies on the [Google Guice](https://github.com/google/guice/wiki/GettingStarted) dependency injection framework.
+The usage of these API classes, similar to Xtext, relies on the [Google Guice](https://github.com/google/guice/wiki/GettingStarted) dependency injection framework.
 ## rALF API classes
 
-Tha rALF API at this early stage, consists of two main main interfaces. Each one of these interfaces has one reference implementation. Naturally, custom implementations can be defined by the user.
+Tha rALF API at this stage, consists of two main main interfaces. Each one of these interfaces has one reference implementation. Naturally, custom implementations can be defined by the user.
 
 ### IReducedAlfParser
 
@@ -78,7 +78,7 @@ During the usage of this API the following main steps need to be undertaken:
  * Define injector provider.
   * This injector provider should create an injector consisting of the following modules:
     * ReducedAlfLanguageRuntimeModule: This module is responsible for the initialization of the rALF parser among other language framework elements.
-    * A new module that defines the binding rules of the API classes (Note that the introduction of a module class that does this is planned, this way less boilerplate code is needed).
+    * A new module that defines the binding rules of the API classes (Note that the introduction of a module class that does this is planned, this way less boilerplate code is needed). A specific binding of the interface [IUMLContextProvider](https://github.com/IncQueryLabs/EMDW-MC/blob/master/plugins/com.incquerylabs.uml.ralf/src/com/incquerylabs/uml/ralf/scoping/IUMLContextProvider.java) is used to connect the parsed text to a UML model instance.
  * Create an injector using the injector provider.
  * Create API class instances using the injector.
  * Use the API classes.
@@ -115,6 +115,7 @@ public class ReducedAlfLanguageJUnitInjectorProvider extends ReducedAlfLanguageI
         Module customizations = new Module() {
             @Override
             public void configure(Binder binder) {
+                //UML Context Provider
                 binder.bind(IUMLContextProvider.class).toInstance(new TestUMLContextProvider());
                 binder.bind(ReducedAlfSnippetCompiler.class).toInstance(new ReducedAlfSnippetCompiler());
                 binder.bind(IReducedAlfGenerator.class).to(ReducedAlfGenerator.class);
