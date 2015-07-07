@@ -3,8 +3,10 @@
 ## Installation
 
 * Open the EMDW update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-ci/```
-* Download the 
+* Download the ''Reduced Alf Language SDK feature''
+
 ![Installation](./images/rALF-installation.png)
+
 ## Using rALF
 
 rALF can be used three different ways:
