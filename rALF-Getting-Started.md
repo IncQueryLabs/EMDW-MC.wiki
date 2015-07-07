@@ -27,4 +27,4 @@ With an Opaque Behaviour selected, the ''Properties'' view allows the selection 
 ## Known issues
 
 * The content assist can offer elements that are not applicable at the current location. However, the inserted element should be correctly marked as invalid.
-* [[Open bugs|../issues?q=is:open+is:issue+label:"Action+language"]]
+* [../issues?q=is:open+is:issue+label:"Action+language"](Open bugs)
