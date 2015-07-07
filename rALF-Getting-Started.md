@@ -2,10 +2,29 @@
 
 ## Installation
 
+Download rALF
 ## Using rALF
 
 rALF can be used three different ways:
 
 1. It is integrated into the Properties view of OpaqueBehaviour instances.
-2. Text files with ralf extension can be edited. In this mode, UML references cannot be used.
+2. Text files with ralf extension can be edited. In this mode, UML references cannot be used (only statements and expressions with built-it types).
 3. Programmatically, see [[rALF-API-Usage]]
+
+### Integrated editor
+Opaque behaviors can be added to a class using the popup menu from the ''Model Explorer'' view, and then the created behavior can be edited directly in the ''Properties'' view.
+
+![Adding an Opaque Behaviour to a class](./images/rALF-opaque-create-me.png)
+
+An Opaque Behaviour can also be created directly in the 'Properties' view of a State Diagram by adding a new Entry/Exit action for a state.
+
+![Adding an Entry/Exit action to a state](./images/rALF-state-createopaque.png)
+
+With an Opaque Behaviour selected, the ''Properties'' view allows the selection of a definition language (use '''rALF'''), and after that the creation of code.
+
+![Editing an Opaque Behaviour in the Properties View](./images/rALF-opaque-behaviour.png)
+
+## Known issues
+
+* The content assist can offer elements that are not applicable at the current location. However, the inserted element should be correctly marked as invalid.
+* [[Open bugs|../issues?q=is:open+is:issue+label:"Action+language"]]
