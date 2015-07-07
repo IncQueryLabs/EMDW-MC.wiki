@@ -1,6 +1,6 @@
 
 ## Required Eclipse
-* [Eclipse IDE for Eclipse Committers](https://www.eclipse.org/downloads/packages/eclipse-ide-eclipse-committers-450/marsr)
+* [Eclipse IDE for Eclipse Committers (Mars)](https://www.eclipse.org/downloads/packages/eclipse-ide-eclipse-committers-450/marsr)
 
 ## Installation from update site
 
