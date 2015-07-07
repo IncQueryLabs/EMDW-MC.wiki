@@ -1,6 +1,6 @@
 
 ## Required Eclipse
-* [Eclipse Luna SR2](https://www.eclipse.org/downloads/packages/eclipse-ide-eclipse-committers-442/lunasr2)
+* [Eclipse IDE for Eclipse Committers](https://www.eclipse.org/downloads/packages/eclipse-ide-eclipse-committers-450/marsr)
 
 ## Installation from update site
 
