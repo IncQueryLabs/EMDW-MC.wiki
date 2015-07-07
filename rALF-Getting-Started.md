@@ -3,7 +3,7 @@
 ## Installation
 
 * Open the EMDW update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-ci/```
-* Download the ''Reduced Alf Language SDK feature''
+* Download the _Reduced Alf Language SDK feature_
 
 ![Installation](./images/rALF-installation.png)
 
@@ -16,7 +16,7 @@ rALF can be used three different ways:
 3. Programmatically, see [[rALF-API-Usage]]
 
 ### Integrated editor
-Opaque behaviors can be added to a class using the popup menu from the ''Model Explorer'' view, and then the created behavior can be edited directly in the ''Properties'' view.
+Opaque behaviors can be added to a class using the popup menu from the _Model Explorer_ view, and then the created behavior can be edited directly in the _Properties_ view.
 
 ![Adding an Opaque Behaviour to a class](./images/rALF-opaque-create-me.png)
 
@@ -24,7 +24,7 @@ An Opaque Behaviour can also be created directly in the 'Properties' view of a S
 
 ![Adding an Entry/Exit action to a state](./images/rALF-state-createopaque.png)
 
-With an Opaque Behaviour selected, the ''Properties'' view allows the selection of a definition language (use '''rALF'''), and after that the creation of code.
+With an Opaque Behaviour selected, the _Properties_ view allows the selection of a definition language (use **rALF**), and after that the creation of code.
 
 ![Editing an Opaque Behaviour in the Properties View](./images/rALF-opaque-behaviour.png)
 
