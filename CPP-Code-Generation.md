@@ -33,6 +33,13 @@ If you have generated code from a [single class containing a statemachine](https
   * Note that you will have to edit [`Test_FSM.cc`](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/Dummy_StateMachine/Test_FSM/Test_FSM.cc) and [`Test_Package_decl.hh`](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/Dummy_StateMachine/Test_FSM/Main_Package/Test_Component/Test_Package_decl.hh) if your XTClass is not called `TEST`. Additionally you have to edit the namespaces and the fully qualified names if the class is not in the `::Test_FSM::Test_Component::Test_Package` namespace.
 1. Compile and run the code to see trace information on the standard output
 
+#### C++ settings on Windows
+If you use Windows you need some extra settings to run C++ code:
+
+1. Open project's Properties and Under C/C++ Build In the Tool Chain Editor setup the Current toolchain to Cygwin GCC.
+1. Open run configuration and add PATH as an environment variable if it does not exist (if you have CUTE for testing you can copy this variable from the test configuration).
+1. If you need to use the built project you also need to set dll instead of so as an Artifact extension (Project Properties --> C/C++ Build --> Settings --> Build Artifact).
+
 ### Example models
 You can find a simple example that contains a single TEST class [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.cpp.transformation.test/model/SimpleModelWithStateMachine).<br/>
 You can find the PingPong example model [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/Test_Ping_Pong/model).<br/>
