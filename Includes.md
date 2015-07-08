@@ -17,6 +17,7 @@
 * Package (inside component)
   * hh
     * parent component's decl
+    * TODO legacy package decl-def was used in case of package level type definitions
   * cc
     * package header
     * other build-in classes used in the action code
@@ -35,3 +36,5 @@
     * own main hh
   * decl
     * should not include anything 
+    * TODO maybe something else needed for component level type definitions
+    * TODO global declarations
