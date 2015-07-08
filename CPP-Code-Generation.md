@@ -36,9 +36,9 @@ If you have generated code from a [single class containing a statemachine](https
 #### C++ settings on Windows
 If you use Windows you need some extra settings to run C++ code:
 
-1. Open project's Properties and Under C/C++ Build In the Tool Chain Editor setup the Current toolchain to Cygwin GCC.
+1. Open project's Properties and under C/C++ Build in the Tool Chain Editor setup the Current toolchain to Cygwin GCC.
 1. Open run configuration and add PATH as an environment variable if it does not exist (if you have CUTE for testing you can copy this variable from the test configuration).
-1. If you need to use the built project you also need to set dll instead of so as an Artifact extension (Project Properties --> C/C++ Build --> Settings --> Build Artifact).
+1. If you need to use the built project you also need to set dll instead of so as an Artifact extension (Project Properties → C/C++ Build → Settings → Build Artifact).
 
 ### Example models
 You can find a simple example that contains a single TEST class [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/tests/com.incquerylabs.emdw.cpp.transformation.test/model/SimpleModelWithStateMachine).<br/>
