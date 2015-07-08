@@ -72,9 +72,7 @@ public interface IReducedAlfGenerator {
 
 ## Examples
 
-The usage of this programming interface, is demonstrated via the following example JUnit test: [Example test location](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.uml.ralf.tests/src/com/incquerylabs/uml/ralf/tests/example/ExampleTest.xtend).
-
-During the usage of this API the following main steps need to be undertaken:
+During the usage of the rALF API the following main steps need to be undertaken:
  * Define injector provider.
   * This injector provider should create an injector consisting of the following modules:
     * ReducedAlfLanguageRuntimeModule: This module is responsible for the initialization of the rALF parser among other language framework elements.
@@ -82,11 +80,20 @@ During the usage of this API the following main steps need to be undertaken:
  * Create an injector using the injector provider.
  * Create API class instances using the injector.
  * Use the API classes.
+
+The usage of this programming interface, is demonstrated via two example JUnit tests located in the following project: [Example test location](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.uml.ralf.tests/src/com/incquerylabs/uml/ralf/tests/example/ExampleTest.xtend). Each one of these unit tests aims to show different scenarios the API can be used in.
+
+ * JUnitPrimitiveTypeExampleTest: This basic JUnit test shows the usage of the API, without connecting it to an existing UML model. Because of this, only primitive types (Integer, Real, String, Boolean) can be used. 
+ * PluginUMLTypeExampleTest: This JUnit Plug-In test uses UML types, classes and signals specified by an example uml model located in its /model folder.
  
-### Example Injector Provider
+### Usage with Primitive Types Only
+
+According to the above-specified points, in this case the following classes need to be implemented:
+
+#### Injector and Context Provider
 
 Google Guice injectors can be defined using modules, sets of binding rules. If the injector receives a request to instantiate a certain class or interface, it consults its binding definitions, and based on them, instantiates the correct instance.
-In the following section, the injector provider required to use the API is shown.
+In the following section, the injector provider required to use the API is shown. As in this basic case only primitive types are used, the [injector provider](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.uml.ralf.tests/src/com/incquerylabs/uml/ralf/tests/util/ReducedAlfLanguageJUnitInjectorProvider.java) and [UML context provider](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.uml.ralf.tests/src/com/incquerylabs/uml/ralf/tests/util/TestUMLContextProvider.xtend) locatied in the rALF test project can utilized.
   
 ```java
 public class ReducedAlfLanguageJUnitInjectorProvider extends ReducedAlfLanguageInjectorProvider {
@@ -129,12 +136,35 @@ public class ReducedAlfLanguageJUnitInjectorProvider extends ReducedAlfLanguageI
 
 }
 ```
-### Example Test Case
+
+```java
+//The only responsibility of this context provider is to return the four basic primitive types.
+//This functionality is already implemented in the AbstractUMLContextProvider, so it only implements its abstract methods and adds no further functionality.
+class TestUMLContextProvider extends AbstractUMLContextProvider {
+
+	val Resource resource
+
+	new() {
+		val set = new ResourceSetImpl()
+		UMLResourcesUtil.init(set)
+		resource = set.getResource(URI.createURI(UMLResource.UML_PRIMITIVE_TYPES_LIBRARY_URI), true)
+	}
+
+	override getPrimitivePackage() {
+		EcoreUtil.getObjectByType(resource.getContents(), UMLPackage.Literals.PACKAGE) as Package
+	}
+	
+	override getContainerResource() {
+		resource
+	}
+}
+```
+#### Usage in Test Cases
 
 Once the injector provider is created, it is time to use the API classes. As shown in the example test case below, create an injector using the created injector provider. Use this injector to instantiate the parser and generator classes. Finally, use the API to parse a rALF code fragment, and the generator to generate the C++ code snippets. 
 
 ```java
-class ExampleTest {
+class JUnitPrimitiveTypeExampleTest {
 	// Injector that creates the parser and the generator
 	Injector injector;
 	IReducedAlfGenerator generator
@@ -149,38 +179,218 @@ class ExampleTest {
 		injector = provider.injector
 		generator = injector.getInstance(IReducedAlfGenerator)
 		parser = injector.getInstance(IReducedAlfParser)
-
 	}
 
 	@Test
 	def exampleTestCase() {
-		snippetCompilerTest(
-		'''
+		val input = '''
 		Integer x = (1 + 2) * 3 + -4;
 		++x;
 		Integer y = x;
 		y = x - 15;
 		if ((x > 3) && !(y < -5)) {
 			x--;
-		}''', '''
+		}'''
+		
+		val expected = '''
 		PrimitiveTypes::Integer x = (1 + 2) * 3 + -4;
 		++x;
 		PrimitiveTypes::Integer y = x;
 		y = x - 15;
 		if ((x > 3) && !(y < -5)) {
 			x--;
-		}''')
-	}
-
-	def snippetCompilerTest(String input, String expected) {
-		//the usage of the generator can be seen here.
-		val snippet = generator.createSnippet(input, parser)
+		}'''
+		
+		//create AST
+		val ast = parser.parse(input)
+		//generate snippet from AST
+		val snippet = generator.createSnippet(ast)
 		assertEquals("The created snippet does not match the expected result", expected, snippet)
 	}
 }
 ```
 
+### Usage with UML models
+
+According to the above-specified points, in this case the following classes need to be implemented:
+
+#### Injector and Context Provider
+
+In this case, the UML context provider needs to be connected to an existing UML model. Therefore, the Injector provider needs to be modified in a manner that it specifies the location of the aforementioned UML model.
+  
+```java
+// This class is responsible for creating an injector for JUnit Plugin tests that use an UML model.
+// Instead of a primitive context provider, it uses a context provider that returns UML Classes, Types, signals, properties and associations 
+// based on a given UML model.
+public class ReducedAlfLanguagePluginInjectorProvider extends ReducedAlfLanguageInjectorProvider {
+    private static final String LANGUAGE_NAME = "rALF";
+    
+    @Override
+    protected Injector internalCreateInjector() {
+        // register default ePackages
+        if (!Resource.Factory.Registry.INSTANCE.getExtensionToFactoryMap().containsKey("ecore"))
+            Resource.Factory.Registry.INSTANCE.getExtensionToFactoryMap().put("ecore",
+                    new org.eclipse.emf.ecore.xmi.impl.EcoreResourceFactoryImpl());
+        if (!Resource.Factory.Registry.INSTANCE.getExtensionToFactoryMap().containsKey("xmi"))
+            Resource.Factory.Registry.INSTANCE.getExtensionToFactoryMap().put("xmi",
+                    new org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl());
+        if (!Resource.Factory.Registry.INSTANCE.getExtensionToFactoryMap().containsKey("xtextbin"))
+            Resource.Factory.Registry.INSTANCE.getExtensionToFactoryMap().put("xtextbin",
+                    new org.eclipse.xtext.resource.impl.BinaryGrammarResourceFactoryImpl());
+        if (!EPackage.Registry.INSTANCE.containsKey(org.eclipse.xtext.XtextPackage.eNS_URI))
+            EPackage.Registry.INSTANCE.put(org.eclipse.xtext.XtextPackage.eNS_URI,
+                    org.eclipse.xtext.XtextPackage.eINSTANCE);
+        //Create the base rALF module
+        Module runtimeModule = (Module) new com.incquerylabs.uml.ralf.ReducedAlfLanguageRuntimeModule();
+        //Create a new module that binds the API classes
+        Module customizations = new Module() {
+
+            @Override
+            public void configure(Binder binder) {
+                //Here the path of a given UML model is specified.
+                TestModelUMLContextProvider provider = new TestModelUMLContextProvider("/com.incquerylabs.uml.ralf.tests.examples/model/model.uml");
+                binder.bind(IUMLContextProvider.class).toInstance(provider);
+                binder.bind(TestModelUMLContextProvider.class).toInstance(provider);
+                binder.bind(IReducedAlfParser.class).toInstance(new ReducedAlfParser(LANGUAGE_NAME));
+                binder.bind(IReducedAlfGenerator.class).to(ReducedAlfGenerator.class);
+            }
+        };
+        return Guice.createInjector(runtimeModule, customizations);
+    }
+
+}
+```
+
+As for the uml context provider:
+
+```java
+/**
+ * This context provider loads an UML model from a .uml file, returns the known classes, 
+ * types, signals of a given UML model. Also provides an interface for querying the 
+ * associations and properties of a given class
+ * 
+ */
+@Singleton
+class TestModelUMLContextProvider extends IncQueryBasedUMLContextProvider {
+	//The UML model object loaded from the specified .uml file
+	var Model model
+	//Resource containing the UML model
+	var Resource resource
+	//Fully qualified name of the "this" element. This is needed as in the test cases, no editor is at 
+	//present, therefore the uml containing the given snippet cannot be queried from the editor.
+	var String elementFQN
+
+	new(String location) {
+		//In the constructor, the model is loaded.
+		val resourceSet = new ResourceSetImpl
+		resource = resourceSet.createResource(URI.createPlatformPluginURI(location, true)) => [
+			load(#{})
+		]
+		if (resource.allContents.filter(typeof(Model)).size > 0) {
+			model = resource.allContents.filter(typeof(Model)).head
+		}
+	}
+	
+	public def setElementFQN(String elementFQN) {
+		this.elementFQN = elementFQN;
+	}
+
+	override protected getPrimitivePackage() {
+		EcoreUtil.getObjectByType(resource.getContents(), UMLPackage.Literals.PACKAGE) as Package
+	}
+	
+	override protected getContextObject() {
+		// The element whose fully qualified name maches the specified "this" object name will be returned.
+		var elements = model.allOwnedElements.filter(NamedElement).filter[qualifiedName == elementFQN]
+		if(elements.size >0){
+			return elements.head
+		}
+		return null;
+	}
+	
+	override protected doGetEngine() {
+		//Returns a new IncQuery engine on the model
+        IncQueryEngine.on(new EMFScope(model.eResource.resourceSet));
+	}
+	
+}
+```
+#### Usage in Test Cases
+
+The usage of these classes in the test cases is similar to the previous case. This time however, if a 'this' operator is used, we need to specify to which UML element the action code to be parsed belongs to. This can be done, via handing the fully qualified name (FQN) of the given element to the uml context provider.
+
+```java
+class PluginUMLTypeExampleTest {
+	// Injector that creates the parser, the generator and the UML context provider
+	Injector injector;
+	IReducedAlfGenerator generator
+	IReducedAlfParser parser
+	//The UML context provider informs the parser about classes, types and signals defined in the UML model,
+	//and the "this" object as well. (The object the action code under parsing belongs to.) 
+	TestModelUMLContextProvider context
+	
+	@Before
+	def void init() {
+		// Get an injector instance from the provider defined by the user
+		// In this provider, we can define that certain which interface is implemented by which class. 
+		// If the specified interface is required, the injector will then create an instance of the specified class. 
+		var provider = new ReducedAlfLanguagePluginInjectorProvider();
+		injector = provider.injector
+		generator = injector.getInstance(IReducedAlfGenerator)
+		parser = injector.getInstance(IReducedAlfParser)
+		context = injector.getInstance(TestModelUMLContextProvider)
+	}
+	
+	@Test
+	def sendSignalExampleTest(){
+		//This example test case uses the model of the Ping-Pong example. 
+		//It parses the action code describing a ping signal being sent to a new Pong object
+		
+		val input = '''
+			Pong p = new Pong();
+			ping_s s = new ping_s();
+			send s => p->ping;'''
+			
+		val expected = '''
+			model::Comp::Pong p = new model::Comp::Pong();
+			model::Comp::Pong::ping_s s = new model::Comp::Pong::ping_s();
+			p->ping->generate_event(s);'''
+			
+		//create AST
+		val ast = parser.parse(input)
+		//generate snippets
+		val snippet = generator.createSnippet(ast)
+		//compare results
+		assertEquals("The created snippet does not match the expected result",expected,snippet)
+	}
+	
+	@Test
+	def sendSignalExampleTest_This(){
+		//This example test case uses the model of the Ping-Pong example. 
+		//It parses the action code describing a ping signal being sent to the "ping" attribute (association end) of the current object.
+		
+		val input = '''
+			send new ping_s() => this->ping;'''
+			
+		val expected = '''
+			this->ping->generate_event(new model::Comp::Pong::ping_s());'''
+		
+		//As in this test case there is no editor attached to the UML model, the qualified name of the current type needs to be specified.
+		val thisFQN = "model::Comp::Pong"
+		
+		//Hand the name of the current type to the context provider
+		context.elementFQN = thisFQN
+		
+		//create AST
+		val ast = parser.parse(input)
+		//generate snippets
+		val snippet = generator.createSnippet(ast)
+		//compare results
+		assertEquals("The created snippet does not match the expected result",expected,snippet)
+	}
+}
+```
 ## Project Locations
 
  * [API package](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf/src/com/incquerylabs/uml/ralf/api)
- * [Example test case](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.uml.ralf.tests/src/com/incquerylabs/uml/ralf/tests/example/ExampleTest.xtend)
+ * [Example tests](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.uml.ralf.tests/src/com/incquerylabs/uml/ralf/tests/example/ExampleTest.xtend)
