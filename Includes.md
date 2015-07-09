@@ -12,7 +12,7 @@
       * Event
   * cc
     * class header
-    * other build-in headers used in the action code
+    * other built-in headers used in the action code
     * parent component's def
 * Package (inside component)
   * hh
@@ -20,7 +20,7 @@
     * TODO legacy package decl-def was used in case of package level type definitions
   * cc
     * package header
-    * other build-in classes used in the action code
+    * other built-in classes used in the action code
     * parent component's def 
 * Component
   * main hh
@@ -29,7 +29,7 @@
   * main cc
     * main hh (not necessary, but advisable) 
     * own def
-    * other build-in classes used in the action code    
+    * other built-in classes used in the action code    
   * def 
     * all owned classes header
     * all owned packages header
