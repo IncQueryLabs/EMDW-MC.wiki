@@ -8,7 +8,8 @@ PS: Partly Supported
 
 NS: Not Supported
 
-| UML Model Element | MC | MC Comment | ME | ME Comment |
-|------------|----------|-----------|----------------------|-----------------------|
-| Class      | FS       |           | FS                   |                       |
-| Port       | NS       |           | NS                   |                       | 
+| UML Model Element    |  MC  | MC Comment            |  ME  |      ME Comment       |
+|----------------------|------|-----------------------|------|-----------------------|
+| Class in a package   |  NS  |                       |  FS  |                       |
+| Class in a component |  FS  |                       |  NS  |                       |
+| Port                 |  NS  |                       |  NS  |                       | 
