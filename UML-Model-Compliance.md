@@ -2,6 +2,7 @@ This page contains the UML modeling elements supported in the xUML-RT language a
 
 **Note:** The elements not listed in the table below will not be supported by xUML-RT
 
-| Model Size | Elements | Relations | SearchPlan Time (ms) | Handwritten Time (ms) |
+| UML Model Element | MC | MC Comment | ME | ME Comment |
 |------------|----------|-----------|----------------------|-----------------------|
-| 1000       | 1000     |  100      | 0.008                | 0.002                 |
+| Class      |          |           |                      |                       |
+| Port       | NS       |           | NS                   |                       | 
