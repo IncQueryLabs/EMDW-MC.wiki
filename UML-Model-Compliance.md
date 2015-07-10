@@ -2,7 +2,7 @@ This page contains the UML modeling elements supported in the xUML-RT language a
 
 **Note:** The elements not listed in the table below will not be supported by xUML-RT
 
-FS: Sully Supported
+FS: Fully Supported
 
 PS: Partly Supported
 
