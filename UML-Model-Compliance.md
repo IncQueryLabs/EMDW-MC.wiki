@@ -20,7 +20,7 @@ NS: Not Supported
 | Class Attribute: isDerived         |      |                       |      |                       |
 | Class Attribute: isOrdered         |      |                       |      |                       |
 | Class Attribute: Multiplicity      |      |                       |      |                       |
-| Class Attribute: isUnique=false    |      |                       |      |                       |
+| Class Attribute: isUnique          |      |                       |      |                       |
 | Class Attribute: Visibility        |      |                       |      |                       |
 | Class Attribute: Default           |      |                       |      |                       |
 | Class: Operation                   |      |                       |      |                       |
