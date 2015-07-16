@@ -19,6 +19,7 @@ Additional notes in `code style` provide technical details for the rules.
 1. Constructor operations have the same name as their containing Class prefixed with `~` and have `Destroy` stereotype applied (from the UML Standard profile).
 1. Event attributes are not static and always have public visibility.
 1. The generalization hierarchy has no cycles.
+1. Attribute's type has to be primitive type.
 
 ## XTUML-Common
 
