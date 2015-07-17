@@ -17,7 +17,8 @@ Additional notes in `code style` provide technical details for the rules.
 1. A transition triggering signal must have a Reception in the class that contains the state machine for the transition (see [#85](../issues/85)).
 1. Constructor operations have the same name as their containing Class and have `Create` stereotype applied (from the UML Standard profile).
 1. Constructor operations have the same name as their containing Class prefixed with `~` and have `Destroy` stereotype applied (from the UML Standard profile).
-1. Event attributes are not static and always have public visibility.
+1. Signal attributes are not static and always have public visibility.
+1. Signal attributes cannot be redefined in sub Signals
 1. The generalization hierarchy has no cycles.
 1. Attribute's type has to be data type.
   * `DataType` and it's subtypes `Enumeration` and `PrimitiveType`
