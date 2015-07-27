@@ -30,7 +30,8 @@ Additional notes in `code style` provide technical details for the rules.
 ### Signals
 
 1. Signal attributes are not static and always have public visibility.
-1. Signal attributes cannot be redefined in sub Signals
+1. Signal attributes cannot be redefined in sub Signals.
+1. Signals have at most one other signal as super type.
 
 ### State machine
 
