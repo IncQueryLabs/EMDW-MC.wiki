@@ -16,33 +16,47 @@ The reference implementation (ReducedAlfParser.class) creates a synthetic resour
 
 ```java
 public interface IReducedAlfParser {
-    /**
-     * Creates a rALF AST based on the specified rALF code.
-     * @param behavior
-     * @return
-     */
-    public Statements parse(String behavior);
-    
-    /**
-     * Extracts the rALF code from a specified OpaqueBehavior instance, and creates the corresponding rALF AST.
-     * @param behavior
-     * @return
-     */
-    public Statements parse(OpaqueBehavior behavior);
-    
+	/**
+	 * Creates a rALF AST based on the specified rALF code. This AST cannot
+	 * refer to UML types except the primitive types.
+	 * 
+	 * @param behavior
+	 * @return
+	 */
+	ParsingResults parse(String behavior);
+
+	/**
+	 * Creates a rALF AST based on the specified rALF code and an UML context
+	 * provider
+	 * 
+	 * @param behavior
+	 * @param contextProvider
+	 * @return
+	 */
+	ParsingResults parse(String behavior, IUMLContextProvider contextProvider);
+
+	/**
+	 * Extracts the rALF code from a specified OpaqueBehavior instance, and
+	 * creates the corresponding rALF AST. The UML context provider is
+	 * initialized based on the behavior parameter.
+	 * 
+	 * @param behavior
+	 * @return
+	 */
+	ParsingResults parse(OpaqueBehavior behavior);
+
 }
 ```
+
+The recommended parse method to use is the third one, that receives directly an opaque behavior. The other two approaches are mostly for parser testing.
+
+The returned [ParsingResults](https://github.com/IncQueryLabs/EMDW-MC/blob/master/plugins/com.incquerylabs.uml.ralf/src/com/incquerylabs/uml/ralf/api/impl/ParsingResults.java) class stores both the created AST (if it could be created), and a set of diagnostics (errors, warnings).
 ### IReducedAlfGenerator
 
 The IReducedAlfGenerator interface provides support for the creation of C++ code snippets based on rALF ASTs or AST fragments. It also has methods for generating C++ snippets from rALF snippets in one step, using a specified IReducedALFParser instance.
 
 ```java
 public interface IReducedAlfGenerator {
-    /**
-     * Returns tha map that contains C++ snippets and their corresponding rALF fragments.
-     * @return
-     */
-    public Map<String,String> getSnippetMap();
     
     /**
      * Creates a C++ snippet based on the defined rALF code using the provided rALF parser.
@@ -50,7 +64,7 @@ public interface IReducedAlfGenerator {
      * @param parser Parser used for parsing the rALF code
      * @return
      */
-    public String createSnippet(String behavior, IReducedAlfParser parser);
+    Snippet createSnippet(String behavior, IReducedAlfParser parser) throws SnippetCompilerException;
     
     /**
      * Creates a C++ snippet based on the the rALF code, which is contained by the specified opaque behavior 
@@ -59,14 +73,18 @@ public interface IReducedAlfGenerator {
      * @param parser Parser used for parsing the rALF code
      * @return
      */
-    public String createSnippet(OpaqueBehavior behavior, IReducedAlfParser parser);
+    Snippet createSnippet(OpaqueBehavior behavior, IReducedAlfParser parser) throws SnippetCompilerException;
     
     /**
      * Creates a C++ snippet based on a given rALF AST.
-     * @param rootElement
-     * @return
      */
-    public String createSnippet(EObject rootElement);  
+    Snippet createSnippet(ParsingResults result) throws SnippetCompilerException;
+
+    /**
+     * Creates a C++ snippet from a string representation and a context provider.
+     */
+    Snippet createSnippet(String behavior, IUMLContextProvider contextProvider, IReducedAlfParser parser)
+			throws SnippetCompilerException;
 }
 ```
 
