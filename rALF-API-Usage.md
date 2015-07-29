@@ -4,7 +4,8 @@
 
 The EMDW-MC project uses a simplified version of the ALF language to define the dynamic behavior of xtUML models. The rALF parser and generator API can be used to parse these action code segments, and generate C++ code fragments based off of them.
 
-The usage of these API classes, similar to Xtext, relies on the [Google Guice](https://github.com/google/guice/wiki/GettingStarted) dependency injection framework.
+The usage of these API classes, similar to Xtext, relies on the [Google Guice](https://github.com/google/guice/wiki/GettingStarted) dependency injection framework. This framework is used to define the UML model used as context for resolution; the API tries to hide it.
+
 ## rALF API classes
 
 Tha rALF API at this stage, consists of two main main interfaces. Each one of these interfaces has one reference implementation. Naturally, custom implementations can be defined by the user.
@@ -12,7 +13,7 @@ Tha rALF API at this stage, consists of two main main interfaces. Each one of th
 ### IReducedAlfParser
 
 The IReducedAlfParser interface enables the user to create an ALF AST (Abstract Syntax Tree) based on a given ALF code segment, or behavioral unit containing the aforementioned code segment.
-The reference implementation (ReducedAlfParser.class) creates a synthetic resource for the rALF AST. If the resource is loaded, it is filled with the rALF AST. This approach is similar to the way Xtext based editors parse domain specific languages. 
+The reference implementation (ReducedAlfParser.class) creates a synthetic resource for the rALF AST, containing the rALF AST. This approach is similar to the way Xtext based editors parse domain specific languages. 
 
 ```java
 public interface IReducedAlfParser {
@@ -51,6 +52,8 @@ public interface IReducedAlfParser {
 The recommended parse method to use is the third one, that receives directly an opaque behavior. The other two approaches are mostly for parser testing.
 
 The returned [ParsingResults](https://github.com/IncQueryLabs/EMDW-MC/blob/master/plugins/com.incquerylabs.uml.ralf/src/com/incquerylabs/uml/ralf/api/impl/ParsingResults.java) class stores both the created AST (if it could be created), and a set of diagnostics (errors, warnings).
+
+
 ### IReducedAlfGenerator
 
 The IReducedAlfGenerator interface provides support for the creation of C++ code snippets based on rALF ASTs or AST fragments. It also has methods for generating C++ snippets from rALF snippets in one step, using a specified IReducedALFParser instance.
@@ -284,53 +287,49 @@ As for the uml context provider:
 ```java
 /**
  * This context provider loads an UML model from a .uml file, returns the known classes, 
- * types, signals of a given UML model. Also provides an interface for querying the 
- * associations and properties of a given class
+ * types, signals of a given UML model.
  * 
  */
 @Singleton
-class TestModelUMLContextProvider extends IncQueryBasedUMLContextProvider {
-	//The UML model object loaded from the specified .uml file
-	var Model model
-	//Resource containing the UML model
-	var Resource resource
-	//Fully qualified name of the "this" element. This is needed as in the test cases, no editor is at 
-	//present, therefore the uml containing the given snippet cannot be queried from the editor.
-	var String elementFQN
+class TestModelUMLContextProvider extends UMLContextProvider {
 
-	new(String location) {
-		//In the constructor, the model is loaded.
-		val resourceSet = new ResourceSetImpl
-		resource = resourceSet.createResource(URI.createPlatformPluginURI(location, true)) => [
-			load(#{})
-		]
-		if (resource.allContents.filter(typeof(Model)).size > 0) {
-			model = resource.allContents.filter(typeof(Model)).head
-		}
-	}
-	
-	public def setElementFQN(String elementFQN) {
-		this.elementFQN = elementFQN;
-	}
+    var Model model
+    val ResourceSet resourceSet
 
-	override protected getPrimitivePackage() {
-		EcoreUtil.getObjectByType(resource.getContents(), UMLPackage.Literals.PACKAGE) as Package
-	}
-	
-	override protected getContextObject() {
-		// The element whose fully qualified name maches the specified "this" object name will be returned.
-		var elements = model.allOwnedElements.filter(NamedElement).filter[qualifiedName == elementFQN]
-		if(elements.size >0){
-			return elements.head
-		}
-		return null;
-	}
-	
-	override protected doGetEngine() {
-		//Returns a new IncQuery engine on the model
-        IncQueryEngine.on(new EMFScope(model.eResource.resourceSet));
-	}
-	
+    new(String location) {
+        resourceSet = new ResourceSetImpl
+        resourceSet.getResource(URI.createURI(UMLResource.UML_PRIMITIVE_TYPES_LIBRARY_URI),
+                true) => [
+                    load(#{})    
+                ]
+        val resource = resourceSet.createResource(URI.createPlatformPluginURI(location, true)) => [
+            load(#{})
+        ]
+        model =  resource.allContents.filter(typeof(Model)).findFirst[true]
+    }
+    
+    public def setDefinedBehavior(String elementFQN) {
+        definedBehavior = model.allOwnedElements.filter(Behavior)
+           .findFirst[
+               if (qualifiedName == elementFQN) {
+                   true
+               } else {
+                   val splitString = elementFQN.split("::")
+                   val joinedString = Joiner.on("::").join(splitString.take(splitString.length - 1))
+                   qualifiedName == splitString.last 
+                       && (it.eContainer as NamedElement).qualifiedName == joinedString
+               }
+           ]
+    }
+    
+    override protected getContextObject() {
+        getDefinedBehavior()
+    }
+    
+    override protected doGetEngine() {
+        IncQueryEngine.on(new EMFScope(resourceSet));
+    }
+    
 }
 ```
 #### Usage in Test Cases
@@ -367,19 +366,23 @@ class PluginUMLTypeExampleTest {
 		val input = '''
 			Pong p = new Pong();
 			ping_s s = new ping_s();
-			send s => p->ping;'''
+			send s to p->ping;'''
 			
 		val expected = '''
 			model::Comp::Pong p = new model::Comp::Pong();
 			model::Comp::Pong::ping_s s = new model::Comp::Pong::ping_s();
 			p->ping->generate_event(s);'''
-			
+	
+	    //Set context by adding an qualified name for a behavior
+	    context.definedBehavior = "model::Comp::Pong::Pong_SM::Region1::s2::sendPong"
 		//create AST
-		val ast = parser.parse(input)
+		val ast = parser.parse(input, context)
 		//generate snippets
 		val snippet = generator.createSnippet(ast)
+		val serializer = new ReducedAlfSnippetTemplateSerializer
+        val serializedSnippet = serializer.serialize(snippet)
 		//compare results
-		assertEquals("The created snippet does not match the expected result",expected,snippet)
+		assertEquals("The created snippet does not match the expected result",expected,serializedSnippet)
 	}
 	
 	@Test
@@ -388,23 +391,23 @@ class PluginUMLTypeExampleTest {
 		//It parses the action code describing a ping signal being sent to the "ping" attribute (association end) of the current object.
 		
 		val input = '''
-			send new ping_s() => this->ping;'''
+			send new ping_s() to this->ping;'''
 			
 		val expected = '''
 			this->ping->generate_event(new model::Comp::Pong::ping_s());'''
 		
 		//As in this test case there is no editor attached to the UML model, the qualified name of the current type needs to be specified.
-		val thisFQN = "model::Comp::Pong"
-		
 		//Hand the name of the current type to the context provider
-		context.elementFQN = thisFQN
+		context.definedBehavior = "model::Comp::Pong::Pong_SM::Region1::s2::sendPong"
 		
 		//create AST
-		val ast = parser.parse(input)
+		val ast = parser.parse(input, context)
 		//generate snippets
 		val snippet = generator.createSnippet(ast)
+		val serializer = new ReducedAlfSnippetTemplateSerializer
+		val serializedSnippet = serializer.serialize(snippet)
 		//compare results
-		assertEquals("The created snippet does not match the expected result",expected,snippet)
+		assertEquals("The created snippet does not match the expected result",expected,serializedSnippet)
 	}
 }
 ```
