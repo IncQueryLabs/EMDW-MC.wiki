@@ -99,6 +99,8 @@ for scoping and validation (it can also generate a validator in Java).
 
 ## Overview
 
+![Metamodels](./images/architecture/metamodels.png)
+
 ## UML
 
 [Website](https://www.eclipse.org/modeling/mdt/?project=uml2)
@@ -151,9 +153,13 @@ No source yet
 
 ## Overview
 
+![Architecture overview](./images/architecture/overview.png)
+
 ## UML - xUML-RT bridge
 
 ## xUML-RT to OOPL model-to-model transformation
+
+![structure details](./images/architecture/structure_detail.png)
 
 ## OOPL to source code model-to-text transformation
 
