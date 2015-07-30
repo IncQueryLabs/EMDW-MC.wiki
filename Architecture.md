@@ -188,20 +188,22 @@ No source yet
 
 ## Overview
 
-The complete workflow of *MC* is built from several components, some of these components are working in an incremental mode while others are executed in batch processing phases. The incremental components, such as the xUML-RT bridge are activated when the UML model is opened and react to events when they happen. The other components are called explicitly when the user starts the code generation process.
+The complete workflow of *MC* is built from several steps, some of these steps are working in an incremental mode while others are executed in batch processing phases. The incremental steps, such as the xUML-RT bridge are activated when the UML model is opened and react to events when they happen. The other steps are called explicitly when the user starts the code generation process.
 
 ![Architecture overview](./images/architecture/overview.png)
 
-* The xUML-RT bridge is an incremental component that performs the live synchronization between an opened xUML-RT UML model and the corresponding xUML-RT EMF model. 
-* The 
+* The xUML-RT bridge is an incremental step that performs the live synchronization between an opened xUML-RT UML model and the corresponding xUML-RT EMF model. 
+* The xUML-RT EMF model is processed by an incremental step to create the higher levels of a CPP model (global packages and components), while the internal details of UML components are transformed in a batch processing step.
+* The CPP model is used to drive the source code generation in a batch processing step.
+* The user prepares the action code in the xUML-RT UML models with the rALF editor that integrates into the UML modeling environment. While the rALF snippet compiler prepares the individual C++ source snippets that must be inserted into the structure code during the model-to-text transformation.
 
 ## xUML-RT bridge
 
-## xUML-RT to OOPL model-to-model transformation
+## xUML-RT to CPP model-to-model transformation
 
 ![structure details](./images/architecture/structure_detail.png)
 
-## OOPL to source code model-to-text transformation
+## CPP model to source code model-to-text transformation
 
 ## rALF editor
 
