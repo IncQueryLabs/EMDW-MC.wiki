@@ -1,10 +1,42 @@
 # Summary
 
+The EMDW Model Compiler (*MC*) is an Eclipse based tool for generating source code for applications developed by UML modeling techniques.
+*MC* is developed on top of a technology stack that includes an extensible, state-of-the-art integrated development environment (Eclipse) and
+model-driven software development frameworks (including EMF, Xtext, EMF-IncQuery, VIATRA). The main functionality of *MC* is provided by
+a set of independent components that are executed in a workflow to deliver source code from the UML models. These components include
+(1) a live synchronization between UML models and an intermediate PIM model, (2) a model-to-model transformation from the intermediate model to 
+a high-level source code model (e.g. C++ classes, includes and files) and (3) a model-to-text transformation to produce the source code from the 
+source code model.
+
 # Contents
 
 1. [[Technologies used|Architecture#Technologies-used]]
 1. [[High-level components|Architecture#High-level-components]]
 
 # Technologies used
+
+## Eclipse Platform
+
+[Website](https://eclipse.org/)
+
+## Eclipse Modeling Framework (EMF)
+
+[Website](https://eclipse.org/modeling/emf/)
+
+## Xtext
+
+[Website](https://eclipse.org/Xtext/)
+
+## Xtend
+
+[Website](https://eclipse.org/xtend/)
+
+## EMF-IncQuery
+
+[Website](https://www.eclipse.org/incquery/)
+
+## VIATRA
+
+[Website](https://www.eclipse.org/viatra/)
 
 # High-level components
