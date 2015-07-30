@@ -10,10 +10,10 @@ source code model.
 
 # Contents
 
-1. [[Technologies used|Architecture#technologies-used]]
+1. [[Applied Technologies|Architecture#applied-technologies]]
 1. [[High-level components|Architecture#high-level-components]]
 
-# Technologies used
+# Applied Technologies
 
 ## Eclipse Platform
 
@@ -38,5 +38,9 @@ source code model.
 ## VIATRA
 
 [Website](https://www.eclipse.org/viatra/)
+
+## XSemantics
+
+[Website](http://xsemantics.sourceforge.net/)
 
 # High-level components
