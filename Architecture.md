@@ -24,6 +24,10 @@ source code model.
 
 [Website](https://eclipse.org/modeling/emf/)
 
+## Papyrus
+
+[Website](https://www.eclipse.org/papyrus/)
+
 ## Xtext
 
 [Website](https://eclipse.org/Xtext/)
@@ -50,11 +54,19 @@ source code model.
 
 ## UML
 
+[Website](https://www.eclipse.org/modeling/mdt/?project=uml2)
+
 ## rALF
+
+[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf)
 
 ## XTUMLRT
 
 ### Common
+
+[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.common.model)
+
+Commonly used by [Papyrus-RT](https://projects.eclipse.org/projects/modeling.papyrus-rt) and *MC*
 
 ### XTUML
 
