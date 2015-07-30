@@ -4,7 +4,7 @@ In order to contribute to the EMDW project please follow the instructions below
 
 ### Self serve
 
-1. Install everything in the **EMDW Developer Features** category from the [[EMDW Composite Update|Getting-Started#composite-update-site]] site: `http://static.incquerylabs.com/projects/ericsson/emdw-ci/`
+1. Install everything except CDT in the **EMDW Developer Features** category from the [[EMDW Composite Update|Getting-Started#composite-update-site]] site: `http://static.incquerylabs.com/projects/ericsson/emdw-ci/`
 1. Clone & import this repo
 
 ### Using Oomph
@@ -22,5 +22,6 @@ In order to contribute to the EMDW project please follow the instructions below
 
 1. Open all .genmodel files, right click on the root EPackage and select ***Generate Model Code**
   * You may want to generate **Edit** and **Editor** code as well
+  * We are planning to add automation for this as well
 1. Right click on `/com.incquerylabs.uml.ralf/src/com/incquerylabs/uml/ralf/GenerateReducedAlfLanguage.mwe2` and select **Run as MWE2 Workflow**
   * In the console, you may have to enter a `y` to download the antler generator jar.
