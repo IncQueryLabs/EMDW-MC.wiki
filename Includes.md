@@ -6,7 +6,7 @@
     * string (if used)
     * parent component's decl
     * direct include to super classes (be careful with cyclic linking)
-      * validation will check on UML level, TODO [[Validation-Rules]]
+      * validation will check on UML level, see [[Validation-Rules]]
     * if the class has a state machine 
       * StatefulClass
       * Event
