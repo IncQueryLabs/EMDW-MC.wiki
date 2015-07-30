@@ -155,7 +155,7 @@ No source yet
 
 ## Overview
 
-The complete workflow of *MC* is built from several components, some of these components are working in an incremental mode while others are executed in batch processing phases. The incremental components, such as the 
+The complete workflow of *MC* is built from several components, some of these components are working in an incremental mode while others are executed in batch processing phases. The incremental components, such as the xUML-RT bridge are activated when the UML model is opened and react to events when they happen. The other components are called explicitly when the user starts the code generation process.
 
 ![Architecture overview](./images/architecture/overview.png)
 
