@@ -119,14 +119,14 @@ OMG’s Unified Modeling language is one of the most widely used system and soft
 
 Within EMDW we use EMF-UML to store and manipulate UML models as it is the de facto standard of the Eclipse platform for handling UML diagrams.
 
-## rALF
+## rALF - reduced ALF
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf)
 
 The high-level platform independent procedural action language to be define for the xUML-RT language. It follows the principles of any well-known (Java, C++) procedural programing languages for defining control structures (loops, ifs) and simple statement (variable declaration, arithmetic operations, etc) with language-level extensions to support (i) state machine event handling and processing, (ii) declarative query specification over xUML-RT Objects, (iii) port based communication and event handling and (iv) high-level handling and processing of Collections.
 The language is defined using Xtext and is currently under development.
 
-## XTUMLRT
+## XTUMLRT - executable (extended/enhanced) Unified Modeling Language for Real-Time 
 
 (Please note that the naming convention for the new language called executable Unified Modeling Language for Real-Time changed during the EMDW project, thus many of the metamodels still hold the old abbreviation xtUMLRT and does not uses the accepted xUML-RT one. Both abbreviations mean the same language.
 
