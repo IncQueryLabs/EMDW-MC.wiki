@@ -36,15 +36,11 @@ Each plug-in can then focus on doing a small number of tasks well.
 
 ## Eclipse Modeling Framework (EMF)
 
-Eclipse Modeling Framework  is a Java framework and code
-generation facility for building tools and other applications
-based on a structured model. EMF provides a meta-model (Ecore) for
-describing structured models. Using these structured models EMF
-provides tools and runtime support to produce a set of Java
-classes representing the model in Java Virtual Machine (JVM), a
-set of adapter classes that enable viewing and a basic editor. As
-EMF already supports a large set of modelling languages and concepts this
-discussion mainly focuses on the Ecore metamodeling language.
+Eclipse Modeling Framework is a Java framework and code generation facility for building tools and other applications based on a structured model.
+EMF provides a meta-model (Ecore) for describing structured models.
+Using these structured models EMF provides tools and runtime support to produce a set of Java
+classes representing the model in Java Virtual Machine (JVM),
+a set of adapter classes that enable viewing and a basic editor.
 
 ##### Links
 
@@ -55,11 +51,8 @@ discussion mainly focuses on the Ecore metamodeling language.
 Papyrus is aiming at providing an integrated and user-consumable environment for editing any kind of EMF model and
 particularly supporting UML and related modeling languages such as SysML and MARTE.
 Papyrus provides diagram editors for EMF-based modeling languages amongst them UML 2 and SysML and
-the glue required for integrating these editors (GMF-based or not) with other MBD and MDSD tools.
-
+the glue required for integrating these editors (GMF-based or not) with other tools.
 Papyrus also offers a very advanced support of UML profiles that enables users to define editors for DSLs based on the UML 2 standard.
-The main feature of Papyrus regarding this latter point is a set of very powerful customization mechanisms which can be leveraged
-to create user-defined Papyrus perspectives and give it the same look and feel as a "pure" DSL editor.
 
 ##### Links
 
@@ -70,7 +63,7 @@ to create user-defined Papyrus perspectives and give it the same look and feel a
 Xtext is a framework for development of programming languages and domain specific languages.
 It covers all aspects of a complete language infrastructure, from parsers, over linker,
 compiler or interpreter to fully-blown top-notch Eclipse IDE integration.
-It comes with great defaults for all these aspects which at the same time can be easily tailored to your individual needs.
+It comes with built-in defaults for all these aspects which at the same time can be easily tailored to the individual needs of DSLs.
 
 ##### Links
 
@@ -91,6 +84,8 @@ The compiled output is readable and pretty-printed, and tends to run as fast as 
 EMF-IncQuery is a framework for defining declarative graph queries over EMF models,
 and executing them efficiently without manual coding in an imperative programming language such as Java.
 
+The query language of EMF-IncQuery is highly expressive and supports query libraries, transitive closure, negative application conditions and check expressions. The language is defined in Xtext and has a textual editor with advanced editing features like syntax highlighting, content assist, validation and quick fixes.
+
 ##### Links
 
 * [Website](https://www.eclipse.org/incquery/)
@@ -98,8 +93,7 @@ and executing them efficiently without manual coding in an imperative programmin
 ## VIATRA
 
 The VIATRA framework supports the development of model transformations with specific focus on event-driven, reactive transformations.
-Building upon the incremental query support of the EMF-IncQuery project, VIATRA offers a language to define transformations and
-a reactive transformation engine to execute certain transformations upon changes in the underlying model.
+Building upon the incremental query support of the EMF-IncQuery project, VIATRA offers (1) a language to define and (2) a reactive engine to execute transformations upon changes in the underlying model.
 
 ##### Links
 
