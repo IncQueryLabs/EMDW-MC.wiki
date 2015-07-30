@@ -1,5 +1,7 @@
 # Summary
 
+![High level overview](./images/architecture/high-level-overview.png)
+
 The EMDW Model Compiler (*MC*) is an Eclipse based tool for generating source code for applications developed by UML modeling techniques.
 *MC* is developed on top of a technology stack that includes an extensible, state-of-the-art integrated development environment (Eclipse) and
 model-driven software development frameworks (including EMF, Xtext, EMF-IncQuery, VIATRA). The main functionality of *MC* is provided by
