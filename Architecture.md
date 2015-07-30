@@ -19,35 +19,68 @@ source code model.
 ## Eclipse Platform
 
 ##### Links
+
 * [Website](https://eclipse.org/)
 
 ## Eclipse Modeling Framework (EMF)
 
-[Website](https://eclipse.org/modeling/emf/)
+Eclipse Modeling Framework  is a Java framework and code
+generation facility for building tools and other applications
+based on a structured model. EMF provides a meta-model (Ecore) for
+describing structured models. Using these structured models EMF
+provides tools and runtime support to produce a set of Java
+classes representing the model in Java Virtual Machine (JVM), a
+set of adapter classes that enable viewing and a basic editor. As
+EMF already supports a large set of modelling languages and concepts this
+discussion mainly focuses on the Ecore metamodeling language.
+
+##### Links
+
+* [Website](https://eclipse.org/modeling/emf/)
 
 ## Papyrus
 
-[Website](https://www.eclipse.org/papyrus/)
+
+##### Links
+
+* [Website](https://www.eclipse.org/papyrus/)
 
 ## Xtext
 
-[Website](https://eclipse.org/Xtext/)
+
+##### Links
+
+* [Website](https://eclipse.org/Xtext/)
 
 ## Xtend
 
-[Website](https://eclipse.org/xtend/)
+
+##### Links
+
+* [Website](https://eclipse.org/xtend/)
 
 ## EMF-IncQuery
 
-[Website](https://www.eclipse.org/incquery/)
+EMF-IncQuery is a framework for defining declarative graph queries over EMF models, and executing them efficiently without manual coding in an imperative programming language such as Java.
+
+
+##### Links
+
+* [Website](https://www.eclipse.org/incquery/)
 
 ## VIATRA
 
-[Website](https://www.eclipse.org/viatra/)
+
+##### Links
+
+* [Website](https://www.eclipse.org/viatra/)
 
 ## XSemantics
 
-[Website](http://xsemantics.sourceforge.net/)
+
+##### Links
+
+* [Website](http://xsemantics.sourceforge.net/)
 
 # Metamodels
 
