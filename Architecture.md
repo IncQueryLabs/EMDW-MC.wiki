@@ -10,8 +10,8 @@ source code model.
 
 # Contents
 
-1. [[Technologies used|Architecture#Technologies-used]]
-1. [[High-level components|Architecture#High-level-components]]
+1. [[Technologies used|Architecture#technologies-used]]
+1. [[High-level components|Architecture#high-level-components]]
 
 # Technologies used
 
