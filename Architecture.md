@@ -111,7 +111,7 @@ The EMDW model compiler aims to support the reusability of the main models used 
 * **Complex traceability support through the various models**
 The EMDW modeling architecture is designed from the ground to support traceability between the complete development process as required by certain testing/certification guidelines.
 
-## UML
+## UML and xUML-RT
 
 [Website](https://www.eclipse.org/modeling/mdt/?project=uml2)
 
@@ -134,7 +134,7 @@ The language has its root coming from both the original UML-RT and also xtUML (e
 
 Within the xUML-RT MC projects, we use the instances of the xtumlrt metamodels as the input for the model compilation. Their main purpose is to capture all required PIM level information from the UML representation for the model compilation process. Due to its two predecessors languages the language was defined using a common part that captures those segments that are both present in xtUML and UML-RT while the specific extensions to these language area captures within their corresponding inherited metamodel.
 
-### Common
+#### Common
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.common.model)
 
@@ -142,13 +142,13 @@ Defines all the structural element for xUML-RT that is present both within xtUML
 
 This language is also commonly used by [Papyrus-RT](https://projects.eclipse.org/projects/modeling.papyrus-rt), which is responsible for the UML-RT part.
 
-### XTUML
+#### XTUML
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.xtuml.model)
 
 Defines all the extensions and constraints that altogether formulates the new xUML-RT language. As the semantics of the novel language is still under development the language itself is also changing rapidly based on the accepted and refined segments of the novel language’s semantics.
 
-### UML-XTUMLRT Traceability
+#### UML-XTUMLRT Traceability
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.trace)
 
@@ -158,19 +158,19 @@ A simple traceability model that is able to contain the traceability links betwe
 
 In order to provide higher level reusability of MC components between the different realization languages (Java and C++) we defined a set of metamodels to capture the oopl language concepts that are used in the model compilation process. The driving idea behind this PSM metamodel is to capture all relevant segments of the generated source code on model level (maximum down to method level) and execute all the optimization and fine-tuning steps directly on the model representation rather than including this business logic into the template based code generation steps.
 
-### OOPL
+#### OOPL
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.model)
 
 The common part contains those elements that are both present in the C++ and Java and defines important concepts within the generated source code such as: Classes, Data types (e.g., enumeration) and realization of associations on abstract collection level (e.g., set, list, etc).
 
-### CPP
+#### CPP
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.cpp.model)
 
 The C++ metamodel extends the common part with all required C++ specific concepts down to method level that is used by the model compiler. This includes: element naming, header and source file handling, folder and package definition, import declaration, Type mapping and definition. 
 
-### Java
+#### Java
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.java.model)
 
