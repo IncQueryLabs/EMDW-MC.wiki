@@ -12,65 +12,41 @@ Papyrus has its own perspective defined for working with UML models. In the `Pro
 
 In Papyrus perspective in the Project Explorer you will not see the model by default. Open **Customize View...** and check out **Di view** then you will see the original files (not the virtual element mentioned before).
 
+## Invoking the code generation
 
-# Invoking the code generation
+The model compiler can be executed using the local menu of the Papyrus `Model Explorer` view when the selection is a `Model` object (this is the root element).
+Click on the `Generate CPP code for selected UML model` entry to generate the C++ code.
 
-The model compiler can be executed using the local menu of the Papyrus editor when the selection is a Model object. `Generate CPP code for selected UML model` entry. This just appears when right clicking in any diagram placed under the Model directly.
+![C++ Code Generation from Model Explorer](./images/mc/modelExplorerCodegeneration.png)
 
-![Context menu](./images/codegenContextMenu.png)
-
-This transforms the xtUML model to the CPPModel and generates the C++ code.
-
-The following files/directories are generated:
- - .xtuml and .cppmodel with source model's name
- - directory for components
- - directory for packages in components
- - body (.cc) and header (.hh) files for classes into their owner component's/package's directory (please only use packages in components)
+After the generation is complete, the workspace will contain a new project named `com.ericsson.emdw.cpp.generated.code.<model_name>`
 
 The followings are not generated yet:
- - body and header files for components and packages
+ - any files related to elements outside of components (e.g. global classes or type definitions)
 
+## Compiling the generated code
+
+The generated project contains a Makefile in the root directory and the code is set up with an empty main file so simply calling `make` in the command line is enough to compile the whole project.
+
+### For advanced users with experience in using CDT
+
+You can import the generated project into CDT with selecting `Import`, `Project from existing Makefile`. This should set up the project with the proper CDT preferences and both compiling and running works from inside Eclipse. However, dealing with complexities like toolchains and paths may be required.
 
 ## Troubleshooting
 
+* Currently, only classes within components are supported (you can use packages both outside and inside components for hierarchy).
 * In some cases, you may find that the xtUML model is not created or does not contain every information that you wanted to model in your UML model. This may be caused by not satisfying some of the assumed validation rules, as described on [[this page|Validation-Rules#uml]].
 * The UML-to-xtUML transformation starts immediately after opening the Papyrus editor and modifications are mapped as they are made. However, you have to *save* your UML model in order to trigger the saving of the `.xtuml` file as well.
 * In some cases, the C++ code generation may fail without writing anything on the disk or showing any errors. This may be caused by not satisfying some of the assumed validation rules, as described on [[this page|Validation-Rules#xtuml-common]]
 
 ## Known issues
 
-* Exceptions on saving the UML model in Papyrus
-  * Symptom: 
+#### Exceptions on saving the UML model in Papyrus
+  * **Symptom**: 
 
     ```
 org.eclipse.emf.ecore.resource.Resource$IOWrappedException: The object 'A' is not contained in a resource.
 Caused by: org.eclipse.emf.ecore.xmi.DanglingHREFException: The object 'A' is not contained in a resource.
     ```
-  * Cause: Some UML elements that are not part of the model are transformed partially, see [#57](../../issues/57)
-  * Solution: Ignore the error, the result of the save is still correct.
-* Exception when running the C++ Code generation
-  * Symptom: 
-    
-    ```
-EMF-IncQuery encountered an error in processing the EMF model. This happened while trying to add the object: CPPFormalParameterImpl
-!STACK 0 java.lang.IllegalStateException at org.eclipse.incquery.runtime.rete.tuple.MaskedTupleMemory.add(MaskedTupleMemory.java:80)
-    ```
-  * Cause: For some reason the parameters of operations invoke duplicate notification on the Rete network, see [#86](../../issues/86)
-  * Solution: Ignore the error, the result of the code generation is still correct.
-
-# Checking the generated code
-
-The [[following|CPP-Code-Generation#after-the-code-generation]] page describes how you can use the generated code through several examples.
-
-Sample model structure:
-
-![Sample model structure](./images/sampleModelStructure.png)
-
-Generated directories/files:
- - .\emdw-cpp-gen: main directory for the generated codes near the source model
- - .\emdw-cpp-gen\Comp: directory for uml component which name is "Comp"
- - .\emdw-cpp-gen\Comp\Package1: directory for uml package called "Package1"
- - .\emdw-cpp-gen\Comp\Package1\Ping.hh: header file for uml class called "Ping"
- - .\emdw-cpp-gen\Comp\Package1\Ping.cc: body file for uml class called "Ping"
- - .\emdw-cpp-gen\Comp\Package1\Pong.hh: header file for uml class called "Pong"
- - .\emdw-cpp-gen\Comp\Package1\Pong.cc: body file for uml class called "Pong"
+  * **Cause**: Some UML elements that are not part of the model are transformed partially.
+  * **Solution**: Ignore the error, the result of the save is still correct.
