@@ -103,45 +103,78 @@ for scoping and validation (it can also generate a validator in Java).
 
 ![Metamodels](./images/architecture/metamodels.png)
 
+In order to support the envisaged model-driven EMDW framework to automatically generate source code and configuration to different implementation languages, we defined our modeling architecture based on the following concepts:
+* **Provide an editor (tool) independent input for the code generation process.**
+As xUML-RT is a UML compatible language, where the user can define their models using any third-party UML tools the EMDW model compiler aims to define a separate EMF based input language (called xtumlrt) for the code generation process and provides an integration layer for EMF-UML. This allows to have easy out-of-the-box integration with any Eclipse based UML editor using EMF-UML. Additionally, integrating EMDW to any non-Eclipse based environment only requires the mapping from its UML representation to our input xUML-RT language.
+* **Support high-level instance model reusability in the generation process.**
+The EMDW model compiler aims to support the reusability of the main models used within the generation process (e.g., xtumlrt, platform). This way the system architect can reuse already defined allocations for a single PIM xUML-RT model to multiple PSMs.
+* **Complex traceability support through the various models**
+The EMDW modeling architecture is designed from the ground to support traceability between the complete development process as required by certain testing/certification guidelines.
+
 ## UML
 
 [Website](https://www.eclipse.org/modeling/mdt/?project=uml2)
+
+OMG’s Unified Modeling language is one of the most widely used system and software modeling standard as of today that provides more than 15 different diagrams to capture all the different aspects of the system/module under design. Within EMDW a major goal it to provide an end-to-end code generation solution from high-level UML compliance PIM models to various implementation platforms.
+
+Within EMDW we use EMF-UML to store and manipulate UML models as it is the de facto standard of the Eclipse platform for handling UML diagrams.
 
 ## rALF
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf)
 
+The high-level platform independent procedural action language to be define for the xUML-RT language. It follows the principles of any well-known (Java, C++) procedural programing languages for defining control structures (loops, ifs) and simple statement (variable declaration, arithmetic operations, etc) with language-level extensions to support (i) state machine event handling and processing, (ii) declarative query specification over xUML-RT Objects, (iii) port based communication and event handling and (iv) high-level handling and processing of Collections.
+The language is defined using Xtext and is currently under development.
+
 ## XTUMLRT
+
+(Please note that the naming convention for the new language called executable Unified Modeling Language for Real-Time changed during the EMDW project, thus many of the metamodels still hold the old abbreviation xtUMLRT and does not uses the accepted xUML-RT one. Both abbreviations mean the same language.
+
+The language has its root coming from both the original UML-RT and also xtUML (executable UML, https://xtuml.org/). It aims to provide a revisited version of UML based executable modeling integrating all the experience gained from its predecessors.
+
+Within the xUML-RT MC projects, we use the instances of the xtumlrt metamodels as the input for the model compilation. Their main purpose is to capture all required PIM level information from the UML representation for the model compilation process. Due to its two predecessors languages the language was defined using a common part that captures those segments that are both present in xtUML and UML-RT while the specific extensions to these language area captures within their corresponding inherited metamodel.
 
 ### Common
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.common.model)
 
-Commonly used by [Papyrus-RT](https://projects.eclipse.org/projects/modeling.papyrus-rt) and *MC*
+Defines all the structural element for xUML-RT that is present both within xtUML and UML-RT. On this level we mainly focus on data level language integration and NOT semantics level integration. This means that some concept are stored in the same elements, which might have slightly different semantic meaning within their defining predecessor language.
+
+This language is also commonly used by [Papyrus-RT](https://projects.eclipse.org/projects/modeling.papyrus-rt), which is responsible for the UML-RT part.
 
 ### XTUML
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.xtuml.model)
 
+Defines all the extensions and constraints that altogether formulates the new xUML-RT language. As the semantics of the novel language is still under development the language itself is also changing rapidly based on the accepted and refined segments of the novel language’s semantics.
+
 ### UML-XTUMLRT Traceability
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.trace)
 
+A simple traceability model that is able to contain the traceability links between the input EMF-UML model and its corresponding xtumlrt model.
+
 ## OOPL and language specific metamodels
+
+In order to provide higher level reusability of MC components between the different realization languages (Java and C++) we defined a set of metamodels to capture the oopl language concepts that are used in the model compilation process. The driving idea behind this PSM metamodel is to capture all relevant segments of the generated source code on model level (maximum down to method level) and execute all the optimization and fine-tuning steps directly on the model representation rather than including this business logic into the template based code generation steps.
 
 ### OOPL
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.model)
 
+The common part contains those elements that are both present in the C++ and Java and defines important concepts within the generated source code such as: Classes, Data types (e.g., enumeration) and realization of associations on abstract collection level (e.g., set, list, etc).
+
 ### CPP
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.cpp.model)
+
+The C++ metamodel extends the common part with all required C++ specific concepts down to method level that is used by the model compiler. This includes: element naming, header and source file handling, folder and package definition, import declaration, Type mapping and definition. 
 
 ### Java
 
 [Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.java.model)
 
-Not created yet
+The Java model is not yet created.
 
 ## Platform
 
