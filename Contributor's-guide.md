@@ -20,7 +20,7 @@ In order to contribute to the EMDW project please follow the instructions below
 
 ## Getting everything to compile
 
-1. Open all .genmodel files, right click on the root EPackage and select ***Generate Model Code**
+1. Open all .genmodel files, right click on the root EPackage and select ***Generate Model Code***
   * You may want to generate **Edit** and **Editor** code as well
   * We are planning to add automation for this as well
 1. Right click on `/com.incquerylabs.uml.ralf/src/com/incquerylabs/uml/ralf/GenerateReducedAlfLanguage.mwe2` and select **Run as MWE2 Workflow**
