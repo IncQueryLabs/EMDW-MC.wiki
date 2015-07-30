@@ -18,7 +18,8 @@ source code model.
 
 ## Eclipse Platform
 
-[Website](https://eclipse.org/)
+##### Links
+* [Website](https://eclipse.org/)
 
 ## Eclipse Modeling Framework (EMF)
 
