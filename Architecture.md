@@ -159,6 +159,9 @@ The complete workflow of *MC* is built from several components, some of these co
 
 ![Architecture overview](./images/architecture/overview.png)
 
+* The xUML-RT bridge is an incremental component that performs the live synchronization between an opened xUML-RT UML model and the corresponding xUML-RT EMF model. 
+* The 
+
 ## xUML-RT bridge
 
 ## xUML-RT to OOPL model-to-model transformation
