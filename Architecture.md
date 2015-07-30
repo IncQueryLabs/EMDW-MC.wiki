@@ -70,19 +70,35 @@ Commonly used by [Papyrus-RT](https://projects.eclipse.org/projects/modeling.pap
 
 ### XTUML
 
+[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.xtuml.model)
+
 ### UML-XTUMLRT Traceability
+
+[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.trace)
 
 ## OOPL and language specific metamodels
 
 ### OOPL
 
+[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.model)
+
 ### CPP
+
+[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.cpp.model)
 
 ### Java
 
+[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.java.model)
+
+Not created yet
+
 ## Platform
 
+No source yet
+
 ## Transformation configuration
+
+No source yet
 
 # High-level components
 
