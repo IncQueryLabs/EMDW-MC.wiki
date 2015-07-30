@@ -18,6 +18,18 @@ source code model.
 
 ## Eclipse Platform
 
+Eclipse is a platform that has been designed from the ground up for building integrated web and application development tooling.
+By design, the platform does not provide a great deal of end user functionality by itself.
+The value of the platform is what it encourages: rapid development of integrated features based on a plug-in model.
+
+Eclipse provides a common user interface (UI) model for working with tools.
+It is designed to run on multiple operating systems while providing robust integration with each underlying OS.
+Plug-ins can program to the Eclipse portable APIs and run unchanged on any of the supported operating systems. 
+
+At the core of Eclipse is an architecture for dynamic discovery, loading, and running of plug-ins.
+The platform handles the logistics of finding and running the right code. The platform UI provides a standard user navigation model.
+Each plug-in can then focus on doing a small number of tasks well.
+
 ##### Links
 
 * [Website](https://eclipse.org/)
@@ -40,6 +52,14 @@ discussion mainly focuses on the Ecore metamodeling language.
 
 ## Papyrus
 
+Papyrus is aiming at providing an integrated and user-consumable environment for editing any kind of EMF model and
+particularly supporting UML and related modeling languages such as SysML and MARTE.
+Papyrus provides diagram editors for EMF-based modeling languages amongst them UML 2 and SysML and
+the glue required for integrating these editors (GMF-based or not) with other MBD and MDSD tools.
+
+Papyrus also offers a very advanced support of UML profiles that enables users to define editors for DSLs based on the UML 2 standard.
+The main feature of Papyrus regarding this latter point is a set of very powerful customization mechanisms which can be leveraged
+to create user-defined Papyrus perspectives and give it the same look and feel as a "pure" DSL editor.
 
 ##### Links
 
@@ -47,6 +67,10 @@ discussion mainly focuses on the Ecore metamodeling language.
 
 ## Xtext
 
+Xtext is a framework for development of programming languages and domain specific languages.
+It covers all aspects of a complete language infrastructure, from parsers, over linker,
+compiler or interpreter to fully-blown top-notch Eclipse IDE integration.
+It comes with great defaults for all these aspects which at the same time can be easily tailored to your individual needs.
 
 ##### Links
 
@@ -54,6 +78,9 @@ discussion mainly focuses on the Ecore metamodeling language.
 
 ## Xtend
 
+Xtend is a flexible and expressive dialect of Java, which compiles into readable Java 5 compatible source code.
+Any existing Java library can be used seamlessly.
+The compiled output is readable and pretty-printed, and tends to run as fast as the equivalent handwritten Java code.
 
 ##### Links
 
@@ -61,8 +88,8 @@ discussion mainly focuses on the Ecore metamodeling language.
 
 ## EMF-IncQuery
 
-EMF-IncQuery is a framework for defining declarative graph queries over EMF models, and executing them efficiently without manual coding in an imperative programming language such as Java.
-
+EMF-IncQuery is a framework for defining declarative graph queries over EMF models,
+and executing them efficiently without manual coding in an imperative programming language such as Java.
 
 ##### Links
 
@@ -70,6 +97,9 @@ EMF-IncQuery is a framework for defining declarative graph queries over EMF mode
 
 ## VIATRA
 
+The VIATRA framework supports the development of model transformations with specific focus on event-driven, reactive transformations.
+Building upon the incremental query support of the EMF-IncQuery project, VIATRA offers a language to define transformations and
+a reactive transformation engine to execute certain transformations upon changes in the underlying model.
 
 ##### Links
 
@@ -77,6 +107,10 @@ EMF-IncQuery is a framework for defining declarative graph queries over EMF mode
 
 ## XSemantics
 
+XSemantics is a DSL (implemented in Xtext itself) for writing type systems, reduction rules,
+interpreters (and in general relation rules) for languages implemented in Xtext.
+It then generates Java code that can be used in your language implemented in Xtext
+for scoping and validation (it can also generate a validator in Java).
 
 ##### Links
 
