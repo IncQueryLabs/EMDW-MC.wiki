@@ -70,7 +70,7 @@ Commonly used by [Papyrus-RT](https://projects.eclipse.org/projects/modeling.pap
 
 ### XTUML
 
-## UML-XTUMLRT Traceability
+### UML-XTUMLRT Traceability
 
 ## OOPL and language specific metamodels
 
