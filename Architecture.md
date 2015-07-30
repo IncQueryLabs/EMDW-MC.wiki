@@ -16,7 +16,9 @@ source code model.
 
 # Applied Technologies
 
-## Eclipse Platform
+## Eclipse Platform 
+
+[**Website**](https://eclipse.org/)
 
 Eclipse is a platform that has been designed from the ground up for building integrated web and application development tooling.
 By design, the platform does not provide a great deal of end user functionality by itself.
@@ -30,11 +32,9 @@ At the core of Eclipse is an architecture for dynamic discovery, loading, and ru
 The platform handles the logistics of finding and running the right code. The platform UI provides a standard user navigation model.
 Each plug-in can then focus on doing a small number of tasks well.
 
-##### Links
-
-* [Website](https://eclipse.org/)
-
 ## Eclipse Modeling Framework (EMF)
+
+[**Website**](https://eclipse.org/modeling/emf/)
 
 Eclipse Modeling Framework is a Java framework and code generation facility for building tools and other applications based on a structured model.
 EMF provides a meta-model (Ecore) for describing structured models.
@@ -42,11 +42,9 @@ Using these structured models EMF provides tools and runtime support to produce 
 classes representing the model in Java Virtual Machine (JVM),
 a set of adapter classes that enable viewing and a basic editor.
 
-##### Links
-
-* [Website](https://eclipse.org/modeling/emf/)
-
 ## Papyrus
+
+[**Website**](https://www.eclipse.org/papyrus/)
 
 Papyrus is aiming at providing an integrated and user-consumable environment for editing any kind of EMF model and
 particularly supporting UML and related modeling languages such as SysML and MARTE.
@@ -54,61 +52,48 @@ Papyrus provides diagram editors for EMF-based modeling languages amongst them U
 the glue required for integrating these editors (GMF-based or not) with other tools.
 Papyrus also offers a very advanced support of UML profiles that enables users to define editors for DSLs based on the UML 2 standard.
 
-##### Links
-
-* [Website](https://www.eclipse.org/papyrus/)
 
 ## Xtext
+
+[**Website**](https://eclipse.org/Xtext/)
 
 Xtext is a framework for development of programming languages and domain specific languages.
 It covers all aspects of a complete language infrastructure, from parsers, over linker,
 compiler or interpreter to fully-blown top-notch Eclipse IDE integration.
 It comes with built-in defaults for all these aspects which at the same time can be easily tailored to the individual needs of DSLs.
 
-##### Links
-
-* [Website](https://eclipse.org/Xtext/)
-
 ## Xtend
+
+[**Website**](https://eclipse.org/xtend/)
 
 Xtend is a flexible and expressive dialect of Java, which compiles into readable Java 5 compatible source code.
 Any existing Java library can be used seamlessly.
 The compiled output is readable and pretty-printed, and tends to run as fast as the equivalent handwritten Java code.
 
-##### Links
-
-* [Website](https://eclipse.org/xtend/)
-
 ## EMF-IncQuery
+
+[**Website**](https://www.eclipse.org/incquery/)
 
 EMF-IncQuery is a framework for defining declarative graph queries over EMF models,
 and executing them efficiently without manual coding in an imperative programming language such as Java.
 
 The query language of EMF-IncQuery is highly expressive and supports query libraries, transitive closure, negative application conditions and check expressions. The language is defined in Xtext and has a textual editor with advanced editing features like syntax highlighting, content assist, validation and quick fixes.
 
-##### Links
-
-* [Website](https://www.eclipse.org/incquery/)
-
 ## VIATRA
+
+[**Website**](https://www.eclipse.org/viatra/)
 
 The VIATRA framework supports the development of model transformations with specific focus on event-driven, reactive transformations.
 Building upon the incremental query support of the EMF-IncQuery project, VIATRA offers (1) a language to define and (2) a reactive engine to execute transformations upon changes in the underlying model.
 
-##### Links
-
-* [Website](https://www.eclipse.org/viatra/)
-
 ## XSemantics
+
+[**Website**](http://xsemantics.sourceforge.net/)
 
 XSemantics is a DSL (implemented in Xtext itself) for writing type systems, reduction rules,
 interpreters (and in general relation rules) for languages implemented in Xtext.
 It then generates Java code that can be used in your language implemented in Xtext
 for scoping and validation (it can also generate a validator in Java).
-
-##### Links
-
-* [Website](http://xsemantics.sourceforge.net/)
 
 # Metamodels
 
