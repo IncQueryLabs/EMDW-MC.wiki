@@ -4,13 +4,14 @@ The EMDW Model Compiler (*MC*) is an Eclipse based tool for generating source co
 *MC* is developed on top of a technology stack that includes an extensible, state-of-the-art integrated development environment (Eclipse) and
 model-driven software development frameworks (including EMF, Xtext, EMF-IncQuery, VIATRA). The main functionality of *MC* is provided by
 a set of independent components that are executed in a workflow to deliver source code from the UML models. These components include
-(1) a live synchronization between UML models and an intermediate PIM model, (2) a model-to-model transformation from the intermediate model to 
+(1) a live synchronization between UML models and an intermediate xUML-RT model representation, (2) a model-to-model transformation from the intermediate model to 
 a high-level source code model (e.g. C++ classes, includes and files) and (3) a model-to-text transformation to produce the source code from the 
 source code model.
 
 # Contents
 
 1. [[Applied Technologies|Architecture#applied-technologies]]
+1. [[Metamodels|Architecture#metamodels]]
 1. [[High-level components|Architecture#high-level-components]]
 
 # Applied Technologies
@@ -43,4 +44,44 @@ source code model.
 
 [Website](http://xsemantics.sourceforge.net/)
 
+# Metamodels
+
+## Overview
+
+## UML
+
+## rALF
+
+## XTUMLRT
+
+### Common
+
+### XTUML
+
+## UML-XTUMLRT Traceability
+
+## OOPL and language specific metamodels
+
+### OOPL
+
+### CPP
+
+### Java
+
+## Platform
+
+## Transformation configuration
+
 # High-level components
+
+## Overview
+
+## UML - xUML-RT bridge
+
+## xUML-RT to OOPL model-to-model transformation
+
+## OOPL to source code model-to-text transformation
+
+## rALF editor
+
+## rALF snippet compiler
