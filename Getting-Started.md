@@ -1,4 +1,3 @@
-
 ## Required Eclipse
 * [Eclipse IDE for Eclipse Committers (Mars)](https://www.eclipse.org/downloads/packages/eclipse-ide-eclipse-committers-450/marsr)
 
@@ -9,7 +8,7 @@
 * EMDW-MC and Runtime composite update site
   * Update site: ```http://static.incquerylabs.com/projects/ericsson/milestones/latest/```
   * Username/password: **ericsson/ericsson2015**
-  * Select and install the **EMDW** category
+  * Select and install the **xUML-RT Model Compiler** category
   * CI update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-ci/```
     * ***Warning:*** while we work hard to keep the CI build usable at all times, you may run into installation and usability issues!
 * Categories:
@@ -32,5 +31,4 @@ After the installation has completed and Eclipse has restarted, you should see t
 ## Following steps
  
 * For more information about **EMDW-MC features** visit the [EMDW-MC user guide](https://github.com/IncQueryLabs/EMDW-MC/wiki/User-Guide)
-* For more information about **EMDW-Runtime features** visit the [EMDW-Runtime wiki](https://github.com/IncQueryLabs/EMDW-Runtime/wiki) 
-
+* For more information about **EMDW-Runtime features** visit the [EMDW-Runtime wiki](https://github.com/IncQueryLabs/EMDW-Runtime/wiki)
