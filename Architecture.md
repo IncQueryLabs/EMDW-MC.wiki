@@ -199,7 +199,13 @@ The complete workflow of *MC* is built from several steps, some of these steps a
 
 ## xUML-RT bridge
 
+The xUML-RT bridge performs the mapping from the UML representation to the input xUML-RT language. The mapping is done by live synchronization where a set of mapping rules define how specific constructs in the UML model are mapped to the xUML-RT EMF elements. In an initialization phase, when the bridge is established, each rule is executed in a prioritized order to create the xUML-RT EMF model completely. After that the bridge listens for elementary notifications on the UML model and identifies rules that must be executed again to synchronize the models. Once the transaction that represents a user interaction has been committed, the required rules are executed and the synchronization happens.
+
+The bridge is implemented using the VIATRA event-driven transformation API and EMF-IncQuery for precondition queries. In addition, the initialization of the bridge is also integrated into the Papyrus editor and is executed whenever an UML model is opened. The live synchronization uses the external traceability model to keep track of the mapping between elements.
+
 ## xUML-RT to CPP model-to-model transformation
+
+
 
 ![structure details](./images/architecture/structure_detail.png)
 
