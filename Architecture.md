@@ -173,15 +173,19 @@ The C++ metamodel extends the common part with all required C++ specific concept
 
 [**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.java.model)
 
-The Java model is not yet created.
+The Java model is not yet created as of the July release.
 
 ## Platform
 
-No source yet
+The platform model will hold all execution platform specific information and will describe the provided services by the platform that can be used to fine-tune the behviour of the generated source code. 
+
+The Platform model is not yet created as of the July release.
 
 ## Transformation configuration
 
-No source yet
+The transformation configuration model will describe all necessary auxiliary information for the code and configuration generation that includes: integration with legacy modules, debugging/tracing, init and startup configurations, compiler and language versions.
+
+The Transformation configuration model is not yet created as of the July release.
 
 # High-level components
 
