@@ -308,22 +308,13 @@ class TestModelUMLContextProvider extends UMLContextProvider {
         model =  resource.allContents.filter(typeof(Model)).findFirst[true]
     }
     
-    public def setDefinedBehavior(String elementFQN) {
-        definedBehavior = model.allOwnedElements.filter(Behavior)
-           .findFirst[
-               if (qualifiedName == elementFQN) {
-                   true
-               } else {
-                   val splitString = elementFQN.split("::")
-                   val joinedString = Joiner.on("::").join(splitString.take(splitString.length - 1))
-                   qualifiedName == splitString.last 
-                       && (it.eContainer as NamedElement).qualifiedName == joinedString
-               }
-           ]
+    public def setDefinedOperation(String elementFQN) {
+        definedOperation = model.allOwnedElements.filter(Operation)
+           .findFirst[qualifiedName == elementFQN]
     }
     
     override protected getContextObject() {
-        getDefinedBehavior()
+        getDefinedOperation()
     }
     
     override protected doGetEngine() {
@@ -374,7 +365,7 @@ class PluginUMLTypeExampleTest {
 			p->ping->generate_event(s);'''
 	
 	    //Set context by adding an qualified name for a behavior
-	    context.definedBehavior = "model::Comp::Pong::Pong_SM::Region1::s2::sendPong"
+	    context.definedOperation = "model::Comp::Pong::sendPong"
 		//create AST
 		val ast = parser.parse(input, context)
 		//generate snippets
@@ -398,7 +389,7 @@ class PluginUMLTypeExampleTest {
 		
 		//As in this test case there is no editor attached to the UML model, the qualified name of the current type needs to be specified.
 		//Hand the name of the current type to the context provider
-		context.definedBehavior = "model::Comp::Pong::Pong_SM::Region1::s2::sendPong"
+		context.definedOperation = "model::Comp::Pong::sendPong"
 		
 		//create AST
 		val ast = parser.parse(input, context)
