@@ -196,6 +196,8 @@ The complete workflow of *MC* is built from several steps, some of these steps a
 * The CPP model is used to drive the source code generation in a batch processing step.
 * The user prepares the action code in the xUML-RT UML models with the rALF editor that integrates into the UML modeling environment. While the rALF snippet compiler prepares the individual C++ source snippets that must be inserted into the structure code during the model-to-text transformation.
 
+![structure details](./images/architecture/structure_detail.png)
+
 ## xUML-RT bridge
 
 The xUML-RT bridge performs the mapping from the UML representation to the input xUML-RT language. The mapping is done by live synchronization where a set of mapping rules define how specific constructs in the UML model are mapped to the xUML-RT EMF elements. In an initialization phase, when the bridge is established, each rule is executed in a prioritized order to create the xUML-RT EMF model completely. After that the bridge listens for elementary notifications on the UML model and identifies rules that must be executed again to synchronize the models. Once the transaction that represents a user interaction has been committed, the required rules are executed and the synchronization happens.
@@ -207,12 +209,6 @@ The bridge is implemented using the VIATRA event-driven transformation API and E
 The CPP model is generated from the platform independent xUML-RT model in two phases. The first is an event-driven transformation that deals with the higher levels of the xUML-RT model (such as packages and components). The second is a batch transformation executed on each xUML-RT component to transform its internal details. In addition, there is a change monitor that identifies components that have changed since the last execution.
 
 Both transformations are built using the VIATRA transformation APIs while the change monitor also uses an abstract implementation available in VIATRA for aggregating changes.
-
-The following figure shows the main steps of the batch transformation that deals with the internal details of xUML-RT components:
-
-![structure details](./images/architecture/structure_detail.png)
-
-
 
 ## CPP model to source code model-to-text transformation
 
