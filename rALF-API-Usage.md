@@ -325,7 +325,7 @@ class TestModelUMLContextProvider extends UMLContextProvider {
 ```
 #### Usage in Test Cases
 
-The usage of these classes in the test cases is similar to the previous case. This time however, if a 'this' operator is used, we need to specify to which UML element the action code to be parsed belongs to. This can be done, via handing the fully qualified name (FQN) of the given element to the uml context provider.
+The usage of these classes in the test cases is similar to the previous case. This time however, if a 'this' operator is used, we need to specify to which UML element the action code to be parsed belongs to. This can be done e.g., via handing the fully qualified name (FQN) of the given element to the uml context provider (as in case of test projects).
 
 ```java
 class PluginUMLTypeExampleTest {
