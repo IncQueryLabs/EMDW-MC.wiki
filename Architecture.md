@@ -112,7 +112,7 @@ The EMDW modeling architecture is designed from the ground to support traceabili
 
 ## UML and xUML-RT
 
-[Website](https://www.eclipse.org/modeling/mdt/?project=uml2)
+[**Website**](https://www.eclipse.org/modeling/mdt/?project=uml2)
 
 OMG’s Unified Modeling language is one of the most widely used system and software modeling standard as of today that provides more than 15 different diagrams to capture all the different aspects of the system/module under design. Within EMDW a major goal it to provide an end-to-end code generation solution from high-level UML compliance PIM models to various implementation platforms.
 
@@ -120,7 +120,7 @@ Within EMDW we use EMF-UML to store and manipulate UML models as it is the de fa
 
 ## rALF - reduced ALF
 
-[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf)
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf)
 
 The high-level platform independent procedural action language to be define for the xUML-RT language. It follows the principles of any well-known (Java, C++) procedural programing languages for defining control structures (loops, ifs) and simple statement (variable declaration, arithmetic operations, etc) with language-level extensions to support (i) state machine event handling and processing, (ii) declarative query specification over xUML-RT Objects, (iii) port based communication and event handling and (iv) high-level handling and processing of Collections.
 The language is defined using Xtext and is currently under development.
@@ -135,7 +135,7 @@ Within the xUML-RT MC projects, we use the instances of the xtumlrt metamodels a
 
 #### Common
 
-[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.common.model)
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.common.model)
 
 Defines all the structural element for xUML-RT that is present both within xtUML and UML-RT. On this level we mainly focus on data level language integration and NOT semantics level integration. This means that some concept are stored in the same elements, which might have slightly different semantic meaning within their defining predecessor language.
 
@@ -143,13 +143,13 @@ This language is also commonly used by [Papyrus-RT](https://projects.eclipse.org
 
 #### XTUML
 
-[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.xtuml.model)
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/org.eclipse.papyrusrt.xtumlrt.xtuml.model)
 
 Defines all the extensions and constraints that altogether formulates the new xUML-RT language. As the semantics of the novel language is still under development the language itself is also changing rapidly based on the accepted and refined segments of the novel language’s semantics.
 
 #### UML-XTUMLRT Traceability
 
-[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.trace)
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.trace)
 
 A simple traceability model that is able to contain the traceability links between the input EMF-UML model and its corresponding xtumlrt model.
 
@@ -159,19 +159,19 @@ In order to provide higher level reusability of MC components between the differ
 
 #### OOPL
 
-[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.model)
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.model)
 
 The common part contains those elements that are both present in the C++ and Java and defines important concepts within the generated source code such as: Classes, Data types (e.g., enumeration) and realization of associations on abstract collection level (e.g., set, list, etc).
 
 #### CPP
 
-[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.cpp.model)
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.cpp.model)
 
 The C++ metamodel extends the common part with all required C++ specific concepts down to method level that is used by the model compiler. This includes: element naming, header and source file handling, folder and package definition, import declaration, Type mapping and definition. 
 
 #### Java
 
-[Source](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.java.model)
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.java.model)
 
 The Java model is not yet created.
 
@@ -204,15 +204,24 @@ In each case the first step is to adorn the xUML-RT model with CPP model element
 
 ## xUML-RT bridge
 
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.transformation)
+[**Papyrus integration**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.papyrus)
+
 The xUML-RT bridge performs the mapping from the UML representation to the input xUML-RT language. The mapping is done by live synchronization where a set of mapping rules define how specific constructs in the UML model are mapped to the xUML-RT EMF elements. In an initialization phase, when the bridge is established, each rule is executed in a prioritized order to create the xUML-RT EMF model completely. After that the bridge listens for elementary notifications on the UML model and identifies rules that must be executed again to synchronize the models. Once the transaction that represents a user interaction has been committed, the required rules are executed and the synchronization happens.
 
 The bridge is implemented using the VIATRA event-driven transformation API and EMF-IncQuery for precondition queries. In addition, the initialization of the bridge is also integrated into the Papyrus editor and is executed whenever an UML model is opened. The live synchronization uses the external traceability model to keep track of the mapping between elements.
 
+[**Further details**](https://github.com/IncQueryLabs/EMDW-MC/wiki/UML-Integration)
+
+
 ## xUML-RT to CPP model-to-model transformation
 
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.transformation)
 The CPP model is generated from the platform independent xUML-RT model in two phases. The first is an event-driven transformation that deals with the higher levels of the xUML-RT model (such as packages and components). The second is a batch transformation executed on each xUML-RT component to transform its internal details. In addition, there is a change monitor that identifies components that have changed since the last execution.
 
 Both transformations are built using the VIATRA transformation APIs while the change monitor also uses an abstract implementation available in VIATRA for aggregating changes.
+
+[**Further details**](https://github.com/IncQueryLabs/EMDW-MC/wiki/UML-Integration)
 
 ## CPP model to source code model-to-text transformation
 
