@@ -196,7 +196,11 @@ The complete workflow of *MC* is built from several steps, some of these steps a
 * The CPP model is used to drive the source code generation in a batch processing step.
 * The user prepares the action code in the xUML-RT UML models with the rALF editor that integrates into the UML modeling environment. While the rALF snippet compiler prepares the individual C++ source snippets that must be inserted into the structure code during the model-to-text transformation.
 
+The following figure shows the main steps for transforming the xUML-RT models to source code. The three main elements that the transformation and the code generation deals with are state machines, classes, associations and components.
+
 ![structure details](./images/architecture/structure_detail.png)
+
+
 
 ## xUML-RT bridge
 
