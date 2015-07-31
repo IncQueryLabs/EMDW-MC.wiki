@@ -7,7 +7,6 @@
 
 * EMDW-MC and Runtime composite update site
   * Update site: ```http://static.incquerylabs.com/projects/ericsson/milestones/latest/```
-  * Username/password: **ericsson/ericsson2015**
   * Select and install the **xUML-RT Model Compiler** category
   * CI update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-ci/```
     * ***Warning:*** while we work hard to keep the CI build usable at all times, you may run into installation and usability issues!
