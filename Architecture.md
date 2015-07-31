@@ -7,8 +7,7 @@ The EMDW Model Compiler (*MC*) is an Eclipse based tool for generating source co
 model-driven software development frameworks (including EMF, Xtext, EMF-IncQuery, VIATRA). The main functionality of *MC* is provided by
 a set of independent components that are executed in a workflow to deliver source code from the UML models. These components include
 (1) a live synchronization between xUML-RT UML models and the xUML-RT EMF model representation, (2) a model-to-model transformation from the intermediate model to 
-a high-level source code model (e.g. C++ classes, includes and files) and (3) a model-to-text transformation to produce the source code from the 
-source code model.
+a high-level source code model (e.g. C++ classes, includes and files) and (3) a model-to-text transformation to produce the source code from the source code model.
 
 # Contents
 
@@ -205,9 +204,15 @@ The bridge is implemented using the VIATRA event-driven transformation API and E
 
 ## xUML-RT to CPP model-to-model transformation
 
+The CPP model is generated from the platform independent xUML-RT model in two phases. The first is an event-driven transformation that deals with the higher levels of the xUML-RT model (such as packages and components). The second is a batch transformation executed on each xUML-RT component to transform its internal details. In addition, there is a change monitor that identifies components that have changed since the last execution.
 
+Both transformations are built using the VIATRA transformation APIs while the change monitor also uses an abstract implementation available in VIATRA for aggregating changes.
+
+The following figure shows the main steps of the batch transformation that deals with the internal details of xUML-RT components:
 
 ![structure details](./images/architecture/structure_detail.png)
+
+
 
 ## CPP model to source code model-to-text transformation
 
