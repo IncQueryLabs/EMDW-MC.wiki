@@ -23,3 +23,27 @@ In the current phase there are three patterns registered in the change monitor, 
 It is possible to register further patterns with the *registerQuerySpecification()* method. It needs two parameters:
 * the IQuerySpecification implementation of the pattern
 * the scoped element position in the pattern parameters
+
+#### Existing patterns
+
+The following modifications are noticed:
+ * Modifications of XTClass in XTComponent (for example: rename class or add a relation to the class).
+ * Modifications of XTPackage in XTComponent (for example: add a new class to the package).
+
+
+#### Missing patterns
+
+We need to notice the following elements' modifications:
+ * ActionChain, ActionCode
+ * Attribute
+ * Enumeration, EnumerationLiteral (?)
+ * Signal
+ * StateMachine
+ * Operation
+ * Parameter
+ * Trigger
+ * Type
+ * Vertex
+ * XTComponent (?)
+ * XTEvent
+ * XTRelation
