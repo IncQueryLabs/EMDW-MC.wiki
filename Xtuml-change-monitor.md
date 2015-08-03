@@ -44,6 +44,7 @@ We need to notice the following elements' modifications:
  * Trigger
  * Type
  * Vertex
+ * XTClass (which is not explicitly in an XTComponent will not be found)
  * XTComponent (?)
  * XTEvent
  * XTRelation
