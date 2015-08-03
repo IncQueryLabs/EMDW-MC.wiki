@@ -14,7 +14,7 @@
   * [[Getting Started|rALF-Getting-Started]]
   * [[API Usage|rALF-API-Usage]]
   * [[Testing|RALF-Language-Unit-Tests]]
-  * [[Snippet Compiler Progress] | rALF-Snippet-Compiler-Completion-Progress]
+  * [[Snippet Compiler Progress | rALF-Snippet-Compiler-Completion-Progress]]
 * [[Validation Rules|Validation-Rules]]
 * [[Contributor's guide|Contributor's-guide]]
 
