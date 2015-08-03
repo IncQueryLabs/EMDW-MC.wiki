@@ -28,7 +28,7 @@ It is possible to register further patterns with the *registerQuerySpecification
 
 The following modifications are noticed:
  * Modifications of XTClass in XTComponent (for example: rename class or add a relation to the class).
- * Modifications of XTPackage in XTComponent (for example: add a new class to the package).
+ * Modifications of Package in XTComponent (for example: add a new class to the package).
 
 
 #### Missing patterns
