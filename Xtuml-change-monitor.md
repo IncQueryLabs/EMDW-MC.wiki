@@ -48,3 +48,27 @@ We need to notice the following elements' modifications:
  * XTComponent (?)
  * XTEvent
  * XTRelation
+
+#### The principles to be followed in patterns
+
+We need to find the removed/added/modified element but the containing component does not need to be found. Not enough to watch for EObjects beacuse it will indicate changes permanently. So for example not enough to watch for association's modification but we also need to notice the association when an end modified and its not in the association's component. Base on these principles the existing patterns are not correct and we should modify them. For example we may need to replace this:
+
+```
+pattern xtComponentXTClasses(
+	xtComponent : XTComponent,
+	xtClass : XTClass
+) {
+	XTComponent.entities(xtComponent, xtClass);
+}
+```
+
+with this:
+
+```
+pattern baseConainerXTClasses(
+	baseContainer : BaseContainer,
+	xtClass : XTClass
+) {
+	BaseContainer.entities(baseContainer, xtClass);
+}
+```
