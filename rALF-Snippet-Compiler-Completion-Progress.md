@@ -16,15 +16,13 @@ NamedExpression  | :white_check_mark:
 SuperInvocationExpression  | :x:
 LinkOperationExpression  | :white_check_mark:
 ClassExtentExpression  | :x:
-NullExpression  | :x:
+NullExpression  | :white_check_mark:
 CollectionLiteralExpression  | :x:
-TypeDeclaration | :x:
 BooleanUnaryExpression | :white_check_mark:
-BitStringUnaryExpression | :x:
+BitStringUnaryExpression | :white_check_mark:
 NumericUnaryExpression | :white_check_mark:
-BitStringUnaryExpression | :x:
 IsolationExpression | :x:
-CastExpression | :x:
+CastExpression | :white_check_mark:
 AssignmentExpression | :white_check_mark:
 NameLeftHandSide | :white_check_mark:
 FeatureLeftHandSide | :white_check_mark:
@@ -36,20 +34,19 @@ ExpressionStatement | :white_check_mark:
 IfStatement | May require attention
 ConcurrentClauses | May require attention
 NonFinalClause | May require attention
-SwitchStatement | :x:
-SwitchClause | :x:
-WhileStatement | :x:
-DoStatement | :x:
-ForStatement | :x:
+SwitchStatement | :white_check_mark:
+SwitchClause | :white_check_mark:
+WhileStatement | :white_check_mark:
+DoStatement | :white_check_mark:
+ForStatement | :white_check_mark:
 ForeachStatement | :x:
 BreakStatement | :white_check_mark:
 ReturnStatement| :white_check_mark:
 ClassifyStatement| :x: 
-QualifiedNameList | :x:
 SendSignalStatement | :white_check_mark:
 FeatureInvocationExpression | :white_check_mark:
 AssociationAccessExpression | :white_check_mark:
-SequenceAccessExpression | :x:
+SequenceAccessExpression | :white_check_mark:
 ThisExpression | :white_check_mark: 
 ElementCollectionExpression | :x:
 PrefixExpression | :white_check_mark: 
