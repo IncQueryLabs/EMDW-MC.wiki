@@ -31,9 +31,9 @@ EmptyStatement | :white_check_mark:
 LocalNameDeclarationStatement | :white_check_mark:
 InstanceCreationExpression | :white_check_mark:
 ExpressionStatement | :white_check_mark:
-IfStatement | May require attention
-ConcurrentClauses | May require attention
-NonFinalClause | May require attention
+IfStatement | :white_check_mark:
+ConcurrentClauses | :white_check_mark:
+NonFinalClause | :white_check_mark:
 SwitchStatement | :white_check_mark:
 SwitchClause | :white_check_mark:
 WhileStatement | :white_check_mark:
