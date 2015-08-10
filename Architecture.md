@@ -127,7 +127,7 @@ The language is defined using Xtext and is currently under development.
 
 ## XTUMLRT - executable (extended/enhanced) Unified Modeling Language for Real-Time 
 
-(Please note that the naming convention for the new language called executable Unified Modeling Language for Real-Time changed during the EMDW project, thus many of the metamodels still hold the old abbreviation xtUMLRT and does not uses the accepted xUML-RT one. Both abbreviations mean the same language.
+(Please note that the naming convention for the new language called executable Unified Modeling Language for Real-Time changed during the EMDW project, thus many of the metamodels still hold the old abbreviation xtUMLRT and does not uses the accepted xUML-RT one. Both abbreviations mean the same language.)
 
 The language has its root coming from both the original UML-RT and also xtUML (executable UML, https://xtuml.org/). It aims to provide a revisited version of UML based executable modeling integrating all the experience gained from its predecessors.
 
