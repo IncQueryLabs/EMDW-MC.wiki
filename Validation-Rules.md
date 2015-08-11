@@ -25,7 +25,8 @@ Additional notes in `code style` provide technical details for the rules.
 1. Attribute's type has to be data type.
   * `DataType` and it's subtypes `Enumeration` and `PrimitiveType`
 1. Constructor operations have the same name as their containing Class and have `Create` stereotype applied (from the UML Standard profile).
-1. Constructor operations have the same name as their containing Class prefixed with `~` and have `Destroy` stereotype applied (from the UML Standard profile).
+1. Destructor operation's name must be `destroy`, the operation has `Destroy` stereotype applied (from the UML Standard profile) and has no parameter.
+1. Operations' name cannot be the same as their containing Class prefixed with `~`.
 
 ### Signals
 
