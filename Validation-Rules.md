@@ -34,6 +34,9 @@ Additional notes in `code style` provide technical details for the rules.
 1. Signal attributes cannot be redefined in sub Signals.
 1. Signals have at most one other signal as super type.
 
+### Types
+1. StructuredType cannot have class references as its attribute.
+
 ### State machine
 
 1. A transition triggering signal must have a Reception in the class that contains the state machine for the transition (see [#85](../issues/85)).
