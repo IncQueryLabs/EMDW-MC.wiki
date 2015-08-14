@@ -1,6 +1,8 @@
 ## Includes
 Direct includes are necessary to super classes (details: [wiki](Includes))
 
+
+
 ## Inheritance
 Possibilities for superclass:
  - With simple name
@@ -26,6 +28,9 @@ class D : public ::GeneralizationTest::Component::A, public ::GeneralizationTest
 }
 ```
 
+
+
+## Constructor
 Possibilities for calling superclass's constructor:
  - With simple name
 ```C++
@@ -41,3 +46,10 @@ Possibilities for calling superclass's constructor:
     bool result = true;
 }
 ```
+
+
+
+### Important information
+If the superclass have a default constructor (constructor with no parameter) it is not necessery to be specified in the initialization list.
+
+One of the super class's constructors always will be called in the child class (if there is a default constructor in the super class it does not be specified).
