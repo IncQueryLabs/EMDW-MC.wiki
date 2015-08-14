@@ -10,7 +10,7 @@ namespace GeneralizationTest{
 namespace Component{
 
 class D : public ::GeneralizationTest::Component::A, public ::GeneralizationTest::Component::C {
-...
+    ...
 }
 }
 }
