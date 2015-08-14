@@ -4,19 +4,7 @@ Direct includes are necessary to super classes (details: [wiki](Includes))
 
 
 ## Inheritance
-Possibilities for superclass:
- - With simple name
-```C++
-namespace GeneralizationTest{
-namespace Component{
 
-class D : public A, public C {
-...
-}
-}
-}
-```
- - With qualified name
 ```C++
 namespace GeneralizationTest{
 namespace Component{
@@ -31,17 +19,8 @@ class D : public ::GeneralizationTest::Component::A, public ::GeneralizationTest
 
 
 ## Constructor
-Possibilities for calling superclass's constructor:
- - With simple name
 ```C++
-::GeneralizationTest::Component::D::D() : A(), C() {
-    _instances.push_back(this);
-    bool result = true;
-}
-```
- - With qualified name
-```C++
-::GeneralizationTest::Component::D::D() : ::GeneralizationTest::Component::A::A(), ::GeneralizationTest::Component::C::C() {
+::GeneralizationTest::Component::D::D(int i) : ::GeneralizationTest::Component::A::A(i), ::GeneralizationTest::Component::C::C(1.0) {
     _instances.push_back(this);
     bool result = true;
 }
