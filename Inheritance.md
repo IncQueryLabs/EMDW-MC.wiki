@@ -29,6 +29,6 @@ class D : public ::GeneralizationTest::Component::A, public ::GeneralizationTest
 
 
 ### Important information
-If the superclass have a default constructor (constructor with no parameter) it is not necessery to be specified in the initialization list.
+If the superclass has a default constructor (constructor with no parameters) it is not necessary to be specified in the initialization list.
 
-One of the super class's constructors always will be called in the child class (if there is a default constructor in the super class it does not be specified).
+One of the super class's constructors will always be called in the child class (if there is a default constructor in the super class it does not have to be called explicitly).
