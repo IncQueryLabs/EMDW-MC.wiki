@@ -15,6 +15,7 @@
   * [[API Usage|rALF-API-Usage]]
   * [[Testing|RALF-Language-Unit-Tests]]
   * [[Snippet Compiler Progress | rALF-Snippet-Compiler-Completion-Progress]]
+  * [[Supported Locations For Action Code | rALF-Supported-locations-for-action-code]]
 * [[Validation Rules|Validation-Rules]]
 * [[Contributor's guide|Contributor's-guide]]
 
