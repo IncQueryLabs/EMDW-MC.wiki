@@ -31,4 +31,4 @@ GlobalComponent_main.cc:
 #include "PingPongOuter/GlobalComponent_main.hh"
 ```
 
-Example model: [PingPongOuter](../../tree/master/examples/com.incquerylabs.emdw.example.pingpongouter)
+Example model: [PingPongOuter](https://github.com/IncQueryLabs/EMDW-MC/tree/master/examples/com.incquerylabs.emdw.example.pingpongouter)
