@@ -21,7 +21,7 @@ private:
 	GlobalComponent(const GlobalComponent&);
 	GlobalComponent& operator=(const GlobalComponent&);
 };
-} /* namespace PingPongSimple */
+}
 
 #endif
 ```
