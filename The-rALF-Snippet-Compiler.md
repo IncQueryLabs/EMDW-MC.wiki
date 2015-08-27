@@ -41,6 +41,9 @@ The created C++ snippets are stored in the aforementioned snippet model. As disp
 
 In order to serialize these snippets, the ReducedAlfSnippetTemplateSerializer defined in the snippet.model plug-in can be used.
 
+## Planned future auxiliary information
+As mentioned before, the main reason behind the incorporation of the snippet model, is that this way snippets themselves can store important life cycle related information. In detail this will include dependency relations between UML elements and Snippets. This way if an UML model element is changed, only the snippets related to it will be re-generated.
+
 # Input-Output Objects
 ## Input objects:
 
