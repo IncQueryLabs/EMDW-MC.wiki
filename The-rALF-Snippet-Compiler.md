@@ -26,7 +26,7 @@ As it can be seen on the figure above, the rALF workflow can be accessed via usi
  * **Snippet Model**: The C++ snippets created are stored in a hierarchical structure. This way, apart from the code itself, auxiliary information can be stored in each snippet as well.
 
 ### Plug-ins
-* [com.incquerylabs.uml.ralf](https://github.com/IncQueryLabs/EMDW-Common/tree/master/plugins/com.incquerylabs.uml.ralf): Main plug-in of the rALF component. It specifies the rALF language using XText, defines an elaborate Type System using XSemantics, and also defines the main interfaces regarding UML context support. The snippet compiler relies on the rALF language model itself, and the IUMLContextProvider interface.
+* [com.incquerylabs.uml.ralf](https://github.com/IncQueryLabs/EMDW-Common/tree/master/plugins/com.incquerylabs.uml.ralf): Main plug-in of the rALF component. It specifies the rALF language using Xtext, defines an elaborate Type System using XSemantics, and also defines the main interfaces regarding UML context support. The snippet compiler relies on the rALF language model itself, and the IUMLContextProvider interface.
 
 * [com.incquerylabs.uml.ralf.snippetcompiler](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf.snippetcompiler): Plugin that contains the snippet compiler,and the generator API, which can be used to access the rALF processing workflow.
 
