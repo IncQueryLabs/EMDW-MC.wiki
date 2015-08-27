@@ -15,6 +15,7 @@ According to the figure above, rALF action code snippets are processed in the fo
  
 # Architectural Overview
 ![High-level architecture](./images/ralf_highlevel_arch.png)
+
 As it can be seen on the figure above, the rALF workflow can be accessed via using the rALF generator API. This component uses numerous sub-components to provide an easy-to use interface for processing rALF snippets.
 ### Components
 * **rALF Generator API**: Main API class of the rALF workflow. Following the dependency injection design pattern, it uses a rALF parser to parse the specified rALF action code, and a rALF snipept compiler to create C++ snippets based on the parsed action code.
