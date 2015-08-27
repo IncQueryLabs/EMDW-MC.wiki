@@ -18,8 +18,8 @@ According to the figure above, rALF action code snippets are processed in the fo
 
 As it can be seen on the figure above, the rALF workflow can be accessed via using the rALF generator API. This component uses numerous sub-components to provide an easy-to use interface for processing rALF snippets.
 ### Components
-* **rALF Generator API**: Main API class of the rALF workflow. Following the dependency injection design pattern, it uses a rALF parser to parse the specified rALF action code, and a rALF snipept compiler to create C++ snippets based on the parsed action code.
-* **rALF Parser API**: API class that can be used to parse any given rALF action code snippet. It uses XText framework elements, and returns _ParsingResult_ objects. These parsing results contain the AST of the given rALF code fragment, and the parsing/validation errors as well.
+* **rALF Generator API**: Main API class of the rALF workflow. It uses a rALF parser to parse the specified rALF action code, and a rALF snippet compiler to create C++ snippets based on the parsed action code.
+* **rALF Parser API**: API class that can be used to parse any given rALF action code snippet. It uses Xtext framework elements, and returns _ParsingResult_ objects. These parsing results contain the AST of the given rALF code fragment, and the parsing/validation errors as well.
 * **rALF Snippet Compiler**: Component responsible for generating C++ snippets based on the parsing results. It uses the following sub-components. 
  * **UML Context Provider**: Component that is responsible for the UML context. The UML context contains any primitive and user defined UML types/signals/classes/associations of the given UML instance model. It also can fetch any operations and properties of a given Class, as well as to determine the type of the 'this' variable.
  * **UML Descriptor Factory**: UML descriptors map UML elements(Types, Operations, rALF variables...) to their corresponding CPP model counterparts, and create the string representations of these elements using C++ templates. 
