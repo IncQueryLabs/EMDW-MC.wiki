@@ -1,6 +1,5 @@
 # Basic Concept
-The Reduced ALF (rALF) snippet compiler is a component of the tool chain responsible for parsing, validating and processing UML models whose dynamic behavior is specified by rALF action code snippets.
-As mentioned before, rALF snippets can be used to define the dynamic behavior of certain operations, or for example specify the entry and exit operations of UML States.
+The EMDW-MC framework uses the Reduced ALF language (rALF) to specify the dynamic behavior of engineering UML models. These rALF action code snippets are attached to UML model elements, and once the UML model is processed by the EMDW workflow, the rALF snippets will be parsed, validated an converted into code snippets of a specified general purpose programming language (C++).
 
 ## rALF snippet processing
 ![Basic concept](./images/ralf_concept.png)
@@ -34,6 +33,11 @@ As it can be seen on the figure above, the rALF workflow can be accessed via usi
 
 * [com.incquerylabs.emdw.snippet.model](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.snippet.model): This plugin defines the snippet model, and also provide a simple snippet serializer class.
 
+### Support for additional Programming languages
+![Extension](./images/ralf_descriptors.png)
+
+During the design of the rALF language processing framework, the main focus point was on creating a generic and easy to extend framework for processing rALF action code and generating snippets in various general purpose languages. The rALF parser and snippet compiler components are independent from the target language, for each one of these languages (C++/C/Java...), various sets of descriptors and descriptor factories can be defined. This way a significant portion of the framework can be reused.
+
 # Snippet model
 ![Snippet model](./images/ralf_snippetmodel.png)
 
@@ -53,49 +57,8 @@ The snippet compiler defines the _visit(EObject o)_ dynamic dispatch method, whi
 
 As mentioned before, the snippet compiler creates Snippet objects, which contain the created C++ code.
 
-# Usage Example
-
-The rALF snippet compiler can be accessed using the rALF generator API, however it must be instantiated before use. This can be done in the following way: (Examples shown here are implemented using the Xtend language)
-
-```java
-//Snippet compiler that creates a snippet template tree based on the parsed code
-//It needs an UML valueDescriptor factory which is used for determining which CPP element can be traced 
-//back to what UML element. It also need an UML context which will be used to determine the type of the 'this' object
-val compiler = new ReducedAlfSnippetTemplateCompiler(new DummyUmlValueDescriptorFactory(), new SimpleUMLContextProvider())
-```
-Note, that the descriptor factory and UML context provider objects used in the example are mocked ones, do not use them in live code.
-
-## Create snippet directly from action code
-
-The recommended method for accessing the rALF snippet compiler is via the rALF generator API. This way, after the rALF action code is parsed, the generator checks for any parsing and validation errors before running the snippet generation.
-```java
-val input = '''Integer x = 1;'''
-val parser = new ReducedAlfParser
-val compiler = new ReducedAlfSnippetTemplateCompiler(new DummyUmlValueDescriptorFactory(), new SimpleUMLContextProvider())
-val generator = new ReducedAlfGenerator
-generator.createSnippet(input , parser , compiler)
-```
-As it can be seen on the code fragment above, firstly rALF parser, snippet compiler and generator objects are instantiated. After this, following the design pattern of dependency injection, the parser and snippet compiler objects are passed to the generator, which uses them to process the given input.
-
-## Create snippet from parsing results:
-It is also possible to generate C++ snippets from already-existing rALF parsing results:
-```java
-val input = '''Integer x = 1;'''
-val parser = new ReducedAlfParser
-val compiler = new ReducedAlfSnippetTemplateCompiler(new DummyUmlValueDescriptorFactory(), new SimpleUMLContextProvider())
-val generator = new ReducedAlfGenerator
-// Parse the action code
-val result = parser.parse(input, context)
-// Generate snippet from parsing results
-val snippet = generator.createSnippet(result, compiler)
-```
-## Serializing snippets
-In order to access the generated snippet in string format, the created snippets need to be serialized. This can be done in the following way:
-
-```java
-val serializer = new ReducedAlfSnippetTemplateSerializer
-val serializedSnippet = serializer.serialize(snippet)
-```
+#Examples
+Usage examples of the rALF snippet compiler can be found [[here|rALF-Snippet-Compiler-Usage-Examples]]
 
 # Project Location
 The snippet compiler project can be found in the EMDW-MC repository [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf.snippetcompiler)
