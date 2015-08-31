@@ -5,7 +5,7 @@ In order to contribute to the EMDW project please follow the instructions below
 ### Self serve
 
 1. Install everything except CDT in the **EMDW Developer Features** category from the [[EMDW Composite Update|Getting-Started#composite-update-site]] site: `http://static.incquerylabs.com/projects/ericsson/emdw-ci/`
-1. Clone & import this repo
+1. Clone & import this repo and the [EMDW-Common](https://github.com/IncQueryLabs/EMDW-Common) repository
 
 ### Using Oomph
 
