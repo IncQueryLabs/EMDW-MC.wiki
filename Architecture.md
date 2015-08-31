@@ -206,6 +206,10 @@ The following figure shows the main steps for transforming the xUML-RT models to
 
 In each case the first step is to adorn the xUML-RT model with CPP model elements. These elements provide the implementation specific details used during code generation (e.g. header and body files, directory structure, filed types). In the case of associations, there is an additional step for assigning implementation types to multi valued association containers. This mapping provides additional template parts for the code generation for accessing and modifying these associations. Finally, in each case there are a set of templates that are used for generating the structure code related to the xUML-RT elements.
 
+## Plugins and dependencies
+
+![plugins and dependencies](./images/architecture/plugin-structure.png)
+
 ## xUML-RT bridge
 
 [**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.transformation), 
