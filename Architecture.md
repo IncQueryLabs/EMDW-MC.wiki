@@ -208,7 +208,12 @@ In each case the first step is to adorn the xUML-RT model with CPP model element
 
 ## Plugins and dependencies
 
+The following figure shows the main plugins related to the model compiler with dependencies between the plugins represented with arrows point to the plugin that the source plugin depends on:
+
 ![plugins and dependencies](./images/architecture/plugin-structure.png)
+
+The **Common** and **rALF** plugins can be found in the [EMDW-Common](https://github.com/IncQueryLabs/EMDW-Common) repository, while the rest are separated to **Core** and **User Interface** plugins.
+Core plugins do not depend on the availability of any user interface and can be used for performing the model compiler process, while the UI plugins create a very thin layer for calling the model compiler from the Eclipse IDE.
 
 ## xUML-RT bridge
 
