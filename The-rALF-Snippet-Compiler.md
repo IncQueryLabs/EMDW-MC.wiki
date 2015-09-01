@@ -62,3 +62,5 @@ Usage examples of the rALF snippet compiler can be found [[here|rALF-Snippet-Com
 
 # Project Location
 The snippet compiler project can be found in the EMDW-MC repository [here](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.uml.ralf.snippetcompiler)
+
+The list of supported rALF objects can be found [[here|rALF-Snippet-Compiler-Completion-Progress]]
