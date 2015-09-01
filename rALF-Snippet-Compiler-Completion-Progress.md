@@ -9,13 +9,12 @@ RealLiteralExpression  | :white_check_mark:
 StringLiteralExpression  | :white_check_mark:
 UnboundedLiteralExpression  | :white_check_mark:
 NameExpression  | :white_check_mark:
-PropertyAccessExpression  | :white_check_mark:
 NamedTuple  | :white_check_mark:
 ExpressionList  | :white_check_mark:
 NamedExpression  | :white_check_mark:
 SuperInvocationExpression  | :x:
+FeatureExpression | :white_check_mark: 
 LinkOperationExpression  | :white_check_mark:
-ClassExtentExpression  | :x:
 NullExpression  | :white_check_mark:
 CollectionLiteralExpression  | :x:
 BooleanUnaryExpression | :white_check_mark:
@@ -24,16 +23,14 @@ NumericUnaryExpression | :white_check_mark:
 IsolationExpression | :x:
 CastExpression | :white_check_mark:
 AssignmentExpression | :white_check_mark:
-NameLeftHandSide | :white_check_mark:
-FeatureLeftHandSide | :white_check_mark:
+LeftHandSide | :white_check_mark:
 Block | :white_check_mark:
 EmptyStatement | :white_check_mark:
 LocalNameDeclarationStatement | :white_check_mark:
 InstanceCreationExpression | :white_check_mark:
 ExpressionStatement | :white_check_mark:
 IfStatement | :white_check_mark:
-ConcurrentClauses | :white_check_mark:
-NonFinalClause | :white_check_mark:
+IfClause | :white_check_mark:
 SwitchStatement | :white_check_mark:
 SwitchClause | :white_check_mark:
 WhileStatement | :white_check_mark:
@@ -45,8 +42,10 @@ ReturnStatement| :white_check_mark:
 ClassifyStatement| :x: 
 SendSignalStatement | :white_check_mark:
 FeatureInvocationExpression | :white_check_mark:
+FilterExpression | :x: 
 AssociationAccessExpression | :white_check_mark:
-SequenceAccessExpression | :white_check_mark:
+SequenceAccessExpression | :x:
+SignalDataExpression | :x:
 ThisExpression | :white_check_mark: 
 ElementCollectionExpression | :x:
 PrefixExpression | :white_check_mark: 
@@ -59,6 +58,8 @@ EqualityExpression | :white_check_mark:
 LogicalExpression | :white_check_mark: 
 ConditionalLogicalExpression | :white_check_mark: 
 ConditionalTestExpression | :white_check_mark: 
+StaticFeatureInvocationExpression | :x: 
+ElementCollectionExpression | :x: 
 
  
  
