@@ -59,7 +59,6 @@ LogicalExpression | :white_check_mark:
 ConditionalLogicalExpression | :white_check_mark: 
 ConditionalTestExpression | :white_check_mark: 
 StaticFeatureInvocationExpression | :x: 
-ElementCollectionExpression | :x: 
 
  
  
