@@ -2,7 +2,6 @@
 
 * println
 * expression list based tuples are supported
-  * seems like a validation error (use -> instead)
 * link/unlink operation
 * instances()
 * cannot type sigdata
