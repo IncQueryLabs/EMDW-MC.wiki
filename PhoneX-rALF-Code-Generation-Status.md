@@ -1,12 +1,12 @@
 ### Missing features in PhoneX
 
 * println
-* expression list based tuples are supported
+* map based tuples are not supported (`param => value`)
 * link/unlink operation
 * instances()
 * cannot type sigdata
-  * looks like a model error
-* delete?
+  * model error (signal has no attributes)
+* delete
 * navigation chain and filter
 * signal data expression
 
