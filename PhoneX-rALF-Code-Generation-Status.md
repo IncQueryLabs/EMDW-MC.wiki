@@ -1,4 +1,18 @@
-With the correct PhoneX model
+### Missing features in PhoneX
+
+* println
+* expression list based tuples are supported
+  * seems like a validation error (use -> instead)
+* link/unlink operation
+* instances()
+* cannot type sigdata
+  * looks like a model error
+* delete?
+* navigation chain and filter
+* signal data expression
+
+
+### With the correct PhoneX model
 
 Action code type | Ok/Sum
 ---------------- | ------
