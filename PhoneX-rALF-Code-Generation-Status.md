@@ -1,14 +1,14 @@
 ### Missing features in PhoneX
 
 * println
-* map based tuples are not supported (`param => value`)
-* link/unlink operation
-* instances()
+* map based tuples are not supported (`param => value`) [#337](https://github.com/IncQueryLabs/EMDW-MC/issues/337)
+* link/unlink operation [#338](https://github.com/IncQueryLabs/EMDW-MC/issues/338)
+* instances() [#336](https://github.com/IncQueryLabs/EMDW-MC/issues/336)
 * cannot type sigdata
   * model error (signal has no attributes)
-* delete
-* navigation chain and filter
-* signal data expression
+* delete [#339](https://github.com/IncQueryLabs/EMDW-MC/issues/339)
+* navigation chain and filter 
+* signal data expression [#340](https://github.com/IncQueryLabs/EMDW-MC/issues/340)
 
 
 ### With the correct PhoneX model
