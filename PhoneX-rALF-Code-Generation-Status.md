@@ -1,14 +1,6 @@
 ### Missing features in PhoneX
 
-* println
-* map based tuples are not supported (`param => value`) [#337](https://github.com/IncQueryLabs/EMDW-MC/issues/337)
-* link/unlink operation [#338](https://github.com/IncQueryLabs/EMDW-MC/issues/338)
-* instances() [#336](https://github.com/IncQueryLabs/EMDW-MC/issues/336)
-* cannot type sigdata
-  * model error (signal has no attributes)
-* delete [#339](https://github.com/IncQueryLabs/EMDW-MC/issues/339)
 * navigation chain and filter 
-* signal data expression [#340](https://github.com/IncQueryLabs/EMDW-MC/issues/340)
 
 ### Corrected in PhoneX model
 * PhoneXPort_In state machine's Call transition 9. line: where should signal be sent? ```to``` is missing, we use this: ```send new PhoneX::PhoneX::Implementation::PhoneXPort_Out::TerminateCall(UserID=> sigdata.CallerID) to PhoneXPort_Out::instances().one();```)
