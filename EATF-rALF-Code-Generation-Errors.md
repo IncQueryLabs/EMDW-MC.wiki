@@ -7,6 +7,8 @@ Transition | 38/45
 Transition guard | 0/0
 __SUM__ | __115__/__173__
 
+For all results see [EATF rALF Code Generation Status](https://github.com/IncQueryLabs/EMDW-MC/wiki/EATF-rALF-Code-Generation-Status)
+
 UML fully qualified name and rALF code | isOK | Exception / C++ code
 ------------------------ | ---- | --------------------
 **Operation: eatf::ComponentsLibrary::EATF::eatfImpl::CallLeg::getRequestUriForOutgoingRequest** <br /><br /> <i>  // assign reqURI = "";<br />  String reqURI = "";<br />  // if self.routeSet.length==0<br />  if((this.routeSet.size()==0)) {<br />    // assign reqURI = self.remoteTarget;<br />    reqURI = this.remoteTarget;<br />  // else<br />  } else {<br />    // if isParamSetInHeader::SipUtils(header: self.routeSet[0], param: "lr")==TRUE<br />    if((SipUtils::isParamSetInHeader(header=>this.routeSet.one(), param=>"lr")==true)) {<br />      // assign reqURI = self.remoteTarget;<br />      reqURI = this.remoteTarget;<br />    // else<br />    } else {<br />      // assign reqURI = getUriFromRouteHeader::SipUtils(header: self.routeSet[0]);<br />      reqURI = SipUtils::getUriFromRouteHeader(header=>this.routeSet.one());<br />    // end if;<br />    }<br />  // end if;<br />  }<br />  // return reqURI;<br />  return reqURI;<br /><i /> | :x: | OOPLType cannot be null 
