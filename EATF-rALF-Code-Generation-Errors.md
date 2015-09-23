@@ -2,12 +2,12 @@ For all results see [EATF rALF Code Generation Status](https://github.com/IncQue
 
 Action code type | Ok/Sum
 ---------------- | ------
-Operation | 75/115
+Operation | 75/76
 State entry | 13/13
 State exit | 0/0
 Transition | 41/45
 Transition guard | 0/0
-__SUM__ | __129__/__173__
+__SUM__ | __129__/__134__
 
 UML fully qualified name and rALF code | isOK | Exception / C++ code
 ------------------------ | ---- | --------------------
