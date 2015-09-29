@@ -16,11 +16,10 @@ SuperInvocationExpression  | :x:
 FeatureExpression | :white_check_mark: 
 LinkOperationExpression  | :white_check_mark:
 NullExpression  | :white_check_mark:
-CollectionLiteralExpression  | :x:
+CollectionLiteralExpression  | :white_check_mark:
 BooleanUnaryExpression | :white_check_mark:
 BitStringUnaryExpression | :white_check_mark:
 NumericUnaryExpression | :white_check_mark:
-IsolationExpression | :x:
 CastExpression | :white_check_mark:
 AssignmentExpression | :white_check_mark:
 LeftHandSide | :white_check_mark:
@@ -36,29 +35,27 @@ SwitchClause | :white_check_mark:
 WhileStatement | :white_check_mark:
 DoStatement | :white_check_mark:
 ForStatement | :white_check_mark:
-ForeachStatement | :x:
+ForeachStatement | :white_check_mark:
 BreakStatement | :white_check_mark:
 ReturnStatement| :white_check_mark:
-ClassifyStatement| :x: 
 SendSignalStatement | :white_check_mark:
 FeatureInvocationExpression | :white_check_mark:
-FilterExpression | :x: 
+FilterExpression | :white_check_mark: 
 AssociationAccessExpression | :white_check_mark:
-SequenceAccessExpression | :x:
-SignalDataExpression | :x:
+SignalDataExpression | :white_check_mark:
 ThisExpression | :white_check_mark: 
-ElementCollectionExpression | :x:
+ElementCollectionExpression | :white_check_mark:
 PrefixExpression | :white_check_mark: 
 PostfixExpression | :white_check_mark: 
 ArithmeticExpression | :white_check_mark: 
 ShiftExpression | :white_check_mark: 
 RelationalExpression | :white_check_mark: 
-ClassificationExpression | :x:
 EqualityExpression | :white_check_mark: 
 LogicalExpression | :white_check_mark: 
 ConditionalLogicalExpression | :white_check_mark: 
 ConditionalTestExpression | :white_check_mark: 
-StaticFeatureInvocationExpression | :x: 
+StaticFeatureInvocationExpression | :white_check_mark: 
+ClassExtentExpression | :white_check_mark:
 
  
  
