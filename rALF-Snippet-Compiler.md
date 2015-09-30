@@ -59,7 +59,7 @@ As mentioned before, the snippet compiler creates Snippet objects, which contain
 
 # rALF Snippet Compiler Mechanism
 
-
+![Compiler mechanism](./images/ralf_SC.gif)
 
 #API Usage Examples
 Usage examples of the rALF snippet compiler can be found [[here|rALF-Snippet-Compiler-Usage-Examples]]
