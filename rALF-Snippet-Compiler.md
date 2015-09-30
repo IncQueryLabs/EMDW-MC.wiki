@@ -61,6 +61,12 @@ As mentioned before, the snippet compiler creates Snippet objects, which contain
 
 ![Compiler mechanism](./images/ralf_SC.gif)
 
+At first, the abstract syntax tree (AST) the rALF action code snippet is created by the rALF parser. The snippet compiler traverses this AST using post-order tree traversal. This way code fragments representing the leaf nodes of each expression tree are created first. These fragments are later embedded into the more complex expressions and statements.
+
+## Descriptors
+
+As mentioned before, the element names and language constructs of the rALF language might differ from of those of the target language. These differences are corrected by UML descriptors. These elements create the corresponding target elements for each rALF element. At this point, rALF elements need to be mapped to C++ specific constructs. This is achieved by a three-layer descriptor structure. Following the UML-XtUML-CPP transformation chain, CPP elements equivalent to the UML element references contained in the rALF AST are queried. Based on these CPP constructs the C++ code snippets are created. 
+
 #API Usage Examples
 Usage examples of the rALF snippet compiler can be found [[here|rALF-Snippet-Compiler-Usage-Examples]]
 
