@@ -57,7 +57,11 @@ The snippet compiler defines the _visit(EObject o)_ dynamic dispatch method, whi
 
 As mentioned before, the snippet compiler creates Snippet objects, which contain the created C++ code.
 
-#Examples
+# rALF Snippet Compiler Mechanism
+
+
+
+#API Usage Examples
 Usage examples of the rALF snippet compiler can be found [[here|rALF-Snippet-Compiler-Usage-Examples]]
 
 # Project Location
