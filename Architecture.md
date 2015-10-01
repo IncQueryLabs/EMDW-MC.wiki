@@ -6,7 +6,7 @@ The EMDW Model Compiler (*MC*) is an Eclipse based tool for generating source co
 *MC* is developed on top of a technology stack that includes an extensible, state-of-the-art integrated development environment (Eclipse) and
 model-driven software development frameworks (including EMF, Xtext, EMF-IncQuery, VIATRA). The main functionality of *MC* is provided by
 a set of independent components that are executed in a workflow to deliver source code from the UML models. These components include
-(1) a live synchronization between xUML-RT UML models and the xUML-RT EMF model representation, (2) a model-to-model transformation from the intermediate model to 
+(1) a live synchronization between xUML-RT UML models and the xUML-RT EMF model representation, (2) a model-to-model transformation from the intermediate model to
 a high-level source code model (e.g. C++ classes, includes and files) and (3) a model-to-text transformation to produce the source code from the source code model.
 
 # Contents
@@ -17,7 +17,7 @@ a high-level source code model (e.g. C++ classes, includes and files) and (3) a 
 
 # Applied Technologies
 
-## Eclipse Platform 
+## Eclipse Platform
 
 [**Website**](https://eclipse.org/)
 
@@ -27,7 +27,7 @@ The value of the platform is what it encourages: rapid development of integrated
 
 Eclipse provides a common user interface (UI) model for working with tools.
 It is designed to run on multiple operating systems while providing robust integration with each underlying OS.
-Plug-ins can program to the Eclipse portable APIs and run unchanged on any of the supported operating systems. 
+Plug-ins can program to the Eclipse portable APIs and run unchanged on any of the supported operating systems.
 
 At the core of Eclipse is an architecture for dynamic discovery, loading, and running of plug-ins.
 The platform handles the logistics of finding and running the right code. The platform UI provides a standard user navigation model.
@@ -125,7 +125,7 @@ Within EMDW we use EMF-UML to store and manipulate UML models as it is the de fa
 The high-level platform independent procedural action language to be define for the xUML-RT language. It follows the principles of any well-known (Java, C++) procedural programing languages for defining control structures (loops, ifs) and simple statement (variable declaration, arithmetic operations, etc) with language-level extensions to support (i) state machine event handling and processing, (ii) declarative query specification over xUML-RT Objects, (iii) port based communication and event handling and (iv) high-level handling and processing of Collections.
 The language is defined using Xtext and is currently under development.
 
-## XTUMLRT - executable (extended/enhanced) Unified Modeling Language for Real-Time 
+## XTUMLRT - executable (extended/enhanced) Unified Modeling Language for Real-Time
 
 (Please note that the naming convention for the new language called executable Unified Modeling Language for Real-Time changed during the EMDW project, thus many of the metamodels still hold the old abbreviation xtUMLRT and does not uses the accepted xUML-RT one. Both abbreviations mean the same language.)
 
@@ -167,7 +167,7 @@ The common part contains those elements that are both present in the C++ and Jav
 
 [**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.cpp.model)
 
-The C++ metamodel extends the common part with all required C++ specific concepts down to method level that is used by the model compiler. This includes: element naming, header and source file handling, folder and package definition, import declaration, Type mapping and definition. 
+The C++ metamodel extends the common part with all required C++ specific concepts down to method level that is used by the model compiler. This includes: element naming, header and source file handling, folder and package definition, import declaration, Type mapping and definition.
 
 #### Java
 
@@ -177,7 +177,7 @@ The Java model is not yet created as of the July release.
 
 ## Platform
 
-The platform model will hold all execution platform specific information and will describe the provided services by the platform that can be used to fine-tune the behviour of the generated source code. 
+The platform model will hold all execution platform specific information and will describe the provided services by the platform that can be used to fine-tune the behviour of the generated source code.
 
 The Platform model is not yet created as of the July release.
 
@@ -195,7 +195,7 @@ The complete workflow of *MC* is built from several steps, some of these steps a
 
 ![Architecture overview](./images/architecture/overview.png)
 
-* The xUML-RT bridge is an incremental step that performs the live synchronization between an opened xUML-RT UML model and the corresponding xUML-RT EMF model. 
+* The xUML-RT bridge is an incremental step that performs the live synchronization between an opened xUML-RT UML model and the corresponding xUML-RT EMF model.
 * The xUML-RT EMF model is processed by an incremental step to create the higher levels of a CPP model (global packages and components), while the internal details of UML components are transformed in a batch processing step.
 * The CPP model is used to drive the source code generation in a batch processing step.
 * The user prepares the action code in the xUML-RT UML models with the rALF editor that integrates into the UML modeling environment. While the rALF snippet compiler prepares the individual C++ source snippets that must be inserted into the structure code during the model-to-text transformation.
@@ -217,15 +217,22 @@ Core plugins do not depend on the availability of any user interface and can be 
 
 ## xUML-RT bridge
 
-[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.transformation), 
+[**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.transformation),
 [**Papyrus integration**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.incquerylabs.emdw.umlintegration.papyrus)
 
 The xUML-RT bridge performs the mapping from the UML representation to the input xUML-RT language. The mapping is done by live synchronization where a set of mapping rules define how specific constructs in the UML model are mapped to the xUML-RT EMF elements. In an initialization phase, when the bridge is established, each rule is executed in a prioritized order to create the xUML-RT EMF model completely. After that the bridge listens for elementary notifications on the UML model and identifies rules that must be executed again to synchronize the models. Once the transaction that represents a user interaction has been committed, the required rules are executed and the synchronization happens.
 
 The bridge is implemented using the VIATRA event-driven transformation API and EMF-IncQuery for precondition queries. In addition, the initialization of the bridge is also integrated into the Papyrus editor and is executed whenever an UML model is opened. The live synchronization uses the external traceability model to keep track of the mapping between elements.
 
+### Techical details
+
+The integration with Papyrus is done by using both the model set snippet and service registration functionalities of the Papyrus framework. When the Papyrus editor is opened for a UML model, it initializes the Model Set (which is a specialized EMF Resource Set) through the service registry. During this initialization, the model set starts the model set snippets that can be plugged in through an OSGi extension. The xUML-RT Model Set Snippet creates a new resource set to contain the models related to the model compiler and adds these resources to the Model Set by wrapping them into a EMFResourcePapyrusModel. Such resources are created for the xUML-RT model and the traceability model. In addition, the xUML-RT model representing the UML primitive types is also loaded. The model set snippet uses the service registry of Papyrus to access the IncQueryEngineService that is used to ensure that a common IncQueryEngine is available to anyone working with a given Model Set. Next, the snippet prepares the set of xUML-RT transformation extensions that add specialized mapping rules to the basic transformation. In our case, the support of external entities representing existing C++ code is handled with a transformation extension. Finally, all this information is used to create and setup the xUML-RT bridge transformation that performs the live synchronization.
+
 ![Papyrus integration](./images/architecture/arch_papyrus_integration.png)
-![Papyrus integration](./images/architecture/arch_xumlrt_bridge.png)
+
+The xUML-RT bridge transformation creates an EventDrivenTransformation that is provided by VIATRA and uses a Rule Provider utility class for setting up the synchronization rules. Each rule is a subtype of an AbstractMapping that provides an interface to create, update and remove some xUML-RT elements. Each mapping rule has a precondition query written in EMF-IncQuery that is used by the transformation to trigger the rule when a match appears, updates or disappears.
+
+![xUML-RT bridge](./images/architecture/arch_xumlrt_bridge.png)
 
 [**Further details**](https://github.com/IncQueryLabs/EMDW-MC/wiki/UML-Integration)
 
@@ -239,10 +246,10 @@ Both transformations are built using the VIATRA transformation APIs while the ch
 
 [**Further details**](https://github.com/IncQueryLabs/EMDW-MC/wiki/xtUML-CPP-Transformation)
 
-![Papyrus integration](./images/architecture/arch_code_generation_ui.png)
-![Papyrus integration](./images/architecture/arch_xumlrt_xform.png)
-![Papyrus integration](./images/architecture/arch_code_generator.png)
-![Papyrus integration](./images/architecture/arch_cpp_component_xform.png)
+![Code generation UI](./images/architecture/arch_code_generation_ui.png)
+![xUML-RT to CPP transformation](./images/architecture/arch_xumlrt_xform.png)
+![Code generator](./images/architecture/arch_code_generator.png)
+![CPP component Transformation](./images/architecture/arch_cpp_component_xform.png)
 
 ## CPP model to source code model-to-text transformation
 
@@ -258,14 +265,14 @@ The second phase takes the directory structure in the CPP model and the file-con
 
 [**Further details**](https://github.com/IncQueryLabs/EMDW-MC/wiki/CPP-Code-Generation)
 
-![Papyrus integration](./images/architecture/arch_runtime_mapping.png)
-![Papyrus integration](./images/architecture/arch_cpp_code_generation.png)
-![Papyrus integration](./images/architecture/arch_makefile_generation.png)
-![Papyrus integration](./images/architecture/arch_file_synchronization.png)
+![CPP runtime mapping](./images/architecture/arch_runtime_mapping.png)
+![CPP code generation](./images/architecture/arch_cpp_code_generation.png)
+![Makefile generation](./images/architecture/arch_makefile_generation.png)
+![File syncronization](./images/architecture/arch_file_synchronization.png)
 
 ## rALF editor
 
-[**Source**](https://github.com/IncQueryLabs/EMDW-Common/tree/master/plugins/com.incquerylabs.uml.ralf), 
+[**Source**](https://github.com/IncQueryLabs/EMDW-Common/tree/master/plugins/com.incquerylabs.uml.ralf),
 [**Papyrus integration**](https://github.com/IncQueryLabs/EMDW-Common/tree/master/plugins/com.incquerylabs.uml.ralf.papyrus.ui)
 
 The specification of the action code part of the UML model (such as operation bodies, transition effects etc.) are supported by the rALF editor that plugs into the Papyrus editor and is available where UML allows an OpaqueBehavior with a given language and code to be edited. The editor is based on Xtext and can access the UML model to provide correct scope and context for the action code (for example access attributes of the current class, read parameters of the operation, send signals with possible types).
