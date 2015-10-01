@@ -244,12 +244,24 @@ The CPP model is generated from the platform independent xUML-RT model in two ph
 
 Both transformations are built using the VIATRA transformation APIs while the change monitor also uses an abstract implementation available in VIATRA for aggregating changes.
 
-[**Further details**](https://github.com/IncQueryLabs/EMDW-MC/wiki/xtUML-CPP-Transformation)
+### Technical details
+
+The C++ code generation is invoked from the Papyrus Model Explorer that shows the contents of the UML model opened in the current Papyrus editor. The UMLHandler is called through the Eclipse command framework and the event passed to the handler can be used to access the selected UML model. The handler uses the IncQueryEngineService to retrieve the common IncQueryEngine for the UML model. Before starting the code generation process, a validation is performed on the xUML-RT model. The validation uses the ValidationEngine defined in EMF-IncQuery and checks a set of validation rules defined as annotated EMF-IncQuery patterns. If the validation is successful, it creates the CPP model if needed or retrieves it from the resource set if already available. Next, the xUML-RT to CPP transformation is initialized if it is not yet running. Finally, the code generator is invoked.
 
 ![Code generation UI](./images/architecture/arch_code_generation_ui.png)
+
+The xUML-RT to CPP transformation is similar to the xUML-RT bridge, but it uses mapping rules in an EventDrivenTransformation to create, update and delete CPP model elements based on queries on the xUML-RT model. The IncQueryEngine used by the transformation is the same that is used in the xUML-RT bridge, thus reducing memory consumption by reusing the indexes.
+
 ![xUML-RT to CPP transformation](./images/architecture/arch_xumlrt_xform.png)
+
+The CPP code generator is itself a complex workflow that involves several steps. It uses the common IncQueryEngine and loads the CPP model representation of the supported C++ basic types (corresponding to the xUML-RT primitive types) and the container implementations. An xUML-RT change monitor is created if it does not exist to identify dirty xUML-RT Components by reusing the ChangeMonitor implementation from VIATRA. The change monitor is initialized with a set of queries and any changes in the match sets of these queries are translated into a list of affected components. The code generator can access the components that were changed since the last code generation.
+
+Next, the xUML-RT component to CPP transformation is executed for each dirty component (all components when first invoked). After the CPP model is completely prepared, the source code of the xUML-RT runtime is mapped from its stored location to the CPP files in the CPP model representing the runtime. The CPP code generation is executed on the same components to derive the source code for the CPP files. The contents of the main Makefile and any Makefile rules are prepared by a Makefile Generation step. Finally, a separate File Synchronization step accesses the file system to create or update all files related to the code generation.
+
 ![Code generator](./images/architecture/arch_code_generator.png)
 ![CPP component Transformation](./images/architecture/arch_cpp_component_xform.png)
+
+[**Further details**](https://github.com/IncQueryLabs/EMDW-MC/wiki/xtUML-CPP-Transformation)
 
 ## CPP model to source code model-to-text transformation
 
