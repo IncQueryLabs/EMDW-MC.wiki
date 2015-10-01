@@ -271,5 +271,12 @@ The rALF snippet compiler is responsible for processing the action code in the U
 # Architecture figures
 
 ![Papyrus integration](./images/architecture/arch_papyrus_integration.png)
-![Papyrus integration](./images/architecture/arch_papyrus_integration.png)
-![Papyrus integration](./images/architecture/arch_papyrus_integration.png)
+![Papyrus integration](./images/architecture/arch_xumlrt_bridge.png)
+![Papyrus integration](./images/architecture/arch_code_generation_ui.png)
+![Papyrus integration](./images/architecture/arch_xumlrt_xform.png)
+![Papyrus integration](./images/architecture/arch_code_generator.png)
+![Papyrus integration](./images/architecture/arch_cpp_component_xform.png)
+![Papyrus integration](./images/architecture/arch_runtime_mapping.png)
+![Papyrus integration](./images/architecture/arch_cpp_code_generation.png)
+![Papyrus integration](./images/architecture/arch_makefile_generation.png)
+![Papyrus integration](./images/architecture/arch_file_synchronization.png)
