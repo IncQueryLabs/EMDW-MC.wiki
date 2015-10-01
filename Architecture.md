@@ -259,6 +259,9 @@ The CPP code generator is itself a complex workflow that involves several steps.
 Next, the xUML-RT component to CPP transformation is executed for each dirty component (all components when first invoked). After the CPP model is completely prepared, the source code of the xUML-RT runtime is mapped from its stored location to the CPP files in the CPP model representing the runtime. The CPP code generation is executed on the same components to derive the source code for the CPP files. The contents of the main Makefile and any Makefile rules are prepared by a Makefile Generation step. Finally, a separate File Synchronization step accesses the file system to create or update all files related to the code generation.
 
 ![Code generator](./images/architecture/arch_code_generator.png)
+
+The component level transformation of xUML-RT is performed using the BatchTransformation API of VIATRA. The transformation uses the common IncQueryEngine and is made up of BatchTransformationRules that are executed using the BatchTransformationStatements utility. Each rule maps xUML-RT model elements to corresponding CPP model elements and is executed in the context of the matches for the precondition queries. Instead of event-driven execution, top level rules are invoked explicitly and they in turn may execute other rules.
+
 ![CPP component Transformation](./images/architecture/arch_cpp_component_xform.png)
 
 [**Further details**](https://github.com/IncQueryLabs/EMDW-MC/wiki/xtUML-CPP-Transformation)
