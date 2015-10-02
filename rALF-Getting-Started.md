@@ -2,7 +2,7 @@
 
 ## Installation
 
-* Open the EMDW update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-ci/```
+* Open the EMDW update site: ```http://static.incquerylabs.com/projects/ericsson/emdw-common-ci/```
 * Download the _Reduced Alf Language SDK feature_
 
 ![Installation](./images/rALF-installation.png)
@@ -31,4 +31,4 @@ With an Opaque Behaviour selected, the _Properties_ view allows the selection of
 ## Known issues
 
 * The content assist can offer elements that are not applicable at the current location. However, the inserted element should be correctly marked as invalid.
-* [../issues?q=is:open+is:issue+label:"Action+language"](Open bugs)
+* [https://github.com/IncQueryLabs/EMDW-Common/issues?q=is:open+is:issue+label:"Action+language"](Open bugs)
