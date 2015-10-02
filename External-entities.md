@@ -13,7 +13,7 @@ If you use this method, the implementation files can be overwritten by the code 
 #### Example
 If there is an external entity `Logger` with a single operation `log(String message)` in the model, leave the properties of the stereotype empty (or null)
 
-![Specify the properties of the stereotype](./images/mc/externalEntityPropertiesEmpty.png)
+![Specify the properties of the stereotype](./images/externalEntityPropertiesEmpty.png)
 
 and provide the implementation of the method in the generated `Logger.cc` file
 
@@ -36,7 +36,7 @@ If you would like to use an implementation of the external class that is indepen
 #### Example
 If there is an external entity `Logger` with a single operation `log(String message)` in the model, the properties of the stereotype must be set
 
-![Specify the properties of the stereotype](./images/mc/externalEntityPropertiesFilled.png)
+![Specify the properties of the stereotype](./images/externalEntityPropertiesFilled.png)
 
 Furthermore the external implementation must be provided
 
