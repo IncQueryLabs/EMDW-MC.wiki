@@ -30,5 +30,6 @@ With an Opaque Behaviour selected, the _Properties_ view allows the selection of
 
 ## Known issues
 
+* At first run, it is possible that the rich text editor of rAlf is not available right after installation. [Issue 22](https://github.com/IncQueryLabs/EMDW-Common/issues/22) describes two possible workarounds: either create a new OpaqueBehavior with rAlf snippet; or open the Embedded editors preference page of Papyrus.
 * The content assist can offer elements that are not applicable at the current location. However, the inserted element should be correctly marked as invalid.
-* [https://github.com/IncQueryLabs/EMDW-Common/issues?q=is:open+is:issue+label:"Action+language"](Open bugs)
+* [Open bugs](https://github.com/IncQueryLabs/EMDW-Common/issues?q=is:open+is:issue+label:"Action+language")
