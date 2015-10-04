@@ -185,7 +185,7 @@ The Platform model is not yet created.
 
 The transformation configuration model will describe all necessary auxiliary information for the code and configuration generation that includes: integration with legacy modules, debugging/tracing, init and startup configurations, compiler and language versions.
 
-The Transformation configuration model is not yet created as of the July release.
+The Transformation configuration model is not yet created..
 
 # High-level components
 
