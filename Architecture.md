@@ -173,13 +173,13 @@ The C++ metamodel extends the common part with all required C++ specific concept
 
 [**Source**](https://github.com/IncQueryLabs/EMDW-MC/tree/master/plugins/com.ericsson.xtumlrt.oopl.java.model)
 
-The Java model is not yet created as of the July release.
+The Java model is not yet created.
 
 ## Platform
 
-The platform model will hold all execution platform specific information and will describe the provided services by the platform that can be used to fine-tune the behviour of the generated source code.
+The platform model will hold all execution platform specific information and will describe the provided services by the platform that can be used to fine-tune the behaviour of the generated source code.
 
-The Platform model is not yet created as of the July release.
+The Platform model is not yet created.
 
 ## Transformation configuration
 
