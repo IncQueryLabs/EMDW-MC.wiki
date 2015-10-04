@@ -3,6 +3,7 @@
 #### Quick links:
 * [[Getting Started|Getting-Started]]
 * [[User Guide|User-Guide]]
+* [[Architecture Overview|Architecture]]
 * Phases
   * [[UML Integration|UML-Integration]]
   * [[xtUML-CPP Transformation|xtUML-CPP-Transformation]]
