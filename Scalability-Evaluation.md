@@ -2,7 +2,7 @@
 
 ## Input property file def
 
-Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/TODO)
+Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file)
 
 ## Benchmark
 
