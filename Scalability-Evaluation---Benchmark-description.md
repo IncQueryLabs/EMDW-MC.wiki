@@ -2,12 +2,15 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 
 ### MONDO-SAM benchmark descriptrion
 
+In every phase we need time and memory metrics.
+
 #### Simple run scenario
 Just run once the full transformation on the selected and scaled uml model.
 
 ##### Phases
+ - Load and scale model
+ - Initialize xUML-RT
  - xUML-RT to CPP QRT
- - Change monitor initialization
  - xUML-RT component to CPP
  - Component code generation
  - Makefile generation
@@ -30,5 +33,4 @@ Run the full transformation on the selected and scaled uml model then modify the
    - xUML-RT component to CPP
    - Component code generation
    - Makefile generation
-   - Runtime mapping
    - File sync
