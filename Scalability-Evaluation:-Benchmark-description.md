@@ -5,7 +5,7 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 #### Simple run scenario
 Just run once the full transformation on the selected and scaled uml model.
 
-Phases:
+##### Phases
  - xUML-RT to CPP QRT
  - Change monitor initialization
  - xUML-RT component to CPP
@@ -17,7 +17,7 @@ Phases:
 #### Run with modification scenario
 Run the full transformation on the selected and scaled uml model then modify the model and run the transformation as many times as needed based on the `modification.times` property
 
-Phases:
+##### Phases
  - xUML-RT to CPP QRT
  - Change monitor initialization
  - xUML-RT component to CPP
