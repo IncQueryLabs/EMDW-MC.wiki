@@ -2,7 +2,7 @@
 
 ## Overview
 
-![Scalability evaluation process](./Scalability_Evaluation/Scalability_Evaluation.gif)
+![Scalability evaluation process](./Scalability_Evaluation/Scalability_Evaluation/Dia8.png)
 
 ## Input property file def
 
@@ -19,3 +19,7 @@ Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/TODO)
 ## Modify
 
 Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/TODO)
+
+## Process
+
+![Scalability evaluation process](./Scalability_Evaluation/Scalability_Evaluation.gif)
