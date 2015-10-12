@@ -1,0 +1,1 @@
+# Input property file's definition for sclability evaluation
