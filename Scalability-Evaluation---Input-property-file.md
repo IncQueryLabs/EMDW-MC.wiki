@@ -14,10 +14,10 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
    - `SMALL_BEHAVIOR__ACTION_CODE`
    - `HIGH_LEVEL__COMPONENT__ADD`
    - `HIGH_LEVEL__COMPONENT__REMOVE`
-   - `HIGH_LEVEL__PACKAGE_STRUCTURE__ADD`
-   - `HIGH_LEVEL__PACKAGE_STRUCTURE__MOVE`
-   - `HIGH_LEVEL__PACKAGE_STRUCTURE__REMOVE`
-   - `HIGH_LEVEL__PACKAGE_STRUCTURE__RENAME`
+   - `HIGH_LEVEL__PACKAGE__ADD`
+   - `HIGH_LEVEL__PACKAGE__MOVE`
+   - `HIGH_LEVEL__PACKAGE__REMOVE`
+   - `HIGH_LEVEL__PACKAGE__RENAME`
  - `modification.times`: how many modifications are needed (int)
 
 #### Example
