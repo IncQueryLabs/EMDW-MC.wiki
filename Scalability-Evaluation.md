@@ -1,5 +1,9 @@
 # Scalability Evaluation
 
+## Overview
+
+![Scalability evaluation process](./Scalability_Evaluation/Scalability_Evaluation.gif)
+
 ## Input property file def
 
 Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file)
