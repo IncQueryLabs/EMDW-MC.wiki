@@ -10,7 +10,7 @@ Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluat
 
 ## Benchmark
 
-Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/TODO)
+Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Benchmark-description)
 
 ## Init
 
