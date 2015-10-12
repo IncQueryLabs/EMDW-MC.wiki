@@ -21,6 +21,8 @@ Just run once the full transformation on the selected and scaled uml model.
 Run the full transformation on the selected and scaled uml model then modify the model and run the transformation as many times as needed based on the `modification.times` property
 
 ##### Phases
+ - Load and scale model
+ - Initialize xUML-RT
  - xUML-RT to CPP QRT
  - Change monitor initialization
  - xUML-RT component to CPP
