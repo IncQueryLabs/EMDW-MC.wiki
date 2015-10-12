@@ -2,7 +2,7 @@
 
 ## Overview
 
-![Scalability evaluation process](./Scalability_Evaluation/Scalability_Evaluation/Dia8.png)
+![Scalability evaluation overview](./Scalability_Evaluation/Scalability_Evaluation/Dia8.PNG)
 
 ## Input property file def
 
