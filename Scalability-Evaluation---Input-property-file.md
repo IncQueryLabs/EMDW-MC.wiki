@@ -19,6 +19,7 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
    - `HIGH_LEVEL__PACKAGE__REMOVE`
    - `HIGH_LEVEL__PACKAGE__RENAME`
  - `modification.times`: how many modifications are needed (int)
+ - `compilebody`: body compilation is needed (bool)
 
 #### Example
 ```properties
@@ -27,4 +28,5 @@ multiplication.componentinside = 42
 multiplication.components = 42
 modification.type = SMALL_STRUCTURE__ATTRIBUTE__ADD
 modification.times = 42
+compilebody = true
 ```
