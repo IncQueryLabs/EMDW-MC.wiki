@@ -16,9 +16,9 @@ Details: [Benchmark description](https://github.com/IncQueryLabs/EMDW-MC/wiki/Sc
 
 Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/TODO)
 
-## Modify
+## Model modification
 
-Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/TODO)
+Details: [Model modification](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Model modification)
 
 ## Process
 
