@@ -6,11 +6,11 @@
 
 ## Input property file def
 
-Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file)
+Details: [Input property file](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file)
 
 ## Benchmark
 
-Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Benchmark-description)
+Details: [Benchmark description](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Benchmark-description)
 
 ## Init
 
