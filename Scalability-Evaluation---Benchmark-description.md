@@ -11,7 +11,8 @@ Just run once the full transformation on the selected and scaled uml model.
  - Load and scale model
  - Initialize xUML-RT
  - xUML-RT to CPP QRT
- - xUML-RT component to CPP
+ - xUML-RT to CPP component structure
+ - xUML-RT to CPP body compile
  - Component code generation
  - Makefile generation
  - Runtime mapping
@@ -25,7 +26,8 @@ Run the full transformation on the selected and scaled uml model then modify the
  - Initialize xUML-RT
  - xUML-RT to CPP QRT
  - Change monitor initialization
- - xUML-RT component to CPP
+ - xUML-RT to CPP component structure
+ - xUML-RT to CPP body compile
  - Component code generation
  - Makefile generation
  - Runtime mapping
