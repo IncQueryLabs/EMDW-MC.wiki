@@ -34,7 +34,8 @@ Run the full transformation on the selected and scaled uml model then modify the
  - File sync
  - Modification iteration (`maxIteration` = `modification.times`)
    - Modification
-   - xUML-RT component to CPP
+   - xUML-RT to CPP component structure
+   - xUML-RT to CPP body compile
    - Component code generation
    - Makefile generation
    - File sync
