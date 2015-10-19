@@ -5,8 +5,8 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 #### Properties and their values
  - `input.model.path`: a valid path to the input uml model
  - `random.seed`: seed for random which will define the modifiable elements (long), default: __0__
- - `multiplication.componentinside`: how many times should we multiplicate components' inside (int); default: __1__
- - `multiplication.components`: how many times should we multiplicate components (int); default: __1__
+ - `multiplication.componentinside`: how many times should we multiplicate components' inside (int); default: __0__
+ - `multiplication.components`: how many times should we multiplicate components (int); default: __0__
  - `modification.times`: how many rounds of modificationare needed (int); default: __0__
  - `modification.scope`: how many components should be involved in modifications (int); default: __1__
  - `modification.lowlevel.behavioral.actioncode`: how many modifications are needed (int); default: __0__
