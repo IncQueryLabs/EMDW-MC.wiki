@@ -6,6 +6,8 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
  - `input.model.path`: a valid path to the input uml model
  - `multiplication.componentinside`: how many times should we multiplicate components' inside (int); default: 1
  - `multiplication.components`: how many times should we multiplicate components (int); default: 1
+ - `modification.times`: how many rounds of modificationare needed (int); default: 0
+ - `modification.scope`: how many components should be involved in modifications (int); default: 1
  - `modification.lowlevel.behavioral.actioncode`: how many modifications are needed (int); default: 0
  - `modification.lowlevel.structural.attribute.add`: how many modifications are needed (int); default: 0
  - `modification.lowlevel.structural.attribute.remove`: how many modifications are needed (int); default: 0
@@ -17,7 +19,6 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
  - `modification.highlevel.package.move`: how many modifications are needed (int); default: 0
  - `modification.highlevel.package.remove`: how many modifications are needed (int); default: 0
  - `modification.highlevel.package.rename`: how many modifications are needed (int); default: 0
- - `modification.scope`: how many components should be involved in modifications (int); default: 1
  - `compilebody`: body compilation is needed (bool); default: true
 
 #### Example
@@ -29,6 +30,7 @@ modification.lowlevel.structural.attribute.add = 4
 modification.lowlevel.structural.attribute.remove = 2
 modification.lowlevel.structural.transition.add = 1
 modification.highlevel.package.remove = 2
+modification.times = 1
 modification.scope = 2
 compilebody = true
 ```
