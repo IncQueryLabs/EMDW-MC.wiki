@@ -4,29 +4,31 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 
 #### Properties and their values
  - `input.model.path`: a valid path to the input uml model
- - `multiplication.componentinside`: how many times should we multiplicate components' inside (int)
- - `multiplication.components`: how many times should we multiplicate components (int)
- - `modification.type`: possible values:
-   - `SMALL_STRUCTURE__ATTRIBUTE__ADD`
-   - `SMALL_STRUCTURE__ATTRIBUTE__REMOVE`
-   - `SMALL_STRUCTURE__TRANSITION__ADD`
-   - `SMALL_STRUCTURE__TRANSITION__REMOVE`
-   - `SMALL_BEHAVIOR__ACTION_CODE`
-   - `HIGH_LEVEL__COMPONENT__ADD`
-   - `HIGH_LEVEL__COMPONENT__REMOVE`
-   - `HIGH_LEVEL__PACKAGE__ADD`
-   - `HIGH_LEVEL__PACKAGE__MOVE`
-   - `HIGH_LEVEL__PACKAGE__REMOVE`
-   - `HIGH_LEVEL__PACKAGE__RENAME`
- - `modification.times`: how many modifications are needed (int)
- - `compilebody`: body compilation is needed (bool)
+ - `multiplication.componentinside`: how many times should we multiplicate components' inside (int); default: 1
+ - `multiplication.components`: how many times should we multiplicate components (int); default: 1
+ - `modification.lowlevel.behavioral.actioncode.add`: how many modifications are needed (int); default: 0
+ - `modification.lowlevel.structural.attribute.add`: how many modifications are needed (int); default: 0
+ - `modification.lowlevel.structural.attribute.remove`: how many modifications are needed (int); default: 0
+ - `modification.lowlevel.structural.transition.add`: how many modifications are needed (int); default: 0
+ - `modification.lowlevel.structural.transition.remove`: how many modifications are needed (int); default: 0
+ - `modification.highlevel.component.add`: how many modifications are needed (int); default: 0
+ - `modification.highlevel.component.remove`: how many modifications are needed (int); default: 0
+ - `modification.highlevel.package.add`: how many modifications are needed (int); default: 0
+ - `modification.highlevel.package.move`: how many modifications are needed (int); default: 0
+ - `modification.highlevel.package.remove`: how many modifications are needed (int); default: 0
+ - `modification.highlevel.package.rename`: how many modifications are needed (int); default: 0
+ - `modification.scope`: how many components should be involved in modifications (int); default: 1
+ - `compilebody`: body compilation is needed (bool); default: true
 
 #### Example
 ```properties
 input.model.path = c:/tests/model1.uml
 multiplication.componentinside = 42
 multiplication.components = 42
-modification.type = SMALL_STRUCTURE__ATTRIBUTE__ADD
-modification.times = 42
+modification.lowlevel.structural.attribute.add: 4
+modification.lowlevel.structural.attribute.remove: 2
+modification.lowlevel.structural.transition.add: 1
+modification.highlevel.package.remove: 2
+modification.scope = 2
 compilebody = true
 ```
