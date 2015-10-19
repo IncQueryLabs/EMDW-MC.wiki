@@ -6,7 +6,7 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
  - `input.model.path`: a valid path to the input uml model
  - `multiplication.componentinside`: how many times should we multiplicate components' inside (int); default: 1
  - `multiplication.components`: how many times should we multiplicate components (int); default: 1
- - `modification.lowlevel.behavioral.actioncode.add`: how many modifications are needed (int); default: 0
+ - `modification.lowlevel.behavioral.actioncode`: how many modifications are needed (int); default: 0
  - `modification.lowlevel.structural.attribute.add`: how many modifications are needed (int); default: 0
  - `modification.lowlevel.structural.attribute.remove`: how many modifications are needed (int); default: 0
  - `modification.lowlevel.structural.transition.add`: how many modifications are needed (int); default: 0
