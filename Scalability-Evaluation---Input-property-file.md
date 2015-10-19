@@ -25,10 +25,10 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 input.model.path = c:/tests/model1.uml
 multiplication.componentinside = 42
 multiplication.components = 42
-modification.lowlevel.structural.attribute.add: 4
-modification.lowlevel.structural.attribute.remove: 2
-modification.lowlevel.structural.transition.add: 1
-modification.highlevel.package.remove: 2
+modification.lowlevel.structural.attribute.add = 4
+modification.lowlevel.structural.attribute.remove = 2
+modification.lowlevel.structural.transition.add = 1
+modification.highlevel.package.remove = 2
 modification.scope = 2
 compilebody = true
 ```
