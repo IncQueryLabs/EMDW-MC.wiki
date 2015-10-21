@@ -33,7 +33,7 @@ If you use Windows you can start the app from the command window with the follow
 eclipse.exe <config.file.path> <run.index> <target.folder.path> <relative.root.path>
 ```
 
-The arguments' meaning is the same as in the previous chapter. If you want to see the program running you need an extra argument (`-console`) at the of the command.
+The arguments' meaning is the same as in the previous chapter. If you want to see the program running you need an extra argument (`-console`) at the end of the command.
 
 ## Input property file def
 
