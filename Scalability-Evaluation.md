@@ -15,7 +15,8 @@ You only need to create properties file and models in this project root (or anyw
 ### As RCP App run from Eclipse
 
 You can run the product from the Eclipse but you need to add these following arguments: `<config.file.path> <run.index> <target.folder.path> <relative.root.path>`
-The arguments help:
+
+Help for arguments:
  - `<config.file.path>`: the properties file path which contains the necessary parameters for the run
  - `<run.index>`: this argument can differentiate the runnings
  - `<target.folder.path>`: the folder's path where the log and result json will be generated
