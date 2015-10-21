@@ -28,7 +28,7 @@ First of all you need to export the RCP App. For this open the performance_test.
 
 After the exporting you can run the RCP App.
 
-If you use Windows you can start the app from the command window with the following command (you need the eclipse.exe full path if you not in its folder):
+If you use Windows you can start the app from the command window with the following command (you need the eclipse.exe full path if you are not in its folder):
 ```
 eclipse.exe <config.file.path> <run.index> <target.folder.path> <relative.root.path>
 ```
