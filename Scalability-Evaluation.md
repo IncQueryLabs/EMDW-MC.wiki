@@ -47,7 +47,7 @@ Details: [Benchmark description](https://github.com/IncQueryLabs/EMDW-MC/wiki/Sc
 
 ## Init
 
-Details: [link](https://github.com/IncQueryLabs/EMDW-MC/wiki/TODO)
+Details: [Initialization](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Initialization)
 
 ## Model modification
 
