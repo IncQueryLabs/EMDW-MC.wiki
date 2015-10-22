@@ -37,7 +37,8 @@ The meaning of arguments is the same as in the previous chapter. If you want to 
 
 ## Input property file def
 
-Details: [Input property file](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file)
+You can configure the performance test through a properties file.
+Details: [Input properties file](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file)
 
 ## Benchmark
 
