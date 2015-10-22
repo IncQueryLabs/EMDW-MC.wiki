@@ -19,19 +19,19 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 #### Modification phase properties
 Property | Description | Default value
 -----------------------------------------------------|-------------------------------------|:--------:
-`modification.times`| how many rounds of modificationare needed (int) | __0__
-`modification.scope`| how many components should be involved in modifications (int) | __1__
-`modification.lowlevel.behavioral.actioncode`| how many modifications are needed (int) | __0__
-`modification.lowlevel.structural.attribute.add`| how many modifications are needed (int) | __0__
-`modification.lowlevel.structural.attribute.remove`| how many modifications are needed (int) | __0__
-`modification.lowlevel.structural.transition.add`| how many modifications are needed (int) | __0__
-`modification.lowlevel.structural.transition.remove`| how many modifications are needed (int) | __0__
-`modification.highlevel.component.add`| how many modifications are needed (int) | __0__
-`modification.highlevel.component.remove`| how many modifications are needed (int) | __0__
-`modification.highlevel.package.add`| how many modifications are needed (int) | __0__
-`modification.highlevel.package.move`| how many modifications are needed (int) | __0__
-`modification.highlevel.package.remove`| how many modifications are needed (int) | __0__
-`modification.highlevel.package.rename`| how many modifications are needed (int) | __0__
+ how many rounds of modificationare needed (int)                  | `modification.times`                                 | __0__
+ how many components should be involved in modifications (int)    | `modification.scope`                                 | __1__
+ how many modifications are needed (int)                          | `modification.lowlevel.behavioral.actioncode`        | __0__
+ how many modifications are needed (int)                          | `modification.lowlevel.structural.attribute.add`     | __0__
+ how many modifications are needed (int)                          | `modification.lowlevel.structural.attribute.remove`  | __0__
+ how many modifications are needed (int)                          | `modification.lowlevel.structural.transition.add`    | __0__
+ how many modifications are needed (int)                          | `modification.lowlevel.structural.transition.remove` | __0__
+ how many modifications are needed (int)                          | `modification.highlevel.component.add`               | __0__
+ how many modifications are needed (int)                          | `modification.highlevel.component.remove`            | __0__
+ how many modifications are needed (int)                          | `modification.highlevel.package.add`                 | __0__
+ how many modifications are needed (int)                          | `modification.highlevel.package.move`                | __0__
+ how many modifications are needed (int)                          | `modification.highlevel.package.remove`              | __0__
+ how many modifications are needed (int)                          | `modification.highlevel.package.rename`              | __0__
 
 #### Example
 There is a [sample properties file](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.emdw.cpp.performance.test/samples/performancetest_sample.properties) in the performance test project.
