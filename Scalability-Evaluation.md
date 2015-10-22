@@ -35,17 +35,17 @@ eclipse.exe <config.file.path> <run.index> <target.folder.path> <relative.root.p
 
 The meaning of arguments is the same as in the previous chapter. If you want to see the console output of the running program you need an extra argument (`-console`) at the end of the command.
 
-## Input property file def
+## Configuring the performance test
 
-You can configure the performance test through a properties file.
+You can configure the performance test through a properties file, which should contain the path of an uml model used for the tests, the parameters of the model multiplication and the parameters of the model modifications during the thest.
 
-Details: [Input properties file](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file)
+For details see the [properties file wiki page](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file).
 
 ## Benchmark
 
 Details: [Benchmark description](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Benchmark-description)
 
-## Init
+## Initialization
 
 During the initialization phase of the performance test the
 specified UML model is loaded and multiplied according to the provided
@@ -59,6 +59,9 @@ Note: the multiplication of model elements can lead to errors, for details see t
 
 ## Model modification
 
+In the modification phase of the performance test model elements are added, removed or modified according to the configuration provided in the [properties file](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file).
+
+There are low-level modifications that affects only sub-component elements (e.g. attributes or transitions)
 Details: [Model modification](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Model modification)
 
 ## Process
