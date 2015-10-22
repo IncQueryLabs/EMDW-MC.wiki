@@ -63,8 +63,8 @@ Note: the multiplication of model elements can lead to errors, for details see t
 
 In the modification phase of the performance test model elements are added, removed or modified according to the configuration provided in the [properties file](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file).
 
-There are low-level modifications that affects only sub-component elements (e.g. attributes or transitions)
-Details: [Model modification](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Model modification)
+There are low-level modifications affecting only sub-component elements (e.g. attributes or transitions) and high-level modifications affecting container elements like components and packages.
+For details see the [model modification wiki page](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Model modification)
 
 ## Process
 
