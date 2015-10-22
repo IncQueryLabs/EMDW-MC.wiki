@@ -1,41 +1,57 @@
 Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation)
 
-### MONDO-SAM benchmark descriptrion
+There are two benchmark scenarios defined in the performance test:
+* Simple run scenario
+* Run with modification scenario
 
-In every phase we need time and memory metrics.
+The scenarios consist of benchmark phases where every phase is a distinct part of the model compilation process. The performance metrics (execution time and memory) are measured for each phase during the test. The phases used by the scenarios are the following:
+* Load and scale model
+* Initialize xUML-RT transformation
+* Initialize xUML-RT to CPP QRT transformation
+* Execute xUML-RT to CPP component structure transformation
+* Execute rALF action code compile
+* Execute CPP code generation
+* Execute makefile generation
+* Execute runtime mapping
+* Execute file synchronisation
+* Initialize Change monitor
+* Modify UML model
 
 #### Simple run scenario
-Just run once the full transformation on the selected and scaled uml model.
+The `Simple run scenario` executes and measures the performance of the EMDW-Model Compiler on a single UML model.
+No changes (other than scaling) are made to the model during the test, and the xUML-RT change monitor is not initialized.
 
-##### Phases
- - Load and scale model
- - Initialize xUML-RT
- - xUML-RT to CPP QRT
- - xUML-RT to CPP component structure
- - xUML-RT to CPP body compile
- - Component code generation
- - Makefile generation
- - Runtime mapping
- - File sync
+The simple run scenarion consists of the following phases:
+* Load and scale model
+* Initialize xUML-RT transformation
+* Initialize xUML-RT to CPP QRT transformation
+* Execute xUML-RT to CPP component structure transformation
+* Execute rALF action code compile
+* Execute CPP code generation
+* Execute makefile generation
+* Execute runtime mapping
+* Execute file synchronisation
+
 
 #### Run with modification scenario
-Run the full transformation on the selected and scaled uml model then modify the model and run the transformation as many times as needed based on the `modification.times` property
+The `Run with modification scenario` executes the same phases as the `Simple run scenario`, 
+then modifies some model elements and runs the delta codegeneration using the xUML-rt change monitor.
 
 ##### Phases
- - Load and scale model
- - Initialize xUML-RT
- - xUML-RT to CPP QRT
- - Change monitor initialization
- - xUML-RT to CPP component structure
- - xUML-RT to CPP body compile
- - Component code generation
- - Makefile generation
- - Runtime mapping
- - File sync
- - Modification iteration (`maxIteration` = `modification.times`)
-   - Modification
-   - xUML-RT to CPP component structure
-   - xUML-RT to CPP body compile
-   - Component code generation
-   - Makefile generation
-   - File sync
+* Load and scale model
+* Initialize xUML-RT transformation
+* Initialize xUML-RT to CPP QRT transformation
+* Execute xUML-RT to CPP component structure transformation
+* Execute rALF action code compile
+* Execute CPP code generation
+* Execute makefile generation
+* Execute runtime mapping
+* Execute file synchronisation
+* Initialize Change monitor
+* Modification iteration (`maxIteration` = `modification.times`)
+  * Modify UML model
+  * Execute xUML-RT to CPP component structure transformation
+  * Execute rALF action code compile
+  * Execute CPP code generation
+  * Execute makefile generation
+  * Execute file synchronisation
