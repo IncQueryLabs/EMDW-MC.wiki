@@ -34,15 +34,15 @@ Property | Description | Default value
 `modification.highlevel.package.rename`              | how many modifications are needed (int) | __0__
 
 #### Example
+There is a [sample properties file](https://github.com/IncQueryLabs/EMDW-MC/blob/master/tests/com.incquerylabs.emdw.cpp.performance.test/samples/performancetest_sample.properties) in the performance test project.
 ```properties
 input.model.path = c:/tests/model1.uml
-multiplication.componentinside = 42
-multiplication.components = 42
+multiplication.componentinside = 0
+multiplication.components = 16
 modification.lowlevel.structural.attribute.add = 4
 modification.lowlevel.structural.attribute.remove = 2
 modification.lowlevel.structural.transition.add = 1
-modification.highlevel.package.remove = 2
-modification.times = 1
+modification.times = 4
 modification.scope = 2
 compilebody = true
 ```
