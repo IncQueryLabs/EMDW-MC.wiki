@@ -9,7 +9,7 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 `random.seed`                                        | seed for random which will define the modifiable elements (long) | __0__
 `compilebody`                                        | body compilation is needed (bool) | __true__
 
-#### Initialization phase properties
+#### Model multiplication properties
  Property | Description | Default value
 -----------------------------------------------------|-------------------------------------|:--------:
 `multiplication.componentinside`                     | how many times should we multiplicate components' inside (int) | __0__
