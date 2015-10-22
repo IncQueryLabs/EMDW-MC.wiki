@@ -47,7 +47,15 @@ Details: [Benchmark description](https://github.com/IncQueryLabs/EMDW-MC/wiki/Sc
 
 ## Init
 
-Details: [Initialization](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Initialization)
+During the initialization phase of the performance test the
+specified UML model is loaded and multiplied according to the provided
+[properties file](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file)
+
+The multiplication is executed on two levels:
+* The top level components are copied to create more components
+* The elements contained by the top level components are copied to create larger components
+
+Note: the multiplication of model elements can lead to errors, for details see the [model multiplicator wiki page](https://github.com/IncQueryLabs/EMDW-Tests/wiki/Model-multiplicator)
 
 ## Model modification
 
