@@ -35,7 +35,7 @@ The simple run scenarion consists of the following phases:
 
 #### Run with modification scenario
 The `Run with modification scenario` executes the same phases as the `Simple run scenario`, 
-then modifies some model elements and runs the delta codegeneration using the xUML-rt change monitor.
+then modifies some model elements and runs the delta codegeneration using the xUML-rt change monitor. This scenario can be used to measure the performance of the delta-transformation, where only a part of the model is recompiled.
 
 ##### Phases
 * Load and scale model
