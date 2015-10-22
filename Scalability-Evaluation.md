@@ -41,11 +41,13 @@ You can configure the performance test through a properties file, which should c
 
 For details see the [properties file wiki page](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file).
 
-## Benchmark
+### Benchmark
 
-Details: [Benchmark description](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Benchmark-description)
+The performance test uses scenarios for scalability evaluation, which consist of multiple phases. The execution time and memory usage of all phases are measured during the test. The results can be viewed with the [MONDO-SAM Shiny application](https://github.com/IncQueryLabs/incquery-examples-cps/wiki/Performance-reporting-with-MONDO-SAM).
 
-## Initialization
+For details of the scenarios and test phases see the [benchmark description wiki page](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Benchmark-description)
+
+### Initialization
 
 During the initialization phase of the performance test the
 specified UML model is loaded and multiplied according to the provided
@@ -57,7 +59,7 @@ The multiplication is executed on two levels:
 
 Note: the multiplication of model elements can lead to errors, for details see the [model multiplicator wiki page](https://github.com/IncQueryLabs/EMDW-Tests/wiki/Model-multiplicator)
 
-## Model modification
+### Model modification
 
 In the modification phase of the performance test model elements are added, removed or modified according to the configuration provided in the [properties file](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Input-property-file).
 
