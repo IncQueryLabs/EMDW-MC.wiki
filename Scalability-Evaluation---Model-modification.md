@@ -10,7 +10,7 @@ The available modification modes are the following
 **Structure**| Add component <br/> Add package <br/> Move package <br/> Rename package <br/> Remove component <br/> Remove package | Add attribute <br/> Add transition <br/> Remove attribute <br/> RemoveTransition |
 **Behavior** | - | Modify action code |
 
-*Note: You can specify a random seed to make the modifications deterministic*
+*Note: You can specify a random seed in the [[properties file|Scalability Evaluation---Input property file]] to make the modifications deterministic*
 
 ### Low level modifications
 
