@@ -2,13 +2,23 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 
 ### Input property file's definition
 
-#### Properties and their values
+#### General properties
  Property | Description | Default value
 -----------------------------------------------------|-------------------------------------|:--------:
 `input.model.path`                                   | a valid path to the input uml model | 
 `random.seed`                                        | seed for random which will define the modifiable elements (long) | __0__
+`compilebody`                                        | body compilation is needed (bool) | __true__
+
+#### Initialization phase properties
+ Property | Description | Default value
+-----------------------------------------------------|-------------------------------------|:--------:
 `multiplication.componentinside`                     | how many times should we multiplicate components' inside (int) | __0__
 `multiplication.components`                          | how many times should we multiplicate components (int) | __0__
+
+
+#### Modification phase properties
+Property | Description | Default value
+-----------------------------------------------------|-------------------------------------|:--------:
 `modification.times`                                 | how many rounds of modificationare needed (int) | __0__
 `modification.scope`                                 | how many components should be involved in modifications (int) | __1__
 `modification.lowlevel.behavioral.actioncode`        | how many modifications are needed (int) | __0__
@@ -22,7 +32,6 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 `modification.highlevel.package.move`                | how many modifications are needed (int) | __0__
 `modification.highlevel.package.remove`              | how many modifications are needed (int) | __0__
 `modification.highlevel.package.rename`              | how many modifications are needed (int) | __0__
-`compilebody`                                        | body compilation is needed (bool) | __true__
 
 #### Example
 ```properties
