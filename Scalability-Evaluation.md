@@ -35,6 +35,10 @@ eclipse.exe <config.file.path> <run.index> <target.folder.path> <relative.root.p
 
 The meaning of arguments is the same as in the previous chapter. If you want to see the console output of the running program you need an extra argument (`-console`) at the end of the command.
 
+### Results
+
+For result diagrams of execution of EATF and PingPong see the [results page](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Results).
+
 ## Configuring the performance test
 
 You can configure the performance test through a properties file, which should contain the path of an uml model used for the tests, the parameters of the model multiplication and the parameters of the model modifications during the thest.
@@ -65,6 +69,14 @@ In the modification phase of the performance test model elements are added, remo
 
 There are low-level modifications affecting only sub-component elements (e.g. attributes or transitions) and high-level modifications affecting container elements like components and packages.
 For details see the [model modification wiki page](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation---Model modification)
+
+## How to use mondo-sam for creating diagrams from csv
+
+Use the following command from the cmd/terminal:
+```
+python full_path_of_mondo-sam\reporting\report.py --source full_path_of_results_csv --output full_path_of_output_folder --config full_path_of_config_json
+```
+You can found more information about mondo-sam, config json and shiny [here](https://github.com/FTSRG/mondo-sam/wiki/Reporting).
 
 ## Process
 
