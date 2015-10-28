@@ -1,8 +1,8 @@
 Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-MC/wiki/Scalability-Evaluation)
 
-### Result of scalability evaluation tests
+### Results of scalability evaluation tests
 
-#### Result of Ping-Pong
+#### Results of Ping-Pong
 
 ![Time of complete workflow for Ping-Pong](./Scalability_Evaluation/results/pingpongsimple_performancetest_completeworkflow.png)
 
@@ -28,7 +28,7 @@ Back to Scalability Evaluation [main page](https://github.com/IncQueryLabs/EMDW-
 
 ###### _Figure 6. Memory usage at the end of the file synchronization for Ping-Pong_
 
-#### Result of EATF
+#### Results of EATF
 
 ![Time of complete workflow for EATF](./Scalability_Evaluation/results/EATF_completeworkflow.png)
 
