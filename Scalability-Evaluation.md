@@ -2,6 +2,8 @@
 
 ## Overview
 
+The scalability evaluation of the Model Compiler is performed using the following workflow.
+
 ![Scalability evaluation overview](./Scalability_Evaluation/Scalability_Evaluation/Dia8.PNG)
 
 ## How to use Scalability Evaluation Test
@@ -79,5 +81,7 @@ python full_path_of_mondo-sam\reporting\report.py --source full_path_of_results_
 You can found more information about mondo-sam, config json and shiny [here](https://github.com/FTSRG/mondo-sam/wiki/Reporting).
 
 ## Process
+
+The following animation shows the evaluation workflow step-by-step to better represent the difference between the initial compilation and the incremental part:
 
 ![Scalability evaluation process](./Scalability_Evaluation/Scalability_Evaluation.gif)
