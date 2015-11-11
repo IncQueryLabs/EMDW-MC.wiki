@@ -28,6 +28,9 @@ Additional notes in `code style` provide technical details for the rules.
 1. Destructor operation's name must be `destroy`, the operation has `Destroy` stereotype applied (from the UML Standard profile) and has no parameter.
 1. Operations' name cannot be the same as their containing Class prefixed with `~`.
 
+### Operations
+1. Abstract operations does not have associated methods
+
 ### Signals
 
 1. Signal attributes are not static and always have public visibility.
