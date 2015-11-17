@@ -1,0 +1,90 @@
+status |name
+------------|---------------------------
+?? | org.eclipse.uml2.codegen.ecore
+?? | org.eclipse.emf.codegen
+?? | org.eclipse.emf.codegen.ecore
+?? | org.eclipse.emf.mapping.ecore2xml
+?? | org.eclipse.uml2.uml.profile.standard
+DONTCARE! | com.ibm.icu
+DONTCARE! | org.eclipse.core.commands
+DONTCARE! | org.eclipse.core.contenttype
+DONTCARE! | org.eclipse.core.expressions
+DONTCARE! | org.eclipse.core.filesystem
+DONTCARE! | org.eclipse.core.filesystem.java7" fragment="true
+DONTCARE! | org.eclipse.core.filesystem.win32.x86_64" fragment="true
+DONTCARE! | org.eclipse.core.jobs
+DONTCARE! | org.eclipse.core.resources
+DONTCARE! | org.eclipse.core.resources.win32.x86_64" fragment="true
+DONTCARE! | org.eclipse.core.runtime
+DONTCARE! | org.eclipse.core.runtime.compatibility.registry" fragment="true
+DONTCARE! | org.eclipse.core.variables
+DONTCARE! | org.eclipse.debug.core
+DONTCARE! | org.eclipse.equinox.app
+DONTCARE! | org.eclipse.equinox.common
+DONTCARE! | org.eclipse.equinox.preferences
+DONTCARE! | org.eclipse.equinox.registry
+DONTCARE! | org.eclipse.jdt.compiler.apt" fragment="true
+DONTCARE! | org.eclipse.jdt.compiler.tool" fragment="true
+DONTCARE! | org.eclipse.jdt.core
+DONTCARE! | org.eclipse.jdt.debug
+DONTCARE! | org.eclipse.jdt.launching
+DONTCARE! | org.eclipse.osgi
+DONTCARE! | org.eclipse.osgi.compatibility.state" fragment="true
+DONTCARE! | org.eclipse.text
+NEEDED! | org.eclipse.incquery.querybasedfeatures.runtime
+NEEDED! | org.eclipse.incquery.uml
+NEEDED! | org.eclipse.incquery.validation.core
+OK! | com.ericsson.xtumlrt.oopl.cpp.model
+OK! | com.ericsson.xtumlrt.oopl.model
+OK! | com.google.guava
+OK! | com.google.inject
+OK! | com.google.inject.multibindings" fragment="true
+OK! | com.incquerylabs.emdw.cpp.app
+OK! | com.incquerylabs.emdw.cpp.bodyconverter
+OK! | com.incquerylabs.emdw.cpp.codegeneration
+OK! | com.incquerylabs.emdw.cpp.common
+OK! | com.incquerylabs.emdw.cpp.transformation
+OK! | com.incquerylabs.emdw.snippet.model
+OK! | com.incquerylabs.emdw.toolchain
+OK! | com.incquerylabs.emdw.umlintegration.queries
+OK! | com.incquerylabs.emdw.umlintegration.trace
+OK! | com.incquerylabs.emdw.umlintegration.transformation
+OK! | com.incquerylabs.emdw.valuedescriptor.model
+OK! | com.incquerylabs.emdw.xtuml.incquery
+OK! | com.incquerylabs.emdw.xtuml.incquery.validation
+OK! | com.incquerylabs.uml.ralf
+OK! | com.incquerylabs.uml.ralf.snippetcompiler
+OK! | it.xsemantics.runtime
+OK! | javax.inject
+OK! | javax.xml
+OK! | org.antlr.runtime
+OK! | org.apache.log4j
+OK! | org.eclipse.emf.common
+OK! | org.eclipse.emf.ecore
+OK! | org.eclipse.emf.ecore.xmi
+OK! | org.eclipse.incquery.patternlanguage
+OK! | org.eclipse.incquery.patternlanguage.emf
+OK! | org.eclipse.incquery.runtime
+OK! | org.eclipse.incquery.runtime.base
+OK! | org.eclipse.incquery.runtime.base.itc
+OK! | org.eclipse.incquery.runtime.evm
+OK! | org.eclipse.incquery.runtime.matchers
+OK! | org.eclipse.incquery.runtime.rete
+OK! | org.eclipse.incquery.runtime.rete.recipes
+OK! | org.eclipse.papyrusrt.xtumlrt.common.model
+OK! | org.eclipse.papyrusrt.xtumlrt.xtuml.model
+OK! | org.eclipse.uml2
+OK! | org.eclipse.uml2.common
+OK! | org.eclipse.uml2.types
+OK! | org.eclipse.uml2.uml
+OK! | org.eclipse.uml2.uml.resources
+OK! | org.eclipse.viatra.emf.runtime
+OK! | org.eclipse.xtend.lib
+OK! | org.eclipse.xtend.lib.macro
+OK! | org.eclipse.xtext
+OK! | org.eclipse.xtext.common.types
+OK! | org.eclipse.xtext.logging" fragment="true
+OK! | org.eclipse.xtext.util
+OK! | org.eclipse.xtext.xbase
+OK! | org.eclipse.xtext.xbase.lib
+OK! | org.objectweb.asm
