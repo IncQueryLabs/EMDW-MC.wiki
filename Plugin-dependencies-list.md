@@ -91,7 +91,7 @@ OK! | org.objectweb.asm
 
 # Pitfalls and Know-How
 
-* When creating separate dependency jars, make sure the classpath has the same strings as the jar names. Some maven plugins may handle version informations differently, thus the required jars might not get loaded causing `ClassNotFoundException`.
-* When building fat-jar, exclude `*.RSA`, `*.DSA` and `*.SF` files, otherwise security exceptions may get thrown.
+* When creating separate dependency jars, make sure the classpath has the same strings as the jar names. Some maven plugins may handle version informations differently, thus the required jars might not get loaded causing `ClassNotFoundException`. We haven't found a solution to this problem, we opted to use fat-jar instead since it doesn't have this problem.
 * To create fat-jar with maven, use the `maven-shade-plugin` and the `maven-jar-plugin`. The `maven-jar-plugin` only provides the main class while the `maven-shade-plugin` assembles the jar. Be careful with the `miminizeJar` option as it might remove required dependencies from the jar.
-* The `2.9.0.rc` versions of *Xtext* limits the upper version of *Guava* to 14.0.1. This can cause issues since eclipse uses 15.0.
+* When building fat-jar, exclude `*.RSA`, `*.DSA` and `*.SF` files, otherwise security exceptions may get thrown. This can be done with `maven-shade-plugin`'s filters.
+* The `2.9.0.rc` versions of *Xtext* limits the upper version of *Guava* to 14.0.1. This can cause issues since eclipse uses 15.0. To circumvent this issue, exclude the *Guava* dependency from all *Xtext* dependencies and add it manually to the pom.
