@@ -88,3 +88,9 @@ OK! | org.eclipse.xtext.util
 OK! | org.eclipse.xtext.xbase
 OK! | org.eclipse.xtext.xbase.lib
 OK! | org.objectweb.asm
+
+# Pitfalls and Know-How
+
+* When creating separate dependency jars, make sure the classpath has the same strings as the jar names. Some maven plugins may handle version informations differently, thus the required jars might not get loaded causing `ClassNotFoundException`.
+* When building fat-jar, exclude `*.RSA`, `*.DSA` and `*.SF` files, otherwise security exceptions may get thrown.
+* The `2.9.0.rc` versions of *Xtext* limits the upper version of *Guava* to 14.0.1. This can cause issues since eclipse uses 15.0.
