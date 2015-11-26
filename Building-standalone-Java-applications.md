@@ -29,6 +29,8 @@ In general, we follow the following approach:
 </dependency>
 ```
 
+* debug the built application with Eclipse remote debugging: www.onkarjoshi.com/blog/224/how-to-suspend-vm-on-startup-when-remote-debugging-your-java-app/
+
 # Dependency management for the EMDW compiler
 
 The standalone EMDW compiler has the following high-level dependencies (and all their transitive dependencies):
