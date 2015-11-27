@@ -1,4 +1,4 @@
 The transformation should work based on notifications from the JDT. These notifications contain an IJavaElementDelta object describing the details of the change of the Java model, and references to the actual java model elements.
 
 ###Java element delta
-The delta contains references to the affected JavaElements, a change type (ADDED, REMOVED, CHANGED) and change flags describing the change in more details. For the list of change flags see the corresponding [eclipse help](http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.jdt.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fjdt%2Fcore%2FIJavaElementDelta.html) page.
+The delta contains references to the **affected JavaElements**, a **change type** (ADDED, REMOVED, CHANGED) and **change flags** describing the change in more details. For the list of change flags see the corresponding [eclipse help](http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.jdt.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fjdt%2Fcore%2FIJavaElementDelta.html) page.
