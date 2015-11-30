@@ -1,9 +1,15 @@
-# Eclipse Update Site
+# Getting Started
+You can use the application in three way:
+ - [Eclipse Update Site](#eclipse-update-site): The application can be installed into any Eclipse (you can use it in your own Eclipse).
+ - [RCP Application](#rcp-application): You can use our stand-alone RCP Application if you just want to compile you uml model.
+ - [Plain Java Application](#plain-java-application): There is a simple java version of the application (this can be used on servers or other platforms where Eclipse cannot run).
 
-## Required Eclipse
+## Eclipse Update Site
+
+### Required Eclipse
 * [Eclipse IDE for Eclipse Committers (Mars)](https://www.eclipse.org/downloads/packages/eclipse-ide-eclipse-committers-450/marsr)
 
-## Installation from update site
+### Installation from update site
 
 #### Composite Update site
 
@@ -29,14 +35,15 @@ After the installation has completed and Eclipse has restarted, you should see t
 
 ![Installation History](./images/installationHistory.png)
 
-## Following steps
+### Following steps
  
 * For more information about **EMDW-MC features** visit the [EMDW-MC user guide](https://github.com/IncQueryLabs/EMDW-MC/wiki/User-Guide)
 * For more information about **EMDW-Runtime features** visit the [EMDW-Runtime wiki](https://github.com/IncQueryLabs/EMDW-Runtime/wiki)
 
-# RCP Application
+## RCP Application
 
-Download the RCP Application for your OS from [here](https://static.incquerylabs.com/projects/ericsson/milestones/201511/emdw-mc/rcp/).
+Download the RCP Application for your OS from here: ```https://static.incquerylabs.com/projects/ericsson/milestones/201511/emdw-mc/rcp/```
+CI version also available from here: ```http://static.incquerylabs.com/projects/ericsson/emdw-mc-products-ci/```
 
 You can run the application from console/terminal like Eclipse. You need to pass the path of the uml model and the target folder (in this order).
 
@@ -45,9 +52,9 @@ Console command example (Windows)
 eclipse.exe <uml_model_path> <target_folder_path>
 ```
 
-# Plain Java Application
+## Plain Java Application
 
-Download the Plain Java Application for your OS from [here](https://static.incquerylabs.com/projects/ericsson/milestones/201511/emdw-mc/plainjava/).
+Download the Plain Java Application from here: ```https://static.incquerylabs.com/projects/ericsson/milestones/201511/emdw-mc/plainjava/```.
 
 You can run the application from console/terminal like any other java application. You need to pass the path of the uml model and the target folder (in this order).
 
