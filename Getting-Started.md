@@ -1,3 +1,5 @@
+# Eclipse Update Site
+
 ## Required Eclipse
 * [Eclipse IDE for Eclipse Committers (Mars)](https://www.eclipse.org/downloads/packages/eclipse-ide-eclipse-committers-450/marsr)
 
@@ -31,3 +33,25 @@ After the installation has completed and Eclipse has restarted, you should see t
  
 * For more information about **EMDW-MC features** visit the [EMDW-MC user guide](https://github.com/IncQueryLabs/EMDW-MC/wiki/User-Guide)
 * For more information about **EMDW-Runtime features** visit the [EMDW-Runtime wiki](https://github.com/IncQueryLabs/EMDW-Runtime/wiki)
+
+# RCP Application
+
+Download the RCP Application for your OS from [here](https://static.incquerylabs.com/projects/ericsson/milestones/201511/emdw-mc/rcp/).
+
+You can run the application from console/terminal like Eclipse. You need to pass the path of the uml model and the target folder (in this order).
+
+Console command example (Windows)
+```
+eclipse.exe <uml_model_path> <target_folder_path>
+```
+
+# Plain Java Application
+
+Download the Plain Java Application for your OS from [here](https://static.incquerylabs.com/projects/ericsson/milestones/201511/emdw-mc/plainjava/).
+
+You can run the application from console/terminal like any other java application. You need to pass the path of the uml model and the target folder (in this order).
+
+Console command example (Windows)
+```
+java -jar <jar_file_path> <uml_model_path> <target_folder_path>
+```
