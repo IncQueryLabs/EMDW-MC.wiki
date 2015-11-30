@@ -1,4 +1,3 @@
-# Getting Started
 You can use the application in three way:
  - [Eclipse Update Site](#eclipse-update-site): The application can be installed into any Eclipse (you can use it in your own Eclipse).
  - [RCP Application](#rcp-application): You can use our stand-alone RCP Application if you just want to compile you UML model.
