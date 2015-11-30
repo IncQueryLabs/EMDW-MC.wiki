@@ -3,7 +3,6 @@
 #### Quick links:
 * [[Getting Started|Getting-Started]]
 * [[User Guide|User-Guide]]
-  * [[RCP Application|User-Guide-(RCP-Application)]]
 * [[Architecture Overview|Architecture]]
 * Phases
   * [[UML Integration|UML-Integration]]
