@@ -1,8 +1,8 @@
 # Getting Started
 You can use the application in three way:
  - [Eclipse Update Site](#eclipse-update-site): The application can be installed into any Eclipse (you can use it in your own Eclipse).
- - [RCP Application](#rcp-application): You can use our stand-alone RCP Application if you just want to compile you uml model.
- - [Plain Java Application](#plain-java-application): There is a simple java version of the application (this can be used on servers or other platforms where Eclipse cannot run).
+ - [RCP Application](#rcp-application): You can use our stand-alone RCP Application if you just want to compile you UML model.
+ - [Plain Java Application](#plain-java-application): There is a simple Java version of the application (this can be used on servers or other platforms where Eclipse cannot run).
 
 ## Eclipse Update Site
 
@@ -43,23 +43,42 @@ After the installation has completed and Eclipse has restarted, you should see t
 ## RCP Application
 
 Download the RCP Application for your OS from here:
- - milestone: ```https://static.incquerylabs.com/projects/ericsson/milestones/201511/emdw-mc/rcp/```
- - ci: ```http://static.incquerylabs.com/projects/ericsson/emdw-mc-products-ci/```
+ * **Milestone**: ```https://static.incquerylabs.com/projects/ericsson/milestones/latest/emdw-mc/rcp/```
+ * **CI**: ```http://static.incquerylabs.com/projects/ericsson/emdw-mc-products-ci/```
+   * ***Warning:*** while we work hard to keep the CI build usable at all times, you may run into installation and usability issues!
 
-You can run the application from console/terminal like Eclipse. You need to pass the path of the uml model and the target folder (in this order).
+You can run the application from console/terminal like Eclipse. You need to pass the path of the UML model and the target folder (in this order).
 
 Console command example (Windows)
 ```
 eclipse.exe <uml_model_path> <target_folder_path>
 ```
 
+The output should look like this:
+```
+************* EMDW-MC RCP Application started *************
+Passed arguments:
+ * <uml_model_path>
+ * <target_folder_path>
+************* EMDW-MC RCP Application finished *************
+```
+
 ## Plain Java Application
 
-Download the Plain Java Application from here: ```https://static.incquerylabs.com/projects/ericsson/milestones/201511/emdw-mc/plainjava/```.
+Download the Plain Java Application from here: ```https://static.incquerylabs.com/projects/ericsson/milestones/latest/emdw-mc/plainjava/```.
 
-You can run the application from console/terminal like any other java application. You need to pass the path of the uml model and the target folder (in this order).
+You can run the application from console/terminal like any other Java application. You need to pass the path of the UML model and the target folder (in this order).
 
 Console command example (Windows)
 ```
 java -jar <jar_file_path> <uml_model_path> <target_folder_path>
+```
+
+The output should look like this:
+```
+************* EMDW-MC Application started *************
+Passed arguments:
+ * <uml_model_path>
+ * <target_folder_path>
+************* EMDW-MC Application finished *************
 ```
