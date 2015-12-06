@@ -30,6 +30,12 @@ In general, we follow the following approach:
 ```
 
 * debug the built application with Eclipse remote debugging: www.onkarjoshi.com/blog/224/how-to-suspend-vm-on-startup-when-remote-debugging-your-java-app/
+* register everything manually that would otherwise happen through extensions, this includes, among others:
+  * resource factories for EMF
+  * EPackages (XPackage.eInstance.eClass
+  * URI mappings (pathmaps)
+  * Xtext standalone injectors
+  * UML profiles (https://www.eclipse.org/forums/index.php/t/580003/), `UMLPlugin.EPackageNsURIToProfileLocationMap.put(XPackage.eNS_URI, URI.createURI("pathmap://<resourceUri>#_<fragment>"))`
 
 # Dependency management for the EMDW compiler
 
