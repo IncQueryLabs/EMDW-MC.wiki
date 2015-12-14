@@ -35,3 +35,112 @@ If a model is split up into separate files, it makes also sense to provide view 
   * _Implementation_: approaches that traverse the AST are not really applicable without loading the entire model.
 
 The various *Open*  functionalities, like the *Open Type*, in the JDT rely on a similar indexed approach to keep its content up-to-date and easily accessible. Similarly, this indexed model is used to display *Call hierarchy*.
+
+## Event-Driven Programming over Xtext Models
+
+The following figure describes the internal data model of the Xtext index:
+
+![Xtext Index Structure](./images/XtextIndexDiagram.png)
+
+The Manager is the top level component of the index, that stores _resource descriptions_, representing files. A resource description exports a set of _object descriptions_ that describe objects that can be referenced from another file using a _Qualified name_. Furthermore, it contains _Reference Descriptions_ to describe all elements that are imported/referenced from another resource.
+
+The _EObjectDescription_ instances do not contain any direct references to the EObject instance it was created from; but it contains enough information to resolve from the resource if required. It is also possible to store language-specific information in the userData field, but there is no language-independent way to process this information. If some additional information not stored in the index is required, the backing resource needs to be resolved, and the results processed. This is in line with the indexing mechanism of JDT, where the Java Object Model contains the high level structure of the Java files; and an AST can be parsed by opening the backing model.
+
+### Event Handling
+It is also possible to get notifications from index changes, where a change event can be described using the following interfaces:
+
+```Java
+	/**
+	 * A delta describing the differences between two versions of the same {@link IResourceDescription}. Instances have
+	 * to follow the rule :
+	 * <p>
+	 * <code>getNew()==null || getOld()==null || getOld().getURI().equals(getNew().getURI())</code>
+	 * </p>
+	 * and
+	 * <p>
+	 * <code>getNew()!=getOld()</code>
+	 * </p>
+	 *
+	 */
+	interface Delta {
+		/**
+		 *@return the uri for the resource description delta.
+		 */
+		URI getUri();
+		/**
+		 * @return the old resource description, or null if the change is an addition
+		 */
+		IResourceDescription getOld();
+
+		/**
+		 * @return the new resource description, or null if the change is a deletion
+		 */
+		IResourceDescription getNew();
+
+		/**
+		 * @return whether there are differences between the old and the new resource description.
+		 */
+		boolean haveEObjectDescriptionsChanged();
+
+	}
+
+	interface Event {
+
+		/**
+		 * @return the list of changes. It is never <code>null</code> but may be empty.
+		 */
+		ImmutableList<Delta> getDeltas();
+	}
+```
+
+To summarize, a change _Event_ contains a list of _Delta_ instances, while a _Delta_ describes all changes in a single resource. It has the old and new version of the _Resource Description_, so it is possible to calculate a change from it. However, it is important to note that it is not possible to resolve the references for the old version, as the old version of the backing resource is not available anymore. In other words, the event handler has to make sure the traceability information are keyed using the contents of the index instead of the AST of the language.
+
+### Processing Xtext Index Events using EVM
+
+The [Github repository incquery-evm-xtext](https://github.com/IncQueryLabs/incquery-evm-xtext) contains a prototype integration of the event-driven virtual machine (EVM) used by EMF-IncQuery and VIATRA that uses the Xtext index as an event source.
+
+Considering the various aspects, we have identified two event models using the Xtext index:
+# The Xtext index contains all information required for the view definition (e.g. we want to list all classes inferred from Xbase languages), the Xtext index events contain enough information, and the view can be defined easily. For this to work, we have to react to _object change events_.
+# The view uses additional information information only available in the abstract syntax tree, but we want to update the view if the model changes. By receiving notification for _resource change events_, it is possible to limit what part of our model needs to be updated.
+
+
+An important aspect of EVM is that it separates _event receiving_ and _event handling_, thus it is possible to only fire transformation rules when the input model is in a consistent state (e.g. in case of Xtext, the Xtext builder is not running, or manual updates).
+
+#### Example: Logger
+First of all, a [logger example](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/XtextIndexLoggerApplication.xtend) was created that prints out every model change automatically
+
+An example for defining a rule that reacts to _resource change events_ can be done as follows by printing the change to the standard output:
+```xtend
+resourceRule.action(XtextIndexActivationState.APPEARED) [
+    println("Resource appeared: " + it.URI)
+].action(XtextIndexActivationState.UPDATED) [
+    println("Resource updated: " + it.URI)
+].action(XtextIndexActivationState.DISAPPEARED) [
+    println("Resource disappeared: " + it.URI)
+].build
+```
+
+A similar example for a rule that reacts to _object change events_ (note that each lambda has now two parameters):
+
+```xtend
+objectRule.action(XtextIndexActivationState.APPEARED) [resource, object |
+    println('''«object.EClass.name» «object.name» appeared in «resource.URI»''')
+].action(XtextIndexActivationState.UPDATED) [resource, object |
+    println('''«object.EClass.name» «object.name» appeared in «resource.URI»''')
+].action(XtextIndexActivationState.DISAPPEARED) [resource, object |
+    println('''«object.EClass.name» «object.name» appeared in «resource.URI»''')
+].build
+```
+
+#### Example: JVM Types Demonstrator
+
+A more complex example is used to update [a JFace Viewer](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/XtendClassContentProvider.xtend) in case of the Xtext Index changed. This example uses two more aspects of EVM:
+
+# An event filter is defined that filters notifications where the modified _Object Description_ is not of a selected _EClass_ ([see line 40-41](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/XtendClassContentProvider.xtend#L40)).
+# To make sure the user interface is updated correctly in the user interface thread, the rules use ```Display#syncExec``` to switch threads ([see line 58](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/XtendClassContentProvider.xtend#L58) and [line 62](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/XtendClassContentProvider.xtend#L62)).
+
+The following screenshot describes how this view looks like:
+
+![JVM Types Demo](./images/xtext-evm-jvm-types-demo.png)
+
+It is important to note that the view contains very limited domain specific information: it only features information that is directly available in the Xtext index (qualified name, type and location); but it does not require opening the files themselves, thus provide quick updates.
