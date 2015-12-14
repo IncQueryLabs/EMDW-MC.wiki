@@ -64,7 +64,10 @@ Passed arguments:
 
 ## Plain Java Application
 
-Download the Plain Java Application from here: https://static.incquerylabs.com/projects/ericsson/milestones/latest/emdw-mc/plainjava/
+Download the Plain Java Application from here: 
+ * **Milestone**: https://static.incquerylabs.com/projects/ericsson/milestones/latest/emdw-mc/plainjava/
+ * **CI**: http://static.incquerylabs.com/projects/ericsson/emdw-mc-jar-ci/
+   * ***Warning:*** while we work hard to keep the CI build usable at all times, you may run into installation and usability issues!
 
 You can run the application from console/terminal like any other Java application. You need to pass the path of the UML model and the target folder (in this order).
 
