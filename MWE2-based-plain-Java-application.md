@@ -2,7 +2,7 @@
 
 Model transformation chains can be defined using a specialized description language. This approach has a number of benefits compared to the regular approaches:
 
-*The sequence of model transformation steps can be easily specified and maintained.
+* The sequence of model transformation steps can be easily specified and maintained.
 * Nontrivial side-effect relations between transformation steps can be handled.
 * The execution of event-driven transformations can be explicitly controlled.
 * Because of the specialized language, the description code base is short and easily expandable.
