@@ -45,6 +45,7 @@ java -jar com.incquerylabs.emdw.toolchain.mwe2integration.plainjava-1.0.0-SNAPSH
 ```
 
 The running application:
+
 ![running example](./images/mwe2/mwe2screenshot.png)
 
 ### Pitfalls, usage constraints: 
