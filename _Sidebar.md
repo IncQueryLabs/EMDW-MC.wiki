@@ -21,3 +21,4 @@
 * [[Scalability Evaluation|Scalability-evaluation]]
 * [[Validation Rules|Validation-Rules]]
 * [[Contributor's guide|Contributor's-guide]]
+* [[MWE2-based-plain-Java-application]]
