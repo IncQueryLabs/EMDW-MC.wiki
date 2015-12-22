@@ -13,9 +13,18 @@ Generic modeling workflows can be easily described via using the Xtext Modeling 
 
 The VIATRA transformation framework supports the definition of model transformation steps using [MWE2 workflows](https://wiki.eclipse.org/VIATRA/Transformation_API/MWE2_Integration).
 
-## EMDW-MC toolchain
+## EMDW-MC workflow
 
+the following figure shows the high level architecture of the EMDW-MC workflow. 
 
+* The initial UML model is transformed into an XtUML model instance by an event driven transformation step. 
+* CPP model instance is created by an event-driven and a batch transformation (Including the rALF action code snippets) (Event driven --> maintains component structure, batch --> creates sub-components) .
+* C++ code snippets are created based on the CPP model structure and action codes.
+* final project structure and auxiliary resources are created.
+
+![high level toolchain architecture](./images/mwe2/mwe2toolchain.png)
+
+(Blue = Event-driven transformation, Red = Batch transformation)
 
 ## Plain Java App usage and constraints
 
@@ -27,7 +36,7 @@ The plain Java app is a Java console application capable of executing the EMDW-M
 | Output folder location  | Yes  |
 | MWE2 workflow file location  | Optional  |
 
-As it can be seen on the table above, the application has three main input parameters. The first two are the exact location of the source UML model and the output directory (The generated code will be copied here). The application allows the insertion of a custom MWE2 workflow file. Its location can be specified via using the third parameter. If the MWE2 workflow is not specified, the application will use the one contained in the executable jar file.
+As it can be seen on the table above, the application has three main input parameters. The first two are the exact location of the source UML model and the output directory (The generated C++ code will be copied here). The application allows the insertion of a custom MWE2 workflow file. Its location can be specified via using the third parameter. If the MWE2 workflow is not specified, the application will use the one contained in the executable jar file.
 
 An example for accessing the EMDW-MC MWE2-based Java application:
 
@@ -36,11 +45,11 @@ java -jar com.incquerylabs.emdw.toolchain.mwe2integration.plainjava-1.0.0-SNAPSH
 ```
 
 The running application:
-[SHOT]
+![running example](./images/mwe2/mwe2screenshot.png)
 
 ### Pitfalls, usage constraints: 
 * always use full location path strings while specifying the input model and output folder. Incorrect location string definition can cause major errors and lead to cryptic error messages. (missing resource factories, etc...)
 
-[errorscrshot]
+![error example](./images/mwe2/mwe2error.png)
 
 * Use forward slashes in location strings
