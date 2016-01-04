@@ -37,6 +37,7 @@ In general, we follow the following approach:
   * Xtext standalone injectors
   * UML profiles (https://www.eclipse.org/forums/index.php/t/580003/), `UMLPlugin.EPackageNsURIToProfileLocationMap.put(XPackage.eNS_URI, URI.createURI("pathmap://<resourceUri>#_<fragment>"))`
   * If the type mapping checker is used, make sure that the IncQuery UML standalone setup is performed, otherwise the qualified names of primitive types cannot be resolved.
+
 # Dependency management for the EMDW compiler
 
 The standalone EMDW compiler has the following high-level dependencies (and all their transitive dependencies):
