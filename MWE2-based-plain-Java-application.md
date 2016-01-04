@@ -48,9 +48,19 @@ The running application:
 
 ![running example](./images/mwe2/mwe2screenshot.png)
 
-### Pitfalls, usage constraints: 
-* always use full location path strings while specifying the input model and output folder. Incorrect location string definition can cause major errors and lead to cryptic error messages. (missing resource factories, etc...)
+### Usage constraints and pitfalls
+#### Usage constraints 
+* Always use full location path strings while specifying the input model and output folder. Incorrect location string definition can cause major errors and lead to cryptic error messages. (missing resource factories, etc...)
 
 ![error example](./images/mwe2/mwe2error.png)
 
 * Use forward slashes in location strings
+
+#### Pitfalls during development
+* Building a plain java application that utilizes EMDW features. [details here](https://github.com/IncQueryLabs/EMDW-MC/wiki/Building-standalone-Java-applications)
+* Pathing implementation
+ * During the execution of the EMDW workflow, a number of external resources are needed, which can be accessed via specified location constants.
+ * In an Eclipse plugin-in based environment, location strings can include both forward and backward slashes. 
+ * If the resources need to be extracted from a jar file, only forward slashes can be used in location strings.
+  * A Jar file manager has been implemented that is responsible for normalizing these location strings.
+ * Incorrect external resource resolution can lead to incorrect output models, or non-intuitive errors.
