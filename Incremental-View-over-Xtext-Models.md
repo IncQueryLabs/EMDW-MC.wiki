@@ -18,7 +18,7 @@ One approach would be use an open Xtext-based editor as the context for the crea
  * View can react to changes in the editor as soon as its typed.
 * *Known issues and limitations*:
  * _Theoretical_: how to handle changes in a file the currently file depends on? As the changes happen in a different editor (thus a different ResourceSet), EMF-based notifications from different files might be missing.
- * _Implementation level_: [Xtext sometimes turnes off EMF notifications](https://bugs.eclipse.org/bugs/show_bug.cgi?id=387119) for performance reasons. We are working on [a patch for this issue](https://github.com/ujhelyiz/xtext/tree/bug-387119), and are planning to contribute it to Xtext.
+ * _Implementation level_: [Xtext sometimes turns off EMF notifications](https://bugs.eclipse.org/bugs/show_bug.cgi?id=387119) for performance reasons. We are working on [a patch for this issue](https://github.com/ujhelyiz/xtext/tree/bug-387119), and are planning to contribute it to Xtext.
  * _Implementation level_: as the user enters text into the model, the model goes through a lot of inconsistent states, e.g. references cannot be resolved until their name is written down entirely. Furthermore, the update itself might require the change of multiple notifications, during which it makes no sense to update the graphical view. For this reason, the [IXtextDocument](http://download.eclipse.org/modeling/tmf/xtext/javadoc/2.8/org/eclipse/xtext/ui/editor/model/IXtextDocument.html) interface available for each Xtext editor allows to add an [IModelListener](http://download.eclipse.org/modeling/tmf/xtext/javadoc/2.8/org/eclipse/xtext/ui/editor/model/IXtextModelListener.html) instance that is called when all changes related to the latest edit have been completed.
 
 As an example for this kinds of view models, consider the *Outline* or *Properties* views available for Eclipse editors: they display information about the currently opened or selected elements, but do not traverse the model into other files, thus avoiding the pitfalls of this approach while still providing useful information during editing.
@@ -103,11 +103,19 @@ Considering the various aspects, we have identified two event models using the X
 * The Xtext index contains all information required for the view definition (e.g. we want to list all classes inferred from Xbase languages), the Xtext index events contain enough information, and the view can be defined easily. For this to work, we have to react to _object change events_.
 * The view uses additional information information only available in the abstract syntax tree, but we want to update the view if the model changes. By receiving notification for _resource change events_, it is possible to limit what part of our model needs to be updated.
 
-
 An important aspect of EVM is that it separates _event receiving_ and _event handling_, thus it is possible to only fire transformation rules when the input model is in a consistent state (e.g. in case of Xtext, the Xtext builder is not running, or manual updates).
 
-#### Example: Logger
-First of all, a [logger example](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/XtextIndexLoggerApplication.xtend) was created that prints out every model change automatically
+The following figure depicts how the Xtext-EVM integration works:
+
+![EVM architecture](./images/xtext-evm-architecture.png)
+
+After a file is changed in a project with the Xtext nature, the Xtext builder is triggered. This builder has multiple responsibilities: in addition to creating the generated code, it also makes sure that the Xtext index used for resolutions is up-to-date.
+
+The EVM instance can register listeners on the Xtext Index, thus receiving Xtext Event instances. These Events are converted into EVM-specific internal events of two categories: resource description changes and object description changes. When creating an application over EVM, these events are handled by corresponding rules.
+
+Furthermore, EVM provides two additional components to specify the execution of the rules: schedulers and conflict resolvers. The _scheduler_ is responsible for triggering rule executions - it is expected that rules are triggered only when the environment is in a consistent state. We have a [scheduler instance](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/WorkspaceBuildCompletedScheduler.java) available that schedules rule execution every time a build is completed. A _conflict resolver_ is used to specify rules of how to select the next rule to activate - e.g. based on priorities.
+
+To illustrate how to set up rules, lets consider a simple logging example that prints out every model change automatically.
 
 An example for defining a rule that reacts to _resource change events_ can be done as follows by printing the change to the standard output:
 ```xtend
@@ -132,15 +140,53 @@ objectRule.action(XtextIndexActivationState.APPEARED) [resource, object |
 ].build
 ```
 
-#### Example: JVM Types Demonstrator
+In order to demostrate how this approach works, we have set up three further examples that reuse the same event-driven virtual machine, but can be set up one by one separately. The first example is a Console logger: a rule that logs all events to the Console view. The second example presents all inferred JVM types as a list in a separate view: this example uses only information directly available in the Xtext Index, thus it does not require to load the models. Finally, a graphical view is created for a specific programming language, that draws a call graph between different elements. To find these connections, the EMF-based IncQuery Viewers framework is reused; and the Xtext-EVM integration is used to make sure that all required elements are loaded and updated correctly for the viewer.
+
+#### Example: Console View
+
+The console example is basically the same as the logger presented before, but with some wrapper code to work in the Eclipse console view instead of the standard output.
+
+To start this example, execute the following steps:
+* Open the _Console_ view (available in the General category)
+* Click on the _Open console_ button in the view, and select 'Xtext-EVM Index Console'
+* After the build has finished, the console will display the logged resource and event changes
+
+![Xtext Index Console](./images/xtext-index-console.png)
+#### Example: JVM Inferred Types Demonstrator
 
 A more complex example is used to update [a JFace Viewer](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/XtendClassContentProvider.xtend) in case of the Xtext Index changed. This example uses two more aspects of EVM:
 
 * An event filter is defined that filters notifications where the modified _Object Description_ is not of a selected _EClass_ ([see line 40-41](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/XtendClassContentProvider.xtend#L40)).
 * To make sure the user interface is updated correctly in the user interface thread, the rules use ```Display#syncExec``` to switch threads ([see line 58](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/XtendClassContentProvider.xtend#L58) and [line 62](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/XtendClassContentProvider.xtend#L62)).
 
+To start this example, execute the following steps:
+* Open the _Display Inferred Classes_ view (available in the Xtext-EVM integration category).
+* Have a project with xtend files in the workspace. The most simple way to achieve this is to generate the xtend-examples project using _File_/_New_/_Example..._ and select the _Xtend Introductory Examples_ option.
+* After the build finishes, the _Display Inferred Classes_ view should be filled with references to all known inferred java types.
+
 The following screenshot describes how this view looks like:
 
 ![JVM Types Demo](./images/xtext-evm-jvm-types-demo.png)
 
 It is important to note that the view contains very limited domain specific information: it only features information that is directly available in the Xtext index (qualified name, type and location); but it does not require opening the files themselves, thus provide quick updates.
+
+#### Example: Global Viewer
+
+The final, most complex example describes the globally visible state of a model, but relies on information not available in the Xtext Index. In general, the example works by loading all models that export an EObject with the type TClass (as defined in the Example Language included) into a ResourceSet; and then making sure these resources are updated when the underlying model changes.
+
+It is important to note, that the ResourceSet of the example is not connected directly to any editor at all, but opens a second instance to display; however, after a model file is saved, the result is updated correctly.
+
+There are two specific EVM rules implemented: an [object rule](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/TClassViewerView.xtend#L64) that is responsible to ensure a model file exporting a TClass is loaded; and a [resource rule](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/TClassViewerView.xtend#L45) to load/unload/reload the resources that were changed.
+
+There are two new ideas presented in this example:
+1. The rules are [ordered by priority](https://github.com/IncQueryLabs/incquery-evm-xtext/blob/master/com.incquerylabs.evm.xtext.ui/src/com/incquerylabs/evm/xtext/ui/views/TClassViewerView.xtend#L122): all object rules are evaluated before the resource rules are considered. This allows the object rules to to prepare all resources into the ResourceSet.
+2. IncQuery Viewers is used on the managed ResourceSet, that uses an EMF-based EVM instance to display the contents effectively.
+
+The following screenshot shows this example in action:
+
+![Xtext Global Viewer](./images/xtext-global-viewer.png)
+
+To start this example, execute the following steps:
+* Open the _TClass Call Graph_ view (available in the Xtext-EVM integration category)
+* Have a project with models of the example language (included in the repository)
+* Notice that the call graph view updates after the builder has finished execution
