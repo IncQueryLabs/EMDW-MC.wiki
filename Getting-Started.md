@@ -46,11 +46,21 @@ Download the RCP Application for your OS from here:
  * **CI**: http://static.incquerylabs.com/projects/ericsson/emdw-mc-products-ci/
    * ***Warning:*** while we work hard to keep the CI build usable at all times, you may run into installation and usability issues!
 
-You can run the application from console/terminal like Eclipse. You need to pass the path of the UML model and the target folder (in this order).
+You can run the application from console/terminal like Eclipse. You need to pass the path of the UML model and the target folder (in this order). *Important*: always use absolute paths.
 
 Console command example (Windows)
 ```
 eclipse.exe <uml_model_path> <target_folder_path>
+```
+
+Console command example (Linux)
+```
+./eclipse <uml_model_path> <target_folder_path>
+```
+
+Console command example (Windows)
+```
+eclipse.app/Contents/MacOS/eclipse <uml_model_path> <target_folder_path>
 ```
 
 The output should look like this:
