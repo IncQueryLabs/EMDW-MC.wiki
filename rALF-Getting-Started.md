@@ -1,5 +1,5 @@
 # Language reference
- The first steps to get along with the language is to check the [language reference](https://github.com/IncQueryLabs/EMDW-MC/raw/master/rAlf_Reference_Manual_1_0_final.pdf).
+ The first steps to get along with the language is to check its [language reference](https://github.com/IncQueryLabs/EMDW-MC/raw/master/rAlf_Reference_Manual_1_0_final.pdf). However, anybody familiar with Java or C++ can get along with the language quite easily.
 
 # rALF editing
 
