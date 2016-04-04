@@ -1,5 +1,5 @@
 # Language reference
- The first steps to get along with the language is to check the [language reference](./rAlf_Reference_Manual_1_0_final.pdf).
+ The first steps to get along with the language is to check the [language reference](https://github.com/IncQueryLabs/EMDW-MC/raw/master/rAlf_Reference_Manual_1_0_final.pdf).
 
 # rALF editing
 
