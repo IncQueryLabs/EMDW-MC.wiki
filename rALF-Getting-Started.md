@@ -1,3 +1,6 @@
+# Language reference
+ The first steps to get along with the language is to check the [language reference](./rAlf_Reference_Manual_1_0_final.pdf).
+
 # rALF editing
 
 ## Installation
