@@ -11,9 +11,7 @@ In order to contribute to the EMDW project please follow the instructions below
 
 * Use the Oomph Installer
   1. Select **Eclipse IDE for Eclipse Committers** on the Product page
-  1. Select **Github.com** in the Project Catalog
-  1. Click the **Add user projects** button (green :heavy_plus_sign:) and insert `http://static.incquerylabs.com/projects/ericsson/setup/com.incquerylabs.emdw.setup/EMDW-MC.setup` into the dialog.
-    * Username/password: `ericsson/ericsson2015`
+  1. Click the **Add user projects** button (green :heavy_plus_sign:) and insert `https://raw.githubusercontent.com/IncQueryLabs/EMDW-MC/master/releng/com.incquerylabs.emdw.setup/EMDW-MC.setup` into the dialog.
   1. Double click on the new `<User>/EMDW-MC` entry to add it to the list of selected projects.
   1. On the **Variables** page, don't forget to select the Git URIs based on your access (Git read/write only if your SSH keys are correctly set up).
 * When the new Eclipse starts, click on the rotating arrows on the bottom right to see if the bootstrap tasks execute successfully.
